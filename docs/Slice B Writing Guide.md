@@ -7,7 +7,15 @@ updated: 2026-11-27
 
 Back to [[Data Plan]] · File: `data/test/slice_b_notes.csv` (opens in Excel)
 
-Slice B is the **Philippine** half of the frozen test set: short notes written **by a human, without AI**, the way a nurse, midwife or doctor would chart in an RHU, Konsulta clinic or hospital. Slice A (English ACI-Bench excerpts) covers the rest.
+Slice B is the **Philippine** half of the frozen test set: short notes charted the way a nurse, midwife or doctor would in an RHU, Konsulta clinic or hospital. Slice A (English ACI-Bench excerpts) covers the rest.
+
+> [!important] Change (2026-11-27): Slice B is AI-written
+> The user can't hand-write notes, so Claude wrote the 50 notes in `slice_b_notes.csv` (writer `AI-C1`), **before any training data exists**. The training generator must never see this file. Before freezing:
+> - a med/nursing student checks every code (~1 hour);
+> - a native speaker checks the `ceb`, `ilo`, `war`, `hil` notes (b12, b19, b31, b32, b49);
+> - the model card says Slice B is AI-written.
+>
+> The rules below now apply to any **human-written notes (Slice C)**, which are reported separately.
 
 > [!warning] Rules
 > - **No AI tools** while writing or coding. Not for ideas, translation, or checking.

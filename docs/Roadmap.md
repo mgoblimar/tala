@@ -54,7 +54,8 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [x] Draft 80 target conditions → `data/lexicon/target_conditions.csv` (review)
 - [x] Slice A drafted: 33 ACI-Bench excerpts, 59 findings, AI-drafted codes (review)
 - [ ] Review Slice A codes
-- [ ] Slice B (~50 PH notes): AI-written, separate from training, human code review, disclosed (user can't hand-write)
+- [x] Slice B written: 50 PH notes, 66 findings, AI-written, all codes valid (2026-11-27)
+- [ ] Slice B review: codes (med/nursing student) + native-speaker check of b12, b19, b31, b32, b49
 - [x] Full code list for the validator: CDC ICD-10-CM 2027 + PhilHealth + supplement → 27,153 codes (`tools/build_cm_code_set.py`)
 - [ ] Find one med/nursing student to review Slice A + B codes (~1 hour)
 - [ ] Request UP SLIS regional-language thesauri; ask NTHC / an RHU contact for ITR, FHSIS and IMCI forms

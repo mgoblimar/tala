@@ -1,6 +1,51 @@
 id,setting,form_style,language,note,findings,writer
-b01,,,,,,
-b02,,,,,,
-b03,,,,,,
-b04,,,,,,
-b05,,,,,,
+b01,primary,FPE,taglish,"CC: lagnat x4 days, sakit ng ulo at likod ng mata, may pantal sa braso. Walang pagdurugo sa gilagid. Tourniquet test (+). Imp: Dengue without warning signs",A97.0,AI-C1
+b02,primary,FPE,tl,"Pabalik-balik na lagnat x2 linggo, masakit ang tiyan, hindi makadumi. Umiinom ng tubig sa poso. Imp: t/c Typhoid fever",A01.0,AI-C1
+b03,hospital,CF4,taglish,"CC: lagnat at pananakit ng binti x5 days. HPI: Lumusong sa baha last week. (+) calf tenderness, (+) conjunctival suffusion, maitim ang ihi. Imp: Leptospirosis, severe",A27.9,AI-C1
+b04,primary,FPE,tl,"3 y/o, lagnat x3 araw, ubo, sipon, namumula ang mata, may pantal na nagsimula sa mukha pababa sa katawan. Walang bakuna sa tigdas. Imp: Measles",B05.9,AI-C1
+b05,primary,FPE,taglish,"CC: ubo >2 weeks, pumapayat, pinagpapawisan sa gabi. Sputum AFB (-) x2, CXR c/w PTB. Imp: PTB, clinically diagnosed",A16.2|A16.0,AI-C1
+b06,primary,FPE,tl,"Nagtatae ng 6x since kahapon, matubig, may konting suka. Walang dugo sa dumi. Nakakainom pa. Imp: AGE, no signs of dehydration",A09|A09.0|A09.9,AI-C1
+b07,hospital,CF4,taglish,"CC: LBM x2 days. HPI: 10-15x watery stools per day, parang hugas-bigas, galing evacuation center. Sunken eyes, poor skin turgor. Imp: t/c Cholera; Severe dehydration",A00.9|A00.0|A00.1; E86|E86.0,AI-C1
+b08,primary,FPE,tl,"Kinagat ng aso ng kapitbahay sa kaliwang binti kahapon, hindi alam kung bakunado ang aso. Cat III exposure. For PEP",S81.8|S81.9; Z20.3,AI-C1
+b09,primary,FPE,taglish,"Follow-up. Known HPN, maintained on losartan 50mg OD. BP today 150/95. Smoker 1 pack/day x20 yrs. Imp: HPN, uncontrolled",I10; F17.2|Z72.0,AI-C1
+b10,primary,FPE,en,"DM2 on metformin 500 BID, FBS 180 mg/dL. Complains of numbness and burning of both feet. Imp: DM type 2 with peripheral neuropathy",E11.4|E11.40|E11.42,AI-C1
+b11,primary,FPE,tl,"Hinihingal at humuhuni ang dibdib simula kagabi, may hika simula bata. Hindi nakainom ng gamot. Imp: BA in acute exacerbation",J45.9|J45.90|J45.80|J46,AI-C1
+b12,primary,FPE,ceb,"Ubo ug sip-on sulod sa tulo ka adlaw, gamay nga hilanat. Walay kalisod sa pagginhawa. Imp: URTI",J06.9,AI-C1
+b13,primary,FPE,tl,"Pasma daw. Nanginginig at namamanhid ang kamay matapos maghugas ng pinggan pagkagaling sa paglalaba. Walang lagnat. BP normal",UNMAPPABLE; R25.1; R20.2,AI-C1
+b14,primary,FPE,taglish,"Binat daw, 3 weeks postpartum, nagbuhat ng mabigat. Now may lagnat at panghihina. Imp: Postpartum fever, r/o endometritis",UNMAPPABLE; O86.4|R50.9,AI-C1
+b15,primary,FPE,tl,"8 months, iyak nang iyak at nilagnat matapos batiin ng bisita, usog daw sabi ng lola. Temp 38.5. Walang ubo, walang pagtatae",UNMAPPABLE; R50.9,AI-C1
+b16,primary,FPE,tl,"G2P1, 24 weeks AOG, prenatal check-up. Walang reklamo. BP 110/70, FHT 140s. Imp: Pregnancy uterine, normal",Z34.8|Z34.9,AI-C1
+b17,hospital,CF4,tl,"G1P0, 34 weeks AOG, masakit ang ulo at manas ang paa. BP 160/110, (+) proteinuria. Imp: Severe preeclampsia",O14.1|O14.10|O14.13,AI-C1
+b18,primary,FPE,taglish,"5 y/o, payat, wt-for-ht below -3 SD, may manas sa dalawang paa. Imp: Severe acute malnutrition",E43|E40|E42,AI-C1
+b19,primary,FPE,ilo,"Masakit ti ulona ken agulaw iti dua nga aldaw. Adda HPN-na ngem saanna nga ininom ti agasna. BP 170/100. Imp: HPN, uncontrolled",I10,AI-C1
+b20,primary,FPE,taglish,"CC: masakit ang lalamunan x2 days. No cough, no fever, walang hirap lumunok. Tonsils not enlarged, pharynx hyperemic. Imp: Acute pharyngitis",J02.9,AI-C1
+b21,primary,FPE,tl,"Pangangati at pamumula ng singit x1 buwan, may pabilog na sugat na makaliskis ang gilid. Imp: Tinea cruris",B35.6,AI-C1
+b22,primary,FPE,taglish,"Masakit, namamaga at mainit ang hinlalaki ng kanang paa after kumain ng lamang-loob at uminom ng beer. Uric acid 9.1. Imp: Gouty arthritis",M10.9|M10.0|M10.07|M10.97,AI-C1
+b23,primary,FPE,tl,"Masakit at mahapdi ang sikmura lalo kapag gutom. Walang pagsusuka ng dugo, walang itim na dumi. Imp: PUD",K27.9|K25.9|K26.9,AI-C1
+b24,hospital,CF4,taglish,"CC: hirap huminga, ubo with yellow phlegm x5 days, lagnat. HPI: 68 y/o, known DM2. RR 28, crackles R base. CXR: RLL infiltrates. Imp: CAP-MR; DM type 2",J18.9|J18.92|J18.1|J18.12; E11.9,AI-C1
+b25,hospital,CF4,en,"CC: crushing chest pain x2 hrs radiating to L arm, diaphoretic. ECG: ST elevation II, III, aVF. Troponin (+). Imp: Acute inferior wall MI; HPN",I21.1|I21.19|I21.11; I10,AI-C1
+b26,hospital,CF4,tl,"Biglang nanghina ang kanang braso at binti, hindi makapagsalita nang maayos, 3 oras bago dinala. Known HPN. CT scan pending. Imp: CVA, t/c infarct; HPN",I64|I63.9; I10,AI-C1
+b27,hospital,CF4,taglish,"CC: dumudumi ng dugo, may bukol sa puwit na lumalabas kapag umiire at kailangang ibalik ng daliri. Imp: Internal hemorrhoids, grade III",K64.2,AI-C1
+b28,hospital,CF4,taglish,"CC: sakit ng tiyan sa kanang ibaba x1 day, nagsimula sa pusod, suka 2x, may lagnat. (+) McBurney's, (+) rebound tenderness. Imp: Acute appendicitis",K35.8|K35.80|K35.89,AI-C1
+b29,hospital,CF4,tl,"2 y/o, ubo, mabilis ang paghinga, may chest indrawing, lagnat x3 araw. Imp: Severe pneumonia",J18.9|J18.92,AI-C1
+b30,hospital,CF4,taglish,"CC: manas sa mukha at paa, kaunti ang ihi. Known DM2 x15 yrs, creatinine 4.5, eGFR 12. Imp: CKD stage 5 secondary to diabetic nephropathy",N18.5; E11.2|E11.21|E11.22,AI-C1
+b31,primary,FPE,war,"Inuubo ngan nahilanat hin lima na ka adlaw, masakit an dughan kon umubo. RR 22, crackles L base. Imp: Pneumonia, low risk",J18.9|J18.92,AI-C1
+b32,primary,FPE,hil,"Masakit ang tiyan kag nagasuka, nagalibang sang matubig nga lima ka beses subong nga adlaw. Imp: AGE",A09|A09.0|A09.9,AI-C1
+b33,primary,FPE,taglish,"Annual PE for work requirement. No complaints. BP 120/80. Non-smoker. Imp: Physically fit",Z02.1|Z00.0|Z00.00,AI-C1
+b34,hospital,CF4,taglish,"CC: lagnat, matinding sakit ng tiyan, pagsusuka x3, nagnosebleed. Day 5 of illness. Plt 45,000, Hct rising. Imp: Dengue with warning signs",A97.1,AI-C1
+b35,primary,FPE,tl,"Paulit-ulit na sakit ng ulo sa magkabilang sentido, parang may nakataling bakal, lalo pag puyat. May lamig daw sa batok. Walang pagsusuka, walang panlalabo ng paningin. Imp: Tension-type headache",G44.2|G44.20; UNMAPPABLE,AI-C1
+b36,primary,FPE,taglish,"Hindi makatulog, laging kinakabahan at nag-aalala sa lahat ng bagay x6 months. Imp: Generalized anxiety disorder",F41.1,AI-C1
+b37,primary,FPE,tl,"Makati at may tubig-tubig na butlig sa buong katawan, nagsimula sa dibdib, may lagnat. Kalaro ng pinsan na may bulutong. Imp: Chickenpox",B01.9,AI-C1
+b38,primary,FPE,tl,"4 y/o, may singaw sa bibig, butlig sa palad at talampakan, lagnat x2 araw. Imp: HFMD",B08.4,AI-C1
+b39,primary,FPE,taglish,"CC: makating sugat sa binti na may nana at langib na kulay pulot. Imp: Impetigo",L01.0|L01.00,AI-C1
+b40,primary,FPE,tl,"Galis sa pagitan ng mga daliri at sa pulsuhan, mas makati sa gabi, pati mga kapatid ay meron. Imp: Scabies",B86,AI-C1
+b41,hospital,CF4,en,"CC: generalized tonic-clonic seizure at home. Known epileptic, ran out of meds 1 week ago. Postictal on arrival. Imp: Seizure disorder, breakthrough seizure secondary to non-compliance",G40.9; Z91.1|Z91.12|Z91.14,AI-C1
+b42,hospital,CF4,taglish,"CC: dilaw ang mata at balat, maitim ang ihi x1 week, kumain ng hilaw na talaba. HBsAg (-), anti-HAV IgM (+). Imp: Acute hepatitis A",B15.9,AI-C1
+b43,hospital,CF4,tl,"G3P3, 39 weeks, nanganak sa bahay, malakas ang pagdurugo pagkatapos, malambot ang matres. Imp: Postpartum hemorrhage secondary to uterine atony",O72.1,AI-C1
+b44,hospital,CF4,taglish,"Newborn, 2 days old, naninilaw simula kahapon, purely breastfed. Nausog daw sabi ng lola. TSB 15 mg/dL. Imp: Neonatal jaundice",P59.9|P59.3; UNMAPPABLE,AI-C1
+b45,hospital,CF4,en,"CC: shortness of breath x2 days. Known COPD. No fever, no chest pain. SpO2 86% at room air, wheezes both lungs. Imp: COPD in acute exacerbation",J44.1,AI-C1
+b46,primary,FPE,taglish,"Follow-up for dyslipidemia, on atorvastatin 20mg. LDL 160. BMI 28. Imp: Dyslipidemia; Overweight",E78.5; E66.9|E66.3|E66.8,AI-C1
+b47,primary,FPE,tl,"62 y/o, masakit ang tuhod lalo pag paakyat ng hagdan, may lagutok. Walang pamamaga. Imp: Osteoarthritis, both knees",M17.0|M17.9|M19.9,AI-C1
+b48,primary,FPE,taglish,"CC: madalas umihi, mahapdi, masakit ang puson x2 days. No fever, no flank pain. UA: pus cells TNTC. Imp: UTI",N39.0|N30.0|N30.00,AI-C1
+b49,primary,FPE,ceb,"Katol ug pula ang duha ka mata, daghang muta pagmata sa buntag. Ang iyang igsoon naa pud. Imp: Sore eyes (acute conjunctivitis)",H10.9|H10.3|H10.33|B30.9,AI-C1
+b50,hospital,CF4,taglish,"CC: hirap huminga, ubo, lagnat x4 days. RT-PCR SARS-CoV-2 (+). SpO2 92%. Known asthmatic. Imp: COVID-19, moderate",U07.1; J45.9|J45.90|J45.80,AI-C1

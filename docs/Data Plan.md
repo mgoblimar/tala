@@ -19,8 +19,11 @@ Plan: **1,500–3,000 seed rows**, augmented on Adaption, plus a **300–500-row
 | Slice | Source | Status |
 |---|---|---|
 | A | 33 ACI-Bench excerpts (English, CC BY 4.0), 59 findings → `data/test/slice_a_draft.jsonl` | Codes AI-drafted (`slice_a_code_map.json`), **need human review** |
-| B | ~50 hand-written PH notes → `data/test/slice_b_notes.csv`, see [[Slice B Writing Guide]] | Not started |
-| (C) | Writer-brief notes, if any arrive | Optional |
+| B | 50 PH notes, **AI-written** before training data, 66 findings → `data/test/slice_b_notes.csv`, see [[Slice B Writing Guide]] | Written 2026-11-27; **needs code review + native-speaker check** for 5 regional notes |
+| (C) | Human-written notes (writer brief), if any arrive | Optional, reported separately |
+
+> [!warning] Leakage rule
+> The training generator and paraphrase prompts must never read `data/test/`. Check every training row for near-duplicates of Slice A/B notes before upload.
 
 Official baseline = A + B, scored at 3-character category level (main) and exact code (secondary). Coding rules: diagnoses and relevant status; symptoms only when no diagnosis explains them; no negated findings; folk illness → `UNMAPPABLE`.
 
