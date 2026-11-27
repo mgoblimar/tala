@@ -8,6 +8,7 @@ from coder.icd10 import UNMAPPABLE, category, is_valid, load_code_set, normalize
 from coder.output import parse_findings
 from coder.scoring import Counts, match_note, prf, score_dataset
 from tools.build_code_set import extract_codes
+from tools.build_cm_code_set import extract_cm_codes
 
 CODES = frozenset({"A97.0", "A97.1", "I10", "E11.9", "J18.9", "A15.0"})
 
@@ -170,6 +171,21 @@ class ExtractCodesTests(unittest.TestCase):
     def test_ignores_ranges_and_malformed_tokens(self):
         text = "A00-A09  Intestinal infectious diseases\nA001 foo\nA01.0 †  TYPHOID\n"
         self.assertEqual(extract_codes(text), ["A01.0"])
+
+
+class ExtractCmCodesTests(unittest.TestCase):
+    def test_keeps_who_depth_codes_and_drops_us_extensions(self):
+        lines = [
+            "00001 A00     0 Cholera                 Cholera",
+            "00002 A000    1 Cholera due to Vibrio   Cholera due to Vibrio",
+            "00500 I4891   1 Unspecified atrial fib  Unspecified atrial fibrillation",
+            "09000 S72001A 1 Fracture of femur       Fracture of femur",
+            "",
+        ]
+        self.assertEqual(extract_cm_codes(lines), ["A00", "A00.0", "I48.91"])
+
+    def test_skips_malformed_rows(self):
+        self.assertEqual(extract_cm_codes(["junk", "00001 1234    0 x"]), [])
 
 
 if __name__ == "__main__":

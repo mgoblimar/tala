@@ -15,6 +15,18 @@ Back to [[00 Home]] · Sources in [[Data Sources PH]]
 
 Plan: **1,500–3,000 seed rows**, augmented on Adaption, plus a **300–500-row test set** never trained on.
 
+## Test set (frozen before any training data is made)
+| Slice | Source | Status |
+|---|---|---|
+| A | 33 ACI-Bench excerpts (English, CC BY 4.0), 59 findings → `data/test/slice_a_draft.jsonl` | Codes AI-drafted (`slice_a_code_map.json`), **need human review** |
+| B | ~50 hand-written PH notes → `data/test/slice_b_notes.csv`, see [[Slice B Writing Guide]] | Not started |
+| (C) | Writer-brief notes, if any arrive | Optional |
+
+Official baseline = A + B, scored at 3-character category level (main) and exact code (secondary). Coding rules: diagnoses and relevant status; symptoms only when no diagnosis explains them; no negated findings; folk illness → `UNMAPPABLE`.
+
+> [!note] PhilHealth adds its own digits
+> CAP risk is a 5th character (CAP-MR → `J18.92`), asthma has `J45.00`. Category-level scoring keeps WHO and PH forms comparable.
+
 ## Splits
 1. Freeze the test set **first** — notes written by human health workers via the [Clinical Note Writer Brief](https://claude.ai/artifact/VFSLKdL8UTQbSHxopZP6UA), codes added by a clinician. AI-written scouting cases from the [[Baseline Probe]] are not part of it.
 2. Generate training rows only after the split.

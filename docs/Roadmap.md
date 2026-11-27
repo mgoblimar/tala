@@ -50,9 +50,13 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [x] Decide: ICD-10 only, codes without WHO titles, dataset CC BY 4.0
 - [x] PH code set from PhilHealth case rates → `data/codes/` (4,620 codes)
 - [x] Code validator + per-finding scorer (`coder/`, 36 tests, reviewed)
-- [ ] Check `data/codes/supplement.txt` against the WHO browser + clinician
-- [ ] Pick 50–100 target conditions for the lexicon
-- [ ] Test set: Slice A (ACI-Bench excerpts) + Slice B (your Taglish notes)
+- [x] Check `data/codes/supplement.txt` against the WHO 2019 browser (15 codes, 2026-11-27); clinician check still pending
+- [x] Draft 80 target conditions → `data/lexicon/target_conditions.csv` (review)
+- [x] Slice A drafted: 33 ACI-Bench excerpts, 59 findings, AI-drafted codes (review)
+- [ ] Review Slice A codes
+- [ ] Slice B (~50 PH notes): AI-written, separate from training, human code review, disclosed (user can't hand-write)
+- [x] Full code list for the validator: CDC ICD-10-CM 2027 + PhilHealth + supplement → 27,153 codes (`tools/build_cm_code_set.py`)
+- [ ] Find one med/nursing student to review Slice A + B codes (~1 hour)
 - [ ] Request UP SLIS regional-language thesauri; ask NTHC / an RHU contact for ITR, FHSIS and IMCI forms
 
 ## Stage 2 — Dataset (Dec 1–5)

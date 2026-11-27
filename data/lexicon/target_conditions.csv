@@ -1,0 +1,81 @@
+concept,icd10,group,why
+dengue without warning signs,A97.0,PIDSR,notifiable; 2016 PH ICD-10 update
+dengue with warning signs,A97.1,PIDSR,notifiable; 2016 PH ICD-10 update
+typhoid fever,A01.0,PIDSR,notifiable
+cholera,A00.9,PIDSR,notifiable
+acute gastroenteritis / diarrhea,A09,PIDSR,acute bloody diarrhea / AGE; common PH abbreviation AGE
+leptospirosis,A27.9,PIDSR,notifiable; flood season
+measles,B05.9,PIDSR,notifiable
+chickenpox,B01.9,PIDSR,notifiable
+hand foot and mouth disease,B08.4,PIDSR,notifiable
+pertussis,A37.9,PIDSR,notifiable
+diphtheria,A36.9,PIDSR,notifiable
+rabies,A82.9,PIDSR,notifiable
+tetanus,A35,PIDSR,notifiable
+malaria,B54,PIDSR,notifiable
+hepatitis A,B15.9,PIDSR,notifiable
+chronic hepatitis B,B18.1,PIDSR,notifiable
+influenza-like illness,J11.1,PIDSR,ILI surveillance
+COVID-19,U07.1,PIDSR,notifiable
+pulmonary tuberculosis (bacteriologically confirmed),A15.0,NTP,PTB; common PH abbreviation
+pulmonary tuberculosis (clinically diagnosed),A16.2,NTP,PTB without confirmation
+HIV disease,B24,PIDSR,notifiable
+syphilis,A53.9,PIDSR,notifiable
+schistosomiasis,B65.2,PIDSR,endemic (S. japonicum)
+lymphatic filariasis,B74.0,PIDSR,endemic
+meningococcal infection,A39.9,PIDSR,notifiable
+community-acquired pneumonia,J18.9,common,CAP / CAP-MR / CAP-LR
+upper respiratory tract infection,J06.9,common,URTI
+acute bronchitis,J20.9,common,
+bronchial asthma,J45.9,common,BA abbreviation
+COPD,J44.9,common,
+acute pharyngitis,J02.9,common,
+acute tonsillitis,J03.9,common,
+acute sinusitis,J01.9,common,
+otitis media,H66.9,common,
+hypertension,I10,common,HPN / HTN / highblood
+type 2 diabetes,E11.9,common,DM2 / T2DM
+type 1 diabetes,E10.9,common,
+dyslipidemia,E78.5,common,
+ischemic heart disease,I25.9,common,
+heart failure,I50.9,common,CHF
+stroke,I64,common,CVD / CVA
+obesity,E66.9,common,
+gout,M10.9,common,
+chronic kidney disease,N18.9,common,CKD
+anemia,D64.9,common,
+iron deficiency anemia,D50.9,common,
+gastritis,K29.7,common,
+GERD,K21.9,common,
+peptic ulcer disease,K27.9,common,PUD
+acute appendicitis,K35.8,common,
+intestinal parasitism,B82.9,common,
+hemorrhoids,K64.9,common,moved from I84 in the 2016 WHO update
+urinary tract infection,N39.0,common,UTI
+scabies,B86,common,
+impetigo,L01.0,common,
+cellulitis,L03.9,common,
+tinea / fungal skin infection,B35.9,common,an-an / buni
+low back pain,M54.5,common,
+osteoarthritis,M19.9,common,
+depression,F32.9,common,
+anxiety,F41.9,common,
+normal pregnancy (prenatal visit),Z34.9,maternal,Konsulta / MCP
+pre-eclampsia,O14.9,maternal,
+moderate acute malnutrition,E44.0,child,
+severe acute malnutrition,E43,child,
+dehydration,E86,child,
+febrile seizure,R56.0,child,
+tobacco use / smoker,F17.2,status,smoker
+alcohol use,F10.1,status,
+fever,R50.9,symptom,lagnat
+cough,R05,symptom,ubo
+headache,R51,symptom,sakit ng ulo
+abdominal pain,R10.4,symptom,sakit ng tiyan
+nausea and vomiting,R11,symptom,suka
+shortness of breath,R06.0,symptom,hingal
+chest pain,R07.4,symptom,
+dizziness,R42,symptom,hilo
+pasma,UNMAPPABLE,folk,code the symptoms separately
+binat,UNMAPPABLE,folk,code the symptoms separately
+usog,UNMAPPABLE,folk,code the symptoms separately
