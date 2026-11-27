@@ -1,0 +1,260 @@
+concept,term,kind,language,source,line,status
+dengue without warning signs,dengue fever,name,en,06_Circular_2017-0019.txt,128,found in source
+dengue without warning signs,dengue without warning signs,name,en,07_AnnexA_MedicalCaseRates_2017.txt,2944,found in source
+dengue without warning signs,DF,abbrev,en,06_Circular_2017-0019.txt,128,found in source
+dengue without warning signs,dengue,name,en,06_Circular_2017-0019.txt,127,found in source
+dengue without warning signs,dengi,lay,tl,,,needs check
+dengue with warning signs,dengue with warning signs,name,en,08_AnnexA_MedicalCaseRates_2024.txt,572,found in source
+dengue with warning signs,DHF,abbrev,en,,,needs check
+dengue with warning signs,dengue hemorrhagic fever,name,en,,,needs check
+dengue with warning signs,DWWS,abbrev,en,,,needs check
+typhoid fever,typhoid fever,name,en,07_AnnexA_MedicalCaseRates_2017.txt,11225,found in source
+typhoid fever,enteric fever,name,en,,,needs check
+typhoid fever,tipus,lay,tl,,,needs check
+typhoid fever,tipos,lay,tl,,,needs check
+cholera,cholera,name,en,07_AnnexA_MedicalCaseRates_2017.txt,47,found in source
+cholera,kolera,lay,tl,,,needs check
+acute gastroenteritis / diarrhea,acute gastroenteritis,name,en,06_Circular_2017-0019.txt,116,found in source
+acute gastroenteritis / diarrhea,AGE,abbrev,en,08_AnnexA_MedicalCaseRates_2024.txt,8985,found in source
+acute gastroenteritis / diarrhea,LBM,abbrev,en,,,needs check
+acute gastroenteritis / diarrhea,loose bowel movement,name,en,,,needs check
+acute gastroenteritis / diarrhea,acute watery diarrhea,name,en,,,needs check
+acute gastroenteritis / diarrhea,pagtatae,lay,tl,,,needs check
+acute gastroenteritis / diarrhea,nagtatae,lay,tl,,,needs check
+acute gastroenteritis / diarrhea,kalibanga,lay,ceb,,,needs check
+acute gastroenteritis / diarrhea,nagkalibanga,lay,ceb,,,needs check
+leptospirosis,leptospirosis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,6227,found in source
+leptospirosis,lepto,abbrev,en,,,needs check
+measles,measles,name,en,06_Circular_2017-0019.txt,149,found in source
+measles,rubeola,name,en,,,needs check
+measles,tigdas,lay,tl,,,needs check
+measles,tipdas,lay,ceb,,,needs check
+chickenpox,chickenpox,name,en,07_AnnexA_MedicalCaseRates_2017.txt,11102,found in source
+chickenpox,varicella,name,en,07_AnnexA_MedicalCaseRates_2017.txt,11101,found in source
+chickenpox,bulutong-tubig,lay,tl,,,needs check
+chickenpox,bulutong,lay,tl,,,needs check
+hand foot and mouth disease,hand foot and mouth disease,name,en,,,needs check
+hand foot and mouth disease,HFMD,abbrev,en,09_PIDSR_MoP_3rd_2014.txt,1739,found in source
+pertussis,pertussis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14145,found in source
+pertussis,whooping cough,name,en,07_AnnexA_MedicalCaseRates_2017.txt,11233,found in source
+pertussis,ubong-dalahit,lay,tl,,,needs check
+diphtheria,diphtheria,name,en,07_AnnexA_MedicalCaseRates_2017.txt,3076,found in source
+rabies,rabies,name,en,04_ClaimForm2_2018.txt,100,found in source
+rabies,rabis,lay,tl,,,needs check
+tetanus,tetanus,name,en,07_AnnexA_MedicalCaseRates_2017.txt,12115,found in source
+tetanus,tetano,lay,tl,,,needs check
+malaria,malaria,name,en,07_AnnexA_MedicalCaseRates_2017.txt,11111,found in source
+malaria,malarya,lay,tl,,,needs check
+hepatitis A,hepatitis A,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14051,found in source
+hepatitis A,HAV,abbrev,en,,,needs check
+chronic hepatitis B,chronic hepatitis B,name,en,,,needs check
+chronic hepatitis B,HBV,abbrev,en,12_Mother_and_Child_Book.txt,720,found in source
+chronic hepatitis B,hepa B,abbrev,taglish,,,needs check
+influenza-like illness,influenza-like illness,name,en,09_PIDSR_MoP_3rd_2014.txt,489,found in source
+influenza-like illness,ILI,abbrev,en,09_PIDSR_MoP_3rd_2014.txt,489,found in source
+influenza-like illness,flu,name,en,TICO-19 en_fil,220,found in source
+influenza-like illness,trangkaso,lay,tl,,,needs check
+COVID-19,COVID-19,name,en,TICO-19 en_fil,5,found in source
+COVID-19,COVID,abbrev,en,TICO-19 en_fil,90,found in source
+COVID-19,SARS-CoV-2 infection,name,en,,,needs check
+pulmonary tuberculosis (bacteriologically confirmed),bacteriologically confirmed PTB,name,en,,,needs check
+pulmonary tuberculosis (bacteriologically confirmed),BC-PTB,abbrev,en,,,needs check
+pulmonary tuberculosis (bacteriologically confirmed),PTB,abbrev,en,,,needs check
+pulmonary tuberculosis (bacteriologically confirmed),pulmonary tuberculosis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,13909,found in source
+pulmonary tuberculosis (clinically diagnosed),clinically diagnosed PTB,name,en,,,needs check
+pulmonary tuberculosis (clinically diagnosed),CD-PTB,abbrev,en,,,needs check
+pulmonary tuberculosis (clinically diagnosed),TB,abbrev,en,04_ClaimForm2_2018.txt,98,found in source
+pulmonary tuberculosis (clinically diagnosed),tisis,lay,tl,,,needs check
+HIV disease,HIV,abbrev,en,04_ClaimForm2_2018.txt,112,found in source
+HIV disease,AIDS,abbrev,en,04_ClaimForm2_2018.txt,112,found in source
+HIV disease,PLHIV,abbrev,en,,,needs check
+syphilis,syphilis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,1838,found in source
+syphilis,sipilis,lay,tl,,,needs check
+schistosomiasis,schistosomiasis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,11265,found in source
+schistosomiasis,snail fever,name,en,,,needs check
+lymphatic filariasis,lymphatic filariasis,name,en,,,needs check
+lymphatic filariasis,elephantiasis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,12288,found in source
+meningococcal infection,meningococcemia,name,en,,,needs check
+meningococcal infection,meningococcal disease,name,en,08_AnnexA_MedicalCaseRates_2024.txt,347,found in source
+community-acquired pneumonia,community-acquired pneumonia,name,en,07_AnnexA_MedicalCaseRates_2017.txt,11211,found in source
+community-acquired pneumonia,CAP,abbrev,en,07_AnnexA_MedicalCaseRates_2017.txt,11213,found in source
+community-acquired pneumonia,CAP-MR,abbrev,en,,,needs check
+community-acquired pneumonia,CAP-LR,abbrev,en,,,needs check
+community-acquired pneumonia,PCAP,abbrev,en,,,needs check
+community-acquired pneumonia,pneumonia,name,en,06_Circular_2017-0019.txt,199,found in source
+community-acquired pneumonia,pulmonya,lay,tl,TICO-19 en_fil,75,found in source
+community-acquired pneumonia,pulmonya,lay,ceb,TICO-19 en_fil,75,found in source
+upper respiratory tract infection,upper respiratory tract infection,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14310,found in source
+upper respiratory tract infection,URTI,abbrev,en,,,needs check
+upper respiratory tract infection,common cold,name,en,,,needs check
+upper respiratory tract infection,sipon,lay,tl,,,needs check
+upper respiratory tract infection,sip-on,lay,ceb,,,needs check
+acute bronchitis,acute bronchitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14333,found in source
+acute bronchitis,brongkitis,lay,tl,,,needs check
+bronchial asthma,bronchial asthma,name,en,01_FPE_Form_AnnexG_2024.txt,111,found in source
+bronchial asthma,BA,abbrev,en,,,needs check
+bronchial asthma,asthma,name,en,01_FPE_Form_AnnexG_2024.txt,111,found in source
+bronchial asthma,hika,lay,tl,,,needs check
+bronchial asthma,hubak,lay,ceb,,,needs check
+COPD,COPD,abbrev,en,01_FPE_Form_AnnexG_2024.txt,112,found in source
+COPD,chronic obstructive pulmonary disease,name,en,07_AnnexA_MedicalCaseRates_2017.txt,1420,found in source
+COPD,emphysema,name,en,01_FPE_Form_AnnexG_2024.txt,112,found in source
+acute pharyngitis,acute pharyngitis,name,en,,,needs check
+acute pharyngitis,sore throat,name,en,,,needs check
+acute pharyngitis,masakit ang lalamunan,lay,tl,,,needs check
+acute tonsillitis,acute tonsillitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14317,found in source
+acute tonsillitis,tonsilitis,lay,tl,,,needs check
+acute sinusitis,acute sinusitis,name,en,,,needs check
+acute sinusitis,sinusitis,name,en,,,needs check
+otitis media,otitis media,name,en,06_Circular_2017-0019.txt,150,found in source
+otitis media,AOM,abbrev,en,,,needs check
+otitis media,luga,lay,tl,,,needs check
+hypertension,hypertension,name,en,01_FPE_Form_AnnexG_2024.txt,110,found in source
+hypertension,HPN,abbrev,en,,,needs check
+hypertension,HTN,abbrev,en,,,needs check
+hypertension,high blood,lay,taglish,12_Mother_and_Child_Book.txt,154,found in source
+hypertension,alta presyon,lay,tl,,,needs check
+hypertension,highblood,lay,taglish,,,needs check
+type 2 diabetes,type 2 diabetes mellitus,name,en,,,needs check
+type 2 diabetes,T2DM,abbrev,en,,,needs check
+type 2 diabetes,DM2,abbrev,en,,,needs check
+type 2 diabetes,DM type 2,abbrev,en,,,needs check
+type 2 diabetes,diabetes,name,en,01_FPE_Form_AnnexG_2024.txt,109,found in source
+type 2 diabetes,may sugar,lay,taglish,,,needs check
+type 2 diabetes,diyabetis,lay,tl,,,needs check
+type 1 diabetes,type 1 diabetes mellitus,name,en,,,needs check
+type 1 diabetes,T1DM,abbrev,en,,,needs check
+dyslipidemia,dyslipidemia,name,en,,,needs check
+dyslipidemia,high cholesterol,name,en,,,needs check
+dyslipidemia,mataas ang kolesterol,lay,tl,,,needs check
+ischemic heart disease,ischemic heart disease,name,en,07_AnnexA_MedicalCaseRates_2017.txt,6047,found in source
+ischemic heart disease,IHD,abbrev,en,,,needs check
+ischemic heart disease,CAD,abbrev,en,07_AnnexA_MedicalCaseRates_2017.txt,14309,found in source
+ischemic heart disease,coronary artery disease,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14306,found in source
+heart failure,heart failure,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4750,found in source
+heart failure,CHF,abbrev,en,,,needs check
+heart failure,congestive heart failure,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4753,found in source
+stroke,stroke,name,en,01_FPE_Form_AnnexG_2024.txt,110,found in source
+stroke,CVA,abbrev,en,07_AnnexA_MedicalCaseRates_2017.txt,13613,found in source
+stroke,cerebrovascular accident,name,en,07_AnnexA_MedicalCaseRates_2017.txt,13572,found in source
+stroke,na-stroke,lay,taglish,,,needs check
+obesity,obesity,name,en,06_Circular_2017-0019.txt,160,found in source
+obesity,obese,name,en,07_AnnexA_MedicalCaseRates_2017.txt,2965,found in source
+obesity,sobrang taba,lay,tl,,,needs check
+gout,gout,name,en,07_AnnexA_MedicalCaseRates_2017.txt,525,found in source
+gout,gouty arthritis,name,en,,,needs check
+chronic kidney disease,chronic kidney disease,name,en,07_AnnexA_MedicalCaseRates_2017.txt,1389,found in source
+chronic kidney disease,CKD,abbrev,en,,,needs check
+chronic kidney disease,sakit sa bato,lay,tl,,,needs check
+anemia,anemia,name,en,07_AnnexA_MedicalCaseRates_2017.txt,261,found in source
+anemia,anemic,name,en,,,needs check
+anemia,kulang sa dugo,lay,tl,,,needs check
+iron deficiency anemia,iron deficiency anemia,name,en,,,needs check
+iron deficiency anemia,IDA,abbrev,en,,,needs check
+gastritis,gastritis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,162,found in source
+gastritis,hyperacidity,name,en,,,needs check
+GERD,GERD,abbrev,en,,,needs check
+GERD,gastroesophageal reflux disease,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4198,found in source
+GERD,acid reflux,name,en,,,needs check
+peptic ulcer disease,peptic ulcer disease,name,en,07_AnnexA_MedicalCaseRates_2017.txt,10858,found in source
+peptic ulcer disease,PUD,abbrev,en,,,needs check
+peptic ulcer disease,ulser,lay,tl,,,needs check
+acute appendicitis,acute appendicitis,name,en,,,needs check
+acute appendicitis,appendicitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,249,found in source
+acute appendicitis,apendisitis,lay,tl,,,needs check
+intestinal parasitism,intestinal parasitism,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14291,found in source
+intestinal parasitism,soil-transmitted helminthiasis,name,en,,,needs check
+intestinal parasitism,bulate,lay,tl,,,needs check
+intestinal parasitism,may bulate,lay,tl,,,needs check
+hemorrhoids,hemorrhoids,name,en,,,needs check
+hemorrhoids,almoranas,lay,tl,,,needs check
+urinary tract infection,urinary tract infection,name,en,07_AnnexA_MedicalCaseRates_2017.txt,9076,found in source
+urinary tract infection,UTI,abbrev,en,,,needs check
+urinary tract infection,impeksyon sa ihi,lay,tl,,,needs check
+scabies,scabies,name,en,,,needs check
+scabies,galis,lay,tl,,,needs check
+scabies,kagid,lay,ceb,,,needs check
+impetigo,impetigo,name,en,,,needs check
+cellulitis,cellulitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,18,found in source
+tinea / fungal skin infection,tinea,name,en,,,needs check
+tinea / fungal skin infection,tinea corporis,name,en,,,needs check
+tinea / fungal skin infection,tinea cruris,name,en,,,needs check
+tinea / fungal skin infection,buni,lay,tl,,,needs check
+low back pain,low back pain,name,en,07_AnnexA_MedicalCaseRates_2017.txt,888,found in source
+low back pain,LBP,abbrev,en,,,needs check
+low back pain,masakit ang balakang,lay,tl,,,needs check
+low back pain,sakit ng likod,lay,tl,,,needs check
+osteoarthritis,osteoarthritis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,666,found in source
+osteoarthritis,OA,abbrev,en,,,needs check
+depression,depression,name,en,07_AnnexA_MedicalCaseRates_2017.txt,10,found in source
+depression,major depressive disorder,name,en,,,needs check
+depression,MDD,abbrev,en,,,needs check
+anxiety,anxiety,name,en,07_AnnexA_MedicalCaseRates_2017.txt,8168,found in source
+anxiety,anxiety disorder,name,en,07_AnnexA_MedicalCaseRates_2017.txt,8168,found in source
+anxiety,GAD,abbrev,en,,,needs check
+normal pregnancy (prenatal visit),prenatal check-up,name,en,,,needs check
+normal pregnancy (prenatal visit),pregnancy uterine,name,en,,,needs check
+normal pregnancy (prenatal visit),buntis,lay,tl,,,needs check
+normal pregnancy (prenatal visit),nagdadalang-tao,lay,tl,,,needs check
+pre-eclampsia,pre-eclampsia,name,en,07_AnnexA_MedicalCaseRates_2017.txt,7571,found in source
+pre-eclampsia,preeclampsia,name,en,,,needs check
+moderate acute malnutrition,moderate acute malnutrition,name,en,,,needs check
+moderate acute malnutrition,MAM,abbrev,en,,,needs check
+severe acute malnutrition,severe acute malnutrition,name,en,,,needs check
+severe acute malnutrition,SAM,abbrev,en,,,needs check
+severe acute malnutrition,malnourished,name,en,,,needs check
+dehydration,dehydration,name,en,07_AnnexA_MedicalCaseRates_2017.txt,150,found in source
+dehydration,dehydrated,name,en,,,needs check
+dehydration,dehydrated,name,taglish,,,needs check
+febrile seizure,febrile seizure,name,en,,,needs check
+febrile seizure,febrile convulsion,name,en,,,needs check
+febrile seizure,kombulsyon,lay,tl,,,needs check
+febrile seizure,nangisay,lay,tl,,,needs check
+tobacco use / smoker,smoker,name,en,,,needs check
+tobacco use / smoker,current smoker,name,en,,,needs check
+tobacco use / smoker,naninigarilyo,lay,tl,,,needs check
+alcohol use,alcoholic beverage drinker,name,en,,,needs check
+alcohol use,alcohol drinker,name,en,,,needs check
+alcohol use,umiinom ng alak,lay,tl,,,needs check
+fever,fever,name,en,01_FPE_Form_AnnexG_2024.txt,26,found in source
+fever,febrile,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4157,found in source
+fever,lagnat,lay,tl,TICO-19 en_fil,127,found in source
+fever,nilalagnat,lay,tl,,,needs check
+fever,hilanat,lay,ceb,TICO-19 en_ceb,103,found in source
+cough,cough,name,en,01_FPE_Form_AnnexG_2024.txt,34,found in source
+cough,ubo,lay,tl,,,needs check
+cough,inuubo,lay,tl,,,needs check
+cough,ubo,lay,ceb,,,needs check
+headache,headache,name,en,01_FPE_Form_AnnexG_2024.txt,26,found in source
+headache,sakit ng ulo,lay,tl,,,needs check
+headache,masakit ang ulo,lay,tl,,,needs check
+headache,sakit sa ulo,lay,ceb,,,needs check
+abdominal pain,abdominal pain,name,en,01_FPE_Form_AnnexG_2024.txt,44,found in source
+abdominal pain,sakit ng tiyan,lay,tl,,,needs check
+abdominal pain,masakit ang tiyan,lay,tl,,,needs check
+abdominal pain,sakit sa tiyan,lay,ceb,,,needs check
+nausea and vomiting,nausea and vomiting,name,en,,,needs check
+nausea and vomiting,vomiting,name,en,01_FPE_Form_AnnexG_2024.txt,44,found in source
+nausea and vomiting,pagsusuka,lay,tl,,,needs check
+nausea and vomiting,nagsusuka,lay,tl,,,needs check
+nausea and vomiting,nagsuka,lay,ceb,,,needs check
+shortness of breath,shortness of breath,name,en,12_Mother_and_Child_Book.txt,153,found in source
+shortness of breath,difficulty of breathing,name,en,,,needs check
+shortness of breath,DOB,abbrev,en,,,needs check
+shortness of breath,hirap huminga,lay,tl,,,needs check
+shortness of breath,hinihingal,lay,tl,,,needs check
+shortness of breath,lisod ginhawa,lay,ceb,,,needs check
+chest pain,chest pain,name,en,01_FPE_Form_AnnexG_2024.txt,34,found in source
+chest pain,sakit ng dibdib,lay,tl,,,needs check
+chest pain,masakit ang dibdib,lay,tl,,,needs check
+dizziness,dizziness,name,en,02_ClaimForm4_2020.txt,73,found in source
+dizziness,nahihilo,lay,tl,,,needs check
+dizziness,hilo,lay,tl,,,needs check
+dizziness,lipong,lay,ceb,,,needs check
+pasma,pasma,folk,tl,,,needs check
+pasma,napasma,folk,tl,,,needs check
+binat,binat,folk,tl,,,needs check
+binat,nabinat,folk,tl,,,needs check
+usog,usog,folk,tl,,,needs check
+usog,nausog,folk,tl,,,needs check
+usog,buyag,folk,ceb,,,needs check

@@ -8,18 +8,23 @@ updated: 2026-11-27
 Back to [[00 Home]] · Plain-English notes, not legal advice.
 
 ## Gemma (default base model)
-Source: ai.google.dev/gemma/terms. Fine-tuned weights are a "Model Derivative".
+Source: gemma.ai/resources/terms (Terms last modified 2026-04-01; ai.google.dev/gemma/terms now redirects there) and gemma.ai/resources/prohibited-use (Policy last modified 2024-02-21). Fine-tuned weights are a "Model Derivative". Read 2026-11-27.
 
-When publishing:
-- [ ] Pass on the use restrictions (Prohibited Use Policy) in the model's license / model card
-- [ ] Include a copy of the Gemma Terms of Use
-- [ ] Mark that files were modified
-- [ ] Add a `NOTICE` file: "Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms"
+When publishing (Terms §3.1):
+- [ ] Include the use restrictions (§3.2, Prohibited Use Policy) as an **enforceable provision** in our licence text, and tell users the model is subject to them
+- [ ] Give recipients a **copy of the Gemma Terms of Use** (put the text in the repo/HF upload)
+- [ ] Mark modified files with a prominent "modified" notice
+- [ ] Add a `NOTICE` file: "Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms"
+- [ ] Our own terms (e.g. dataset CC BY 4.0) must not conflict with the Gemma Terms
 - [ ] No Google branding or implied endorsement
 
+Medical use (Prohibited Use Policy, checked):
+- Prohibits unlicensed practice of medicine, **misleading claims of expertise in health**, and **automated decisions that affect healthcare**.
+- A research/hackathon coding assistant is not obviously prohibited, **if** we frame it as decision support: outputs are suggestions a trained coder/clinician must review; not for diagnosis or automated claims; not validated on real patients. Put this in the model card's intended use and limitations. (Our reading, not legal advice.)
+
 Watch out:
-- Using Gemma to **generate synthetic data** that trains another model makes that model a Gemma derivative too.
-- [ ] Read the **Prohibited Use Policy** for limits on medical use.
+- Using Gemma to **generate synthetic data** that trains a *non-Gemma* model makes that model a Gemma derivative too. Our fine-tune is already Gemma-based, so this doesn't change anything for us.
+- Google claims no rights in outputs; we are responsible for them.
 
 ## Llama 3.2 (comparison model)
 Community license: pass-along terms, "Built with Llama" attribution, naming rules. Access reviewed by Meta.

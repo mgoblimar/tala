@@ -54,3 +54,15 @@ python probe/run_probe.py --suite all
 | 2026-11-27 | gemma3:4b (4-bit) | Ollama | imci (3) | 2/3 | `results/imci_gemma3_4b_20261127-094132.jsonl` |
 | 2026-11-27 | google/gemma-3-4b-it (bf16) | Modal L4 | coding (32) | **20/32 (63%)** | `results/coding_google_gemma-3-4b-it_20261127-105618.jsonl` |
 | 2026-11-27 | google/gemma-3-4b-it (bf16) | Modal L4 | imci (30) | **13/30 (43%)** | `results/imci_google_gemma-3-4b-it_20261127-105706.jsonl` |
+
+## Official scope-B baseline (test set A + B)
+Runner: `coder/run_eval.py` (prompt `coder/prompt.py` v1, temperature 0, max 600 tokens). Results are git-ignored in `coder/results/`; the numbers are recorded here.
+
+| Date | Model | Where | Notes | Category F1 | Exact-code F1 | Invalid codes | Bad JSON |
+|---|---|---|---|---|---|---|---|
+| 2026-11-27 | google/gemma-3-4b-it (bf16) | Modal L4 | 83 | **0.33** | 0.23 | 21% | 0% |
+
+By slice and language (category F1): Slice A English 0.42 · **Slice B PH 0.27** · Tagalog 0.24 · Taglish 0.25 (ceb/ilo/hil/war have 1–2 notes each, too few to read).
+File: `scopeB_google_gemma-3-4b-it_v1_20261127-224212.summary.json`.
+
+What goes wrong: it codes symptoms (fever R50.9, headache R51) instead of the diagnosis (dengue, typhoid, leptospirosis), and invents US-only or non-existent codes. Test set codes are still AI-drafted, so re-run after the human review.

@@ -7,7 +7,9 @@ from pathlib import Path
 from coder.icd10 import UNMAPPABLE, category, is_valid, load_code_set, normalize_code
 from coder.output import parse_findings
 from coder.scoring import Counts, match_note, prf, score_dataset
+from coder.testset import load_slice_a, load_slice_b, parse_findings_cell
 from tools.build_code_set import extract_codes
+from tools.ground_lexicon import find_term
 from tools.build_cm_code_set import extract_cm_codes
 
 CODES = frozenset({"A97.0", "A97.1", "I10", "E11.9", "J18.9", "A15.0"})
@@ -186,6 +188,70 @@ class ExtractCmCodesTests(unittest.TestCase):
 
     def test_skips_malformed_rows(self):
         self.assertEqual(extract_cm_codes(["junk", "00001 1234    0 x"]), [])
+
+
+class TestSetTests(unittest.TestCase):
+    def test_parse_findings_cell_splits_findings_and_alternatives(self):
+        self.assertEqual(
+            parse_findings_cell(" A97.0 ; J18.9|J18.92 ;UNMAPPABLE"),
+            [["A97.0"], ["J18.9", "J18.92"], ["UNMAPPABLE"]],
+        )
+
+    def test_parse_findings_cell_rejects_empty_finding(self):
+        with self.assertRaises(ValueError):
+            parse_findings_cell("I10; ;E11.9")
+
+    def test_load_slice_b_reads_csv_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "b.csv"
+            path.write_text(
+                "id,setting,form_style,language,note,findings,writer\n"
+                'b01,primary,FPE,tl,"Lagnat, ubo. Imp: CAP",J18.9|J18.92,AI\n'
+                "b02,,,,,,\n",
+                encoding="utf-8",
+            )
+            rows = load_slice_b(path)
+        self.assertEqual(len(rows), 1)  # empty template rows are skipped
+        self.assertEqual(rows[0]["id"], "b01")
+        self.assertEqual(rows[0]["text"], "Lagnat, ubo. Imp: CAP")
+        self.assertEqual(rows[0]["gold"], [["J18.9", "J18.92"]])
+        self.assertEqual(rows[0]["slice"], "B")
+
+    def test_load_slice_b_handles_bom_and_missing_columns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "b.csv"
+            header = "id,setting,form_style,language,note,findings,writer\n"
+            bom = chr(0xFEFF)
+            path.write_bytes((bom + header + 'b01,,,tl,"Ubo",J06.9,AI\n').encode("utf-8"))
+            self.assertEqual(load_slice_b(path)[0]["id"], "b01")
+            path.write_text(header + 'b02,,,tl,"Ubo",,AI\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing findings"):
+                load_slice_b(path)
+
+    def test_load_slice_a_reads_jsonl(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "a.jsonl"
+            path.write_text(
+                '{"id": "a01", "language": "en", "text": "x", "gold": [["I10"]]}\n\n',
+                encoding="utf-8",
+            )
+            rows = load_slice_a(path)
+        self.assertEqual(rows, [{"id": "a01", "slice": "A", "language": "en",
+                                 "text": "x", "gold": [["I10"]]}])
+
+
+class GroundLexiconTests(unittest.TestCase):
+    def test_finds_whole_word_case_insensitive_with_line(self):
+        docs = {"doc": ["Intro", "Signs: Lagnat at ubo"]}
+        self.assertEqual(find_term("lagnat", "lay", docs), ("doc", 2))
+
+    def test_does_not_match_inside_other_words(self):
+        docs = {"doc": ["pagtatae", "a cough"]}
+        self.assertIsNone(find_term("tae", "lay", docs))
+
+    def test_short_abbreviations_must_match_case(self):
+        docs = {"doc": ["patient age 45", "Imp: AGE"]}
+        self.assertEqual(find_term("AGE", "abbrev", docs), ("doc", 2))
 
 
 if __name__ == "__main__":

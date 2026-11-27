@@ -49,7 +49,10 @@ Training rows are synthetic, but every ingredient comes from a real source in [[
 | Folk illnesses | Tan 2008, Abad 2014 (cited, not copied) → `UNMAPPABLE` + symptom codes |
 | Drug names | Philippine National Formulary |
 
-Each lexicon entry records its source and page, so the datasheet can show where every term came from.
+Each lexicon entry records its source and line, so the datasheet can show where every term came from.
+
+> [!note] Lexicon status (2026-11-27)
+> `data/lexicon/terms.csv` (259 terms, drafted by Claude) → `tools/ground_lexicon.py` → `terms_grounded.csv`. 90 terms were found in a downloaded source (PhilHealth/DOH texts, TICO-19); the other 169 are marked **needs check**. Most Tagalog/Cebuano lay terms aren't in any downloaded document, so they need a native speaker. A term found in a source shows the word is used, not that it maps to our concept.
 
 Pipeline: lexicon → template generator (labels known by construction) → LLM paraphrase into Taglish/Tagalog/regional language → validator (codes kept, JSON valid) → de-duplicate and leakage check against the test set → human spot check → Adaption.
 

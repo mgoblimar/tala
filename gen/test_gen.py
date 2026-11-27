@@ -1,0 +1,125 @@
+"""Tests for the note generator: labels must follow the coding rules by construction.
+
+Run from the project root:
+    python -m unittest discover -s gen -t .
+"""
+
+import json
+import random
+import unittest
+from pathlib import Path
+
+from coder.output import parse_findings
+from gen.generate import Concept, build_note, generate, load_concepts
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _concepts() -> dict[str, Concept]:
+    def concept(name, code, group, lay=None):
+        by_lang = {"en": {"name": [name]}}
+        if lay:
+            by_lang["tl"] = {"lay": [lay]}
+        return Concept(name=name, code=code, group=group, terms=by_lang)
+
+    return {
+        "fever": concept("fever", "R50.9", "symptom", "lagnat"),
+        "cough": concept("cough", "R05", "symptom", "ubo"),
+        "headache": concept("headache", "R51", "symptom", "sakit ng ulo"),
+        "community-acquired pneumonia": concept("community-acquired pneumonia", "J18.9", "common"),
+        "hypertension": concept("hypertension", "I10", "common", "alta presyon"),
+        "tobacco use / smoker": concept("tobacco use / smoker", "F17.2", "status", "naninigarilyo"),
+        "pasma": concept("pasma", "UNMAPPABLE", "folk"),
+    }
+
+
+class BuildNoteTests(unittest.TestCase):
+    def test_symptoms_explained_by_diagnosis_are_not_coded(self):
+        concepts = _concepts()
+        note = build_note(random.Random(1), concepts, kind="diagnosis", language="taglish",
+                          diagnoses=["community-acquired pneumonia"], negated=[])
+        codes = [f["icd10"] for f in note["findings"]]
+        self.assertEqual(codes, ["J18.9"])
+        self.assertIn("pneumonia", note["text"].lower())
+
+    def test_negated_symptom_appears_in_text_but_not_in_findings(self):
+        concepts = _concepts()
+        note = build_note(random.Random(2), concepts, kind="symptoms", language="tl",
+                          symptoms=["cough"], negated=["fever"])
+        self.assertIn("walang lagnat", note["text"].lower())
+        self.assertEqual([f["icd10"] for f in note["findings"]], ["R05"])
+
+    def test_folk_illness_is_unmappable_plus_its_symptoms(self):
+        concepts = _concepts()
+        note = build_note(random.Random(3), concepts, kind="folk", language="tl",
+                          folk="pasma", symptoms=["headache"], negated=[])
+        codes = sorted(f["icd10"] for f in note["findings"])
+        self.assertEqual(codes, ["R51", "UNMAPPABLE"])
+        self.assertIn("pasma", note["text"].lower())
+
+    def test_status_and_comorbidity_are_coded(self):
+        concepts = _concepts()
+        note = build_note(random.Random(4), concepts, kind="diagnosis", language="en",
+                          diagnoses=["community-acquired pneumonia"], comorbid=["hypertension"],
+                          status=["tobacco use / smoker"], negated=[])
+        self.assertEqual(sorted(f["icd10"] for f in note["findings"]), ["F17.2", "I10", "J18.9"])
+
+    def test_every_mention_appears_in_the_note(self):
+        concepts = _concepts()
+        note = build_note(random.Random(5), concepts, kind="diagnosis", language="taglish",
+                          diagnoses=["community-acquired pneumonia"], comorbid=["hypertension"],
+                          negated=["headache"])
+        for finding in note["findings"]:
+            self.assertIn(finding["mention"], note["text"])
+
+
+class GenerateTests(unittest.TestCase):
+    def test_real_lexicon_rows_parse_and_are_deterministic(self):
+        concepts = load_concepts(ROOT / "data/lexicon/target_conditions.csv",
+                                 ROOT / "data/lexicon/terms.csv")
+        first = generate(concepts, n=40, seed=7)
+        again = generate(concepts, n=40, seed=7)
+        self.assertEqual(first, again)
+        self.assertEqual(len({row["id"] for row in first}), 40)
+        for row in first:
+            codes, error = parse_findings(row["completion"])
+            self.assertIsNone(error, row)
+            self.assertEqual(codes, [f["icd10"] for f in json.loads(row["completion"])["findings"]])
+            self.assertTrue(codes, row)
+
+
+class InvariantTests(unittest.TestCase):
+    """Property checks over many generated rows on the real lexicon."""
+
+    def test_labels_follow_the_coding_rules(self):
+        from gen.generate import SYMPTOMS_OF
+
+        concepts = load_concepts(ROOT / "data/lexicon/target_conditions.csv",
+                                 ROOT / "data/lexicon/terms.csv")
+        self.assertTrue(set(SYMPTOMS_OF) <= set(concepts))
+        for row in generate(concepts, n=600, seed=11):
+            findings = json.loads(row["completion"])["findings"]
+            codes = [f["icd10"] for f in findings]
+            self.assertEqual(len(codes), len(set(codes)), row)
+            for finding in findings:
+                self.assertIn(finding["mention"], row["note"], row)
+            folk = "UNMAPPABLE" in codes
+            self.assertEqual(folk, row["kind"] == "folk", row)
+            symptom_codes = {c.code for c in concepts.values() if c.group == "symptom"}
+            if row["kind"] == "diagnosis":
+                self.assertFalse(symptom_codes & set(codes), row)
+            else:
+                self.assertTrue(symptom_codes & set(codes), row)
+
+    def test_terms_are_unique_across_concepts(self):
+        import csv
+
+        seen = {}
+        with open(ROOT / "data/lexicon/terms.csv", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                key = (row["term"].lower(), row["language"])
+                self.assertEqual(seen.setdefault(key, row["concept"]), row["concept"], key)
+
+
+if __name__ == "__main__":
+    unittest.main()

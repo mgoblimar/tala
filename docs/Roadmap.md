@@ -37,13 +37,13 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [x] Smoke test on [[Local Ollama]] (3 cases)
 - [x] Full probe: Gemma 3 4B (coding 63%, IMCI 43%)
 - [ ] Full probe: Llama 3.2 3B (after Meta approves access)
-- [ ] Read Gemma Prohibited Use Policy (see [[Licensing]])
+- [x] Read Gemma Prohibited Use Policy → allowed if framed as decision support, not automated diagnosis (see [[Licensing]])
 - [x] **Decide idea** → [[Taglish to ICD-10 Coder]], scope B (note → coded JSON) + OCR demo
 - [x] Writer brief for volunteer note writers: [Clinical Note Writer Brief](https://claude.ai/artifact/VFSLKdL8UTQbSHxopZP6UA) (share it before sending)
 - [ ] Recruit 2–4 writers (nurses, midwives, BHWs, med students); notes due Nov 30
 - [ ] Clinician adds expected codes to the human-written notes
-- [ ] Build scope-B probe: human-written notes with expected JSON (frozen test set); per-finding scorer
-- [ ] Run scope-B baseline on Gemma (and Llama if approved) → confirm base model
+- [x] Scope-B runner `coder/run_eval.py` (test set A+B, per-finding scorer, per-language report)
+- [x] Scope-B baseline on Gemma (Modal): category F1 0.33 (PH notes 0.27) → see [[Baseline Probe]]
 - [ ] Email NTHC about SNOMED (optional, don't wait on it)
 - [x] Source search: forms, codes, patient language → [[Data Sources PH]] (2026-11-27)
 - [x] Download the source shortlist into `sources/` (12 files, ~12 MB)
@@ -62,8 +62,10 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 
 ## Stage 2 — Dataset (Dec 1–5)
 - [ ] Freeze the test set first (hand-written notes, never trained on)
-- [ ] Build term → code lexicon: ~50–100 concepts × local synonyms, abbreviations, languages; ICD-10 + LOINC
-- [ ] Note generator: combine lexicon terms into realistic notes with known JSON
+- [x] Draft term lexicon: 259 terms for all 80 concepts → `data/lexicon/terms.csv` (2026-11-27)
+- [x] Ground it against downloaded sources (`tools/ground_lexicon.py`): 90/259 found; only 5/79 lay terms found
+- [ ] Native-speaker / clinician check of the 169 "needs check" terms (mostly Tagalog/Cebuano lay terms)
+- [x] Note generator v0 `gen/generate.py` (template notes, labels correct by construction); rewording step still to do
 - [ ] Validator: ICD-10/LOINC code lists, JSON schema, FHIR output
 - [ ] Generate seed rows (1,500–3,000), clean per [[Data Plan]]
 - [ ] Clinician review of a sample; native-speaker check for Cebuano/Ilocano

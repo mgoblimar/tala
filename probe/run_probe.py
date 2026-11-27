@@ -82,7 +82,7 @@ def read_config():
     return {name: os.environ[name] for name in names}
 
 
-def chat(config, system_prompt, user_text):
+def chat(config, system_prompt, user_text, max_tokens=MAX_REPLY_TOKENS):
     """Call /chat/completions once; return (reply_text, error_message)."""
     url = config["PROBE_BASE_URL"].rstrip("/") + "/chat/completions"
     body = json.dumps({
@@ -92,7 +92,7 @@ def chat(config, system_prompt, user_text):
             {"role": "user", "content": user_text},
         ],
         "temperature": 0,
-        "max_tokens": MAX_REPLY_TOKENS,
+        "max_tokens": max_tokens,
     }).encode("utf-8")
     request = urllib.request.Request(url, data=body, method="POST", headers={
         "Content-Type": "application/json",
@@ -101,11 +101,13 @@ def chat(config, system_prompt, user_text):
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
             payload = json.loads(response.read().decode("utf-8"))
-        return payload["choices"][0]["message"]["content"], None
+        content = payload["choices"][0]["message"]["content"]
+        return (content, None) if content else (None, "empty content")
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", errors="replace")[:300]
         return None, f"HTTP {error.code}: {detail}"
-    except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as error:
+    except (OSError, KeyError, IndexError, TypeError, ValueError) as error:
+        # OSError covers URLError, timeouts and dropped connections.
         return None, f"{type(error).__name__}: {error}"
 
 

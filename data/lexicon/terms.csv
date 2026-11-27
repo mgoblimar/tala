@@ -1,0 +1,260 @@
+concept,term,kind,language
+dengue without warning signs,dengue fever,name,en
+dengue without warning signs,dengue without warning signs,name,en
+dengue without warning signs,DF,abbrev,en
+dengue without warning signs,dengue,name,en
+dengue without warning signs,dengi,lay,tl
+dengue with warning signs,dengue with warning signs,name,en
+dengue with warning signs,DHF,abbrev,en
+dengue with warning signs,dengue hemorrhagic fever,name,en
+dengue with warning signs,DWWS,abbrev,en
+typhoid fever,typhoid fever,name,en
+typhoid fever,enteric fever,name,en
+typhoid fever,tipus,lay,tl
+typhoid fever,tipos,lay,tl
+cholera,cholera,name,en
+cholera,kolera,lay,tl
+acute gastroenteritis / diarrhea,acute gastroenteritis,name,en
+acute gastroenteritis / diarrhea,AGE,abbrev,en
+acute gastroenteritis / diarrhea,LBM,abbrev,en
+acute gastroenteritis / diarrhea,loose bowel movement,name,en
+acute gastroenteritis / diarrhea,acute watery diarrhea,name,en
+acute gastroenteritis / diarrhea,pagtatae,lay,tl
+acute gastroenteritis / diarrhea,nagtatae,lay,tl
+acute gastroenteritis / diarrhea,kalibanga,lay,ceb
+acute gastroenteritis / diarrhea,nagkalibanga,lay,ceb
+leptospirosis,leptospirosis,name,en
+leptospirosis,lepto,abbrev,en
+measles,measles,name,en
+measles,rubeola,name,en
+measles,tigdas,lay,tl
+measles,tipdas,lay,ceb
+chickenpox,chickenpox,name,en
+chickenpox,varicella,name,en
+chickenpox,bulutong-tubig,lay,tl
+chickenpox,bulutong,lay,tl
+hand foot and mouth disease,hand foot and mouth disease,name,en
+hand foot and mouth disease,HFMD,abbrev,en
+pertussis,pertussis,name,en
+pertussis,whooping cough,name,en
+pertussis,ubong-dalahit,lay,tl
+diphtheria,diphtheria,name,en
+rabies,rabies,name,en
+rabies,rabis,lay,tl
+tetanus,tetanus,name,en
+tetanus,tetano,lay,tl
+malaria,malaria,name,en
+malaria,malarya,lay,tl
+hepatitis A,hepatitis A,name,en
+hepatitis A,HAV,abbrev,en
+chronic hepatitis B,chronic hepatitis B,name,en
+chronic hepatitis B,HBV,abbrev,en
+chronic hepatitis B,hepa B,abbrev,taglish
+influenza-like illness,influenza-like illness,name,en
+influenza-like illness,ILI,abbrev,en
+influenza-like illness,flu,name,en
+influenza-like illness,trangkaso,lay,tl
+COVID-19,COVID-19,name,en
+COVID-19,COVID,abbrev,en
+COVID-19,SARS-CoV-2 infection,name,en
+pulmonary tuberculosis (bacteriologically confirmed),bacteriologically confirmed PTB,name,en
+pulmonary tuberculosis (bacteriologically confirmed),BC-PTB,abbrev,en
+pulmonary tuberculosis (bacteriologically confirmed),PTB,abbrev,en
+pulmonary tuberculosis (bacteriologically confirmed),pulmonary tuberculosis,name,en
+pulmonary tuberculosis (clinically diagnosed),clinically diagnosed PTB,name,en
+pulmonary tuberculosis (clinically diagnosed),CD-PTB,abbrev,en
+pulmonary tuberculosis (clinically diagnosed),TB,abbrev,en
+pulmonary tuberculosis (clinically diagnosed),tisis,lay,tl
+HIV disease,HIV,abbrev,en
+HIV disease,AIDS,abbrev,en
+HIV disease,PLHIV,abbrev,en
+syphilis,syphilis,name,en
+syphilis,sipilis,lay,tl
+schistosomiasis,schistosomiasis,name,en
+schistosomiasis,snail fever,name,en
+lymphatic filariasis,lymphatic filariasis,name,en
+lymphatic filariasis,elephantiasis,name,en
+meningococcal infection,meningococcemia,name,en
+meningococcal infection,meningococcal disease,name,en
+community-acquired pneumonia,community-acquired pneumonia,name,en
+community-acquired pneumonia,CAP,abbrev,en
+community-acquired pneumonia,CAP-MR,abbrev,en
+community-acquired pneumonia,CAP-LR,abbrev,en
+community-acquired pneumonia,PCAP,abbrev,en
+community-acquired pneumonia,pneumonia,name,en
+community-acquired pneumonia,pulmonya,lay,tl
+community-acquired pneumonia,pulmonya,lay,ceb
+upper respiratory tract infection,upper respiratory tract infection,name,en
+upper respiratory tract infection,URTI,abbrev,en
+upper respiratory tract infection,common cold,name,en
+upper respiratory tract infection,sipon,lay,tl
+upper respiratory tract infection,sip-on,lay,ceb
+acute bronchitis,acute bronchitis,name,en
+acute bronchitis,brongkitis,lay,tl
+bronchial asthma,bronchial asthma,name,en
+bronchial asthma,BA,abbrev,en
+bronchial asthma,asthma,name,en
+bronchial asthma,hika,lay,tl
+bronchial asthma,hubak,lay,ceb
+COPD,COPD,abbrev,en
+COPD,chronic obstructive pulmonary disease,name,en
+COPD,emphysema,name,en
+acute pharyngitis,acute pharyngitis,name,en
+acute pharyngitis,sore throat,name,en
+acute pharyngitis,masakit ang lalamunan,lay,tl
+acute tonsillitis,acute tonsillitis,name,en
+acute tonsillitis,tonsilitis,lay,tl
+acute sinusitis,acute sinusitis,name,en
+acute sinusitis,sinusitis,name,en
+otitis media,otitis media,name,en
+otitis media,AOM,abbrev,en
+otitis media,luga,lay,tl
+hypertension,hypertension,name,en
+hypertension,HPN,abbrev,en
+hypertension,HTN,abbrev,en
+hypertension,high blood,lay,taglish
+hypertension,alta presyon,lay,tl
+hypertension,highblood,lay,taglish
+type 2 diabetes,type 2 diabetes mellitus,name,en
+type 2 diabetes,T2DM,abbrev,en
+type 2 diabetes,DM2,abbrev,en
+type 2 diabetes,DM type 2,abbrev,en
+type 2 diabetes,diabetes,name,en
+type 2 diabetes,may sugar,lay,taglish
+type 2 diabetes,diyabetis,lay,tl
+type 1 diabetes,type 1 diabetes mellitus,name,en
+type 1 diabetes,T1DM,abbrev,en
+dyslipidemia,dyslipidemia,name,en
+dyslipidemia,high cholesterol,name,en
+dyslipidemia,mataas ang kolesterol,lay,tl
+ischemic heart disease,ischemic heart disease,name,en
+ischemic heart disease,IHD,abbrev,en
+ischemic heart disease,CAD,abbrev,en
+ischemic heart disease,coronary artery disease,name,en
+heart failure,heart failure,name,en
+heart failure,CHF,abbrev,en
+heart failure,congestive heart failure,name,en
+stroke,stroke,name,en
+stroke,CVA,abbrev,en
+stroke,cerebrovascular accident,name,en
+stroke,na-stroke,lay,taglish
+obesity,obesity,name,en
+obesity,obese,name,en
+obesity,sobrang taba,lay,tl
+gout,gout,name,en
+gout,gouty arthritis,name,en
+chronic kidney disease,chronic kidney disease,name,en
+chronic kidney disease,CKD,abbrev,en
+chronic kidney disease,sakit sa bato,lay,tl
+anemia,anemia,name,en
+anemia,anemic,name,en
+anemia,kulang sa dugo,lay,tl
+iron deficiency anemia,iron deficiency anemia,name,en
+iron deficiency anemia,IDA,abbrev,en
+gastritis,gastritis,name,en
+gastritis,hyperacidity,name,en
+GERD,GERD,abbrev,en
+GERD,gastroesophageal reflux disease,name,en
+GERD,acid reflux,name,en
+peptic ulcer disease,peptic ulcer disease,name,en
+peptic ulcer disease,PUD,abbrev,en
+peptic ulcer disease,ulser,lay,tl
+acute appendicitis,acute appendicitis,name,en
+acute appendicitis,appendicitis,name,en
+acute appendicitis,apendisitis,lay,tl
+intestinal parasitism,intestinal parasitism,name,en
+intestinal parasitism,soil-transmitted helminthiasis,name,en
+intestinal parasitism,bulate,lay,tl
+intestinal parasitism,may bulate,lay,tl
+hemorrhoids,hemorrhoids,name,en
+hemorrhoids,almoranas,lay,tl
+urinary tract infection,urinary tract infection,name,en
+urinary tract infection,UTI,abbrev,en
+urinary tract infection,impeksyon sa ihi,lay,tl
+scabies,scabies,name,en
+scabies,galis,lay,tl
+scabies,kagid,lay,ceb
+impetigo,impetigo,name,en
+cellulitis,cellulitis,name,en
+tinea / fungal skin infection,tinea,name,en
+tinea / fungal skin infection,tinea corporis,name,en
+tinea / fungal skin infection,tinea cruris,name,en
+tinea / fungal skin infection,buni,lay,tl
+low back pain,low back pain,name,en
+low back pain,LBP,abbrev,en
+low back pain,masakit ang balakang,lay,tl
+low back pain,sakit ng likod,lay,tl
+osteoarthritis,osteoarthritis,name,en
+osteoarthritis,OA,abbrev,en
+depression,depression,name,en
+depression,major depressive disorder,name,en
+depression,MDD,abbrev,en
+anxiety,anxiety,name,en
+anxiety,anxiety disorder,name,en
+anxiety,GAD,abbrev,en
+normal pregnancy (prenatal visit),prenatal check-up,name,en
+normal pregnancy (prenatal visit),pregnancy uterine,name,en
+normal pregnancy (prenatal visit),buntis,lay,tl
+normal pregnancy (prenatal visit),nagdadalang-tao,lay,tl
+pre-eclampsia,pre-eclampsia,name,en
+pre-eclampsia,preeclampsia,name,en
+moderate acute malnutrition,moderate acute malnutrition,name,en
+moderate acute malnutrition,MAM,abbrev,en
+severe acute malnutrition,severe acute malnutrition,name,en
+severe acute malnutrition,SAM,abbrev,en
+severe acute malnutrition,malnourished,name,en
+dehydration,dehydration,name,en
+dehydration,dehydrated,name,en
+dehydration,dehydrated,name,taglish
+febrile seizure,febrile seizure,name,en
+febrile seizure,febrile convulsion,name,en
+febrile seizure,kombulsyon,lay,tl
+febrile seizure,nangisay,lay,tl
+tobacco use / smoker,smoker,name,en
+tobacco use / smoker,current smoker,name,en
+tobacco use / smoker,naninigarilyo,lay,tl
+alcohol use,alcoholic beverage drinker,name,en
+alcohol use,alcohol drinker,name,en
+alcohol use,umiinom ng alak,lay,tl
+fever,fever,name,en
+fever,febrile,name,en
+fever,lagnat,lay,tl
+fever,nilalagnat,lay,tl
+fever,hilanat,lay,ceb
+cough,cough,name,en
+cough,ubo,lay,tl
+cough,inuubo,lay,tl
+cough,ubo,lay,ceb
+headache,headache,name,en
+headache,sakit ng ulo,lay,tl
+headache,masakit ang ulo,lay,tl
+headache,sakit sa ulo,lay,ceb
+abdominal pain,abdominal pain,name,en
+abdominal pain,sakit ng tiyan,lay,tl
+abdominal pain,masakit ang tiyan,lay,tl
+abdominal pain,sakit sa tiyan,lay,ceb
+nausea and vomiting,nausea and vomiting,name,en
+nausea and vomiting,vomiting,name,en
+nausea and vomiting,pagsusuka,lay,tl
+nausea and vomiting,nagsusuka,lay,tl
+nausea and vomiting,nagsuka,lay,ceb
+shortness of breath,shortness of breath,name,en
+shortness of breath,difficulty of breathing,name,en
+shortness of breath,DOB,abbrev,en
+shortness of breath,hirap huminga,lay,tl
+shortness of breath,hinihingal,lay,tl
+shortness of breath,lisod ginhawa,lay,ceb
+chest pain,chest pain,name,en
+chest pain,sakit ng dibdib,lay,tl
+chest pain,masakit ang dibdib,lay,tl
+dizziness,dizziness,name,en
+dizziness,nahihilo,lay,tl
+dizziness,hilo,lay,tl
+dizziness,lipong,lay,ceb
+pasma,pasma,folk,tl
+pasma,napasma,folk,tl
+binat,binat,folk,tl
+binat,nabinat,folk,tl
+usog,usog,folk,tl
+usog,nausog,folk,tl
+usog,buyag,folk,ceb
