@@ -30,6 +30,7 @@ Fine-tune a small open model on Adaption for a Philippine healthcare task, prove
 - [[Regional Languages]] — Cebuano/Ilocano: models, data, what's realistic
 
 ## Build
+- [[Model Choices]] — rewording teacher (SEA-LION v4 27B) and whether to switch to Gemma 4
 - [[Baseline Probe]] — `probe/`
 - [[Modal Serving]] — `serve/`
 - [[Local Ollama]]

@@ -28,3 +28,5 @@ Back to [[00 Home]]
 - [ ] Where are Forge and Blueprint? (Named on the challenge page, missing from docs.)
 - [ ] Preferred way to publish to Kaggle? Merge the LoRA first?
 - [ ] Does using Modal/Ollama for evaluation affect the technical-use score?
+- [ ] Is **Gemma 4** (E4B / 12B, Apache 2.0) available as a base model? (see [[Model Choices]])
+- [ ] Does Adaption's augment keep the answer column consistent when it rewrites the prompt?
