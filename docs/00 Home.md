@@ -27,6 +27,7 @@ Fine-tune a small open model on Adaption for a Philippine healthcare task, prove
 - [[Data Plan]] — size, splits, cleaning checklist
 - [[Data Sources PH]]
 - [[Slice B Writing Guide]] — how to hand-write the PH test notes
+- [[Regional Languages]] — Cebuano/Ilocano: models, data, what's realistic
 
 ## Build
 - [[Baseline Probe]] — `probe/`
