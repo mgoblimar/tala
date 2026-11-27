@@ -11,6 +11,7 @@ from pathlib import Path
 
 from coder.output import parse_findings
 from gen.generate import Concept, build_note, generate, load_concepts
+from gen.reword import build_reword_prompt, validate_reword
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -119,6 +120,48 @@ class InvariantTests(unittest.TestCase):
             for row in csv.DictReader(handle):
                 key = (row["term"].lower(), row["language"])
                 self.assertEqual(seen.setdefault(key, row["concept"]), row["concept"], key)
+
+
+class RewordValidatorTests(unittest.TestCase):
+    ROW = {
+        "note": "CC: ubo x3 days. Walang lagnat. Imp: CAP",
+        "completion": json.dumps({"findings": [{"mention": "CAP", "icd10": "J18.9"}]}),
+        "negated_terms": ["lagnat"],
+        "language": "taglish",
+    }
+    OTHER_TERMS = {"hika": "bronchial asthma", "lagnat": "fever", "ubo": "cough", "cap": "pneumonia"}
+
+    def test_good_rewrite_passes_and_keeps_completion(self):
+        new = "3 araw nang inuubo, walang lagnat. Imp: CAP"
+        result = validate_reword(self.ROW, new, self.OTHER_TERMS)
+        self.assertEqual(result["problems"], [])
+        self.assertEqual(result["row"]["note"], new)
+        self.assertEqual(result["row"]["completion"], self.ROW["completion"])
+
+    def test_missing_coded_term_is_rejected(self):
+        result = validate_reword(self.ROW, "Inuubo, walang lagnat. Imp: pneumonia", self.OTHER_TERMS)
+        self.assertTrue(any("CAP" in p for p in result["problems"]))
+
+    def test_dropped_negation_is_rejected(self):
+        result = validate_reword(self.ROW, "Inuubo at may lagnat. Imp: CAP", self.OTHER_TERMS)
+        self.assertTrue(any("negation" in p for p in result["problems"]))
+
+    def test_new_condition_is_rejected(self):
+        result = validate_reword(self.ROW, "Inuubo, walang lagnat, may hika. Imp: CAP",
+                                 self.OTHER_TERMS)
+        self.assertTrue(any("hika" in p for p in result["problems"]))
+
+    def test_mention_case_follows_the_new_text(self):
+        row = {**self.ROW, "completion": json.dumps(
+            {"findings": [{"mention": "lagnat", "icd10": "R50.9"}]}), "negated_terms": []}
+        result = validate_reword(row, "Lagnat, 2 araw na.", self.OTHER_TERMS)
+        self.assertEqual(result["problems"], [])
+        self.assertIn('"Lagnat"', result["row"]["completion"])
+
+    def test_prompt_lists_terms_to_keep(self):
+        prompt = build_reword_prompt(self.ROW)
+        self.assertIn("CAP", prompt)
+        self.assertIn("walang lagnat", prompt.lower())
 
 
 if __name__ == "__main__":

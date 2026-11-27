@@ -82,7 +82,8 @@ def read_config():
     return {name: os.environ[name] for name in names}
 
 
-def chat(config, system_prompt, user_text, max_tokens=MAX_REPLY_TOKENS):
+def chat(config, system_prompt, user_text, max_tokens=MAX_REPLY_TOKENS, temperature=0,
+         extra=None):
     """Call /chat/completions once; return (reply_text, error_message)."""
     url = config["PROBE_BASE_URL"].rstrip("/") + "/chat/completions"
     body = json.dumps({
@@ -91,8 +92,9 @@ def chat(config, system_prompt, user_text, max_tokens=MAX_REPLY_TOKENS):
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_text},
         ],
-        "temperature": 0,
+        "temperature": temperature,
         "max_tokens": max_tokens,
+        **(extra or {}),
     }).encode("utf-8")
     request = urllib.request.Request(url, data=body, method="POST", headers={
         "Content-Type": "application/json",

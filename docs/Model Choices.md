@@ -47,6 +47,21 @@ Bisaya rewording: SEA-LION isn't trained on Cebuano, so Cebuano rows are riskier
 
 Claude is not used to write training rows (Anthropic terms restrict using outputs to train other models).
 
+## Rewording pilot (2026-11-27)
+Same 50 non-English template notes (seed 101), same prompt v1, temperature 0.7, each teacher on one Modal A100-80GB with vLLM 0.33.0 (`gen/reword_pilot.py`). "Changed" = how different the rewrite is from the template.
+
+| Teacher | Passed validator | Changed | Added plan/advice lines | Tagalog words per note |
+|---|---|---|---|---|
+| **Gemma-SEA-LION v4 27B** | 41/50 | **48%** | 16 | **3.2** |
+| Gemma 4 31B | 50/50 | 11% | 0 | 1.1 |
+| Qwen-SEA-LION v4.5 27B | 50/50 | 4% | 1 | 1.7 |
+
+- **SEA-LION v4 is the only one that actually rewrites**, and it keeps the most Tagalog. All 9 rejections were invented extra symptoms (e.g. adding "walang lagnat"), which the validator caught. It also adds "Plan/Advised…" lines.
+- **Gemma 4 and Qwen-SEA-LION mostly copy the template.** Gemma 4 also swaps Tagalog for English ("sakit ng tiyan" → "abdominal pain").
+- Partly the prompt's fault: one-line templates are almost all "keep these words", so there is little left to vary.
+
+**Decision (pending):** use SEA-LION v4 with a tighter prompt (no plans, no new findings) and richer templates (age/sex, vitals, onset) so there's more to reword. Invented symptoms outside the lexicon can't be caught, so symptom-only and folk notes need stricter handling.
+
 ## Student: should we switch to Gemma 4?
 - **Gemma 4** (Apache 2.0): E2B, E4B, 12B, 26B A4B (MoE), 31B; 140+ languages pre-trained, 35+ out of the box.
 - Apache 2.0 = no use-restriction policy to pass on → simpler release than Gemma 3 (see [[Licensing]]).

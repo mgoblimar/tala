@@ -176,8 +176,9 @@ def build_note(rng: random.Random, concepts: dict[str, Concept], *, kind: str, l
     if symptom_terms:
         lines.append(words["cc"].format(items=words["and"].join(symptom_terms),
                                         n=rng.randint(1, MAX_DAYS)))
-    for name in negated:
-        lines.append(words["neg"].format(item=_symptom_term(concepts[name], language)))
+    negated_terms = [_symptom_term(concepts[name], language) for name in negated]
+    for term in negated_terms:
+        lines.append(words["neg"].format(item=term))
     if kind in ("symptoms", "folk"):
         findings += [_finding(t, concepts[s].code) for s, t in zip(symptoms, symptom_terms)]
 
@@ -201,7 +202,7 @@ def build_note(rng: random.Random, concepts: dict[str, Concept], *, kind: str, l
     # A mention that opens a sentence was capitalized in the text; keep it verbatim.
     findings = [f if f["mention"] in text else {**f, "mention": _capitalize(f["mention"])}
                 for f in findings]
-    return {"text": text, "findings": findings}
+    return {"text": text, "findings": findings, "negated_terms": negated_terms}
 
 
 def _capitalize(text: str) -> str:
@@ -253,6 +254,7 @@ def generate(concepts: dict[str, Concept], n: int, seed: int) -> list[dict]:
             "id": f"g{seed}-{index:05d}",
             "note": note["text"],
             "completion": json.dumps({"findings": note["findings"]}, ensure_ascii=False),
+            "negated_terms": note["negated_terms"],
             "language": choice["language"],
             "kind": choice["kind"],
         })

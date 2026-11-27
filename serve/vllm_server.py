@@ -10,6 +10,12 @@ Needs two Modal secrets:
 Deploy:
     modal deploy serve/vllm_server.py
     $env:SERVE_MODEL = "meta-llama/Llama-3.2-3B-Instruct"; modal deploy serve/vllm_server.py
+
+Bigger or newer models (rewording teachers) need a larger GPU and a newer vLLM:
+    $env:SERVE_MODEL = "google/gemma-4-31B-it"; $env:SERVE_GPU = "A100-80GB";
+    $env:SERVE_VLLM_IMAGE = "vllm/vllm-openai:v0.33.0"; modal deploy serve/vllm_server.py
+Without SERVE_VLLM_IMAGE the original pinned setup (vLLM 0.10.1.1) is used, so the
+Gemma 3 4B baseline stays reproducible.
 """
 
 import os
@@ -23,17 +29,29 @@ APP_SLUG = MODEL_NAME.split("/")[-1].lower().replace(".", "-").replace("_", "-")
 
 VLLM_PORT = 8000
 MAX_MODEL_LEN = 8192          # probe prompts are short; keeps GPU memory low
-GPU_TYPE = "L4"               # 24 GB is enough for a 3-4B model in bf16
+GPU_TYPE = os.environ.get("SERVE_GPU", "L4")  # L4 24 GB fits 3-4B in bf16; 27-31B needs A100-80GB
+VLLM_IMAGE = os.environ.get("SERVE_VLLM_IMAGE")  # e.g. "vllm/vllm-openai:v0.33.0"
 IDLE_SHUTDOWN_SECONDS = 5 * 60
-STARTUP_TIMEOUT_SECONDS = 15 * 60
+STARTUP_TIMEOUT_SECONDS = 20 * 60
 MINUTES = 60
 
-image = (
-    modal.Image.from_registry("nvidia/cuda:12.8.0-devel-ubuntu22.04", add_python="3.12")
-    .entrypoint([])
-    .pip_install("vllm==0.10.1.1", "huggingface_hub[hf_transfer]==0.34.4")
-    .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "SERVE_MODEL": MODEL_NAME})
-)
+if VLLM_IMAGE:
+    image = (
+        modal.Image.from_registry(
+            VLLM_IMAGE,
+            # The vLLM image only ships python3; Modal looks for python.
+            setup_dockerfile_commands=["RUN ln -sf /usr/bin/python3 /usr/bin/python"],
+        )
+        .entrypoint([])
+        .env({"SERVE_MODEL": MODEL_NAME})
+    )
+else:
+    image = (
+        modal.Image.from_registry("nvidia/cuda:12.8.0-devel-ubuntu22.04", add_python="3.12")
+        .entrypoint([])
+        .pip_install("vllm==0.10.1.1", "huggingface_hub[hf_transfer]==0.34.4")
+        .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "SERVE_MODEL": MODEL_NAME})
+    )
 
 hf_cache = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
 vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
