@@ -19,7 +19,21 @@ Back to [[00 Home]] · Related: [[Data Plan]], [[Data Sources PH]], [[Future Wor
 | Batayan | Filipino NLP benchmark | Filipino ([paper](https://arxiv.org/html/2502.14911v2)) |
 | NLLB-200 (Meta) | Translation model, 200 languages | Cebuano, Ilocano, Waray likely included (**unverified, from memory**); licence non-commercial |
 
-No chat model with confirmed good Ilocano support was found.
+No *official* chat model with confirmed good Ilocano support was found.
+
+### Community fine-tunes on Hugging Face (checked 2026-11-27)
+Searching model names finds small hobby/student fine-tunes. None publishes scores we can trust, and all have very few downloads.
+
+| Model | Base | Licence | Data | Notes |
+|---|---|---|---|---|
+| `nielle003/Gemma_3_4B_Cebuano_Ilokano_Tagalog` (May 2026) | **Gemma 3 4B** (same as ours) | Gemma | 30k ShareGPT rows; 7.5k "real" + 10.5k synthetic; 2.5k each ceb/ilo/tl | Data files named but not published; source of "real" rows not stated; **no test scores** reported. 27 downloads |
+| `lucasjoy88/Gemma-SEA-LION-v3-9B-IT-Cebuano` (Aug 2026) | SEA-LION v3 9B | Gemma | Wiktionary/kaikki (**CC BY-SA**) + Wolff's Cebuano dictionary (1972) | Teaches vocabulary. Useful finding: **base SEA-LION v3 9B scored only 33.1% on a 2,417-word Cebuano gloss test** — base models recognise Cebuano but don't know its words |
+| `PLTAT/cebuano_llama_3.1_FT_8B`, `PLTAT/ilocano_llama_3.1_FT_8B` (Mar 2026) | Llama 3.1 8B | Llama 3.1 | Alpaca-format, source not stated | **Avoid**: Llama naming clause if outputs train our model |
+| `922-Narra/llama-2-7b-chat-cebuano-v0.1` (2024) | Llama 2 7B | other | ~10k lines raw Cebuano chat | Experimental; says it may output gibberish |
+
+Also: Cebuano/Ilocano speech-recognition (Whisper) models, sentiment classifiers and translation models (NLLB-200 600M/1.3B/3.3B; `lingvanex/cebuano-to-english-translation`).
+
+**What it means for us:** none is a drop-in base for Adaption, and none is proven on medical text. The Gemma 3 4B one could be tried as a **Cebuano/Ilocano rewording teacher** (Gemma licence, no naming issue), but only after a quality check by a native speaker. The dictionary-based one shows the gap is vocabulary — our lexicon targets exactly that.
 
 ## Possible data
 | Source | What | Catch |
