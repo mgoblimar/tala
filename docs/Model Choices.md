@@ -13,15 +13,35 @@ Two different jobs need a model:
 
 ## Teacher for the rewording step (checked 2026-11-27)
 **Pick: `aisingapore/Gemma-SEA-LION-v4-27B-IT`**
-- Gemma 3 27B post-trained on SEA languages incl. Tagalog. AI Singapore lists it #1 for Filipino on SEA-HELM; margin over plain Gemma 3 27B is small (Filipino 74.53 vs 74.09).
-- **Gemma Terms** — same as our student, so no new licence duties.
-- Fits one 80 GB GPU in bf16; official NVFP4 / FP8 builds lose <0.5%.
+- Gemma 3 27B post-trained on SEA languages incl. Tagalog. AI Singapore lists it #1 for Filipino on SEA-HELM; margin over plain Gemma 3 27B is small (Filipino 74.53 vs 74.09 — from a news summary; the card's results are an image, not verified).
 - Cost: likely a few dollars for ~2,000 short notes — confirm with a 50-row pilot. Ask before spending Modal credits.
+
+**Model card check (2026-11-27, card last updated 2025-08-25):**
+| Item | Finding |
+|---|---|
+| Licence | Card says **MIT**. But it is built on Gemma 3 (`gemma-3-27b-pt` → `-it` → SEA-LION), so **treat it as Gemma Terms too** (derivatives carry them). Same terms as our student → no new duties. |
+| Access | Not gated; no login needed to download |
+| Languages | Burmese, English, Indonesian, Khmer, Lao, Malay, Mandarin, **Tagalog**, Tamil, Thai, Vietnamese. **No Cebuano or Ilocano** |
+| Serving | vLLM (`vllm serve aisingapore/Gemma-SEA-LION-v4-27B-IT`), SGLang or transformers; no version pinned; BF16 |
+| Context | 128k |
+| Safety | "Not aligned for safety"; can hallucinate → validator must reject rows that drop or change terms |
+| Training use | No clause against using outputs to train another model |
+
+**Memory and speed (from the NVFP4 card; vLLM, one request at a time — batching is much faster):**
+| Build | Memory | H100 | A100 | L40S (48 GB) |
+|---|---|---|---|---|
+| BF16 (full) | 51.4 GB | 28.6 tok/s | 25.6 tok/s | — |
+| FP8-Dynamic | 27.6 GB | 46.9 tok/s | 41.8 tok/s | 21.3 tok/s |
+| NVFP4 | 17.3 GB | 62.4 tok/s | 56.3 tok/s | 35.8 tok/s |
+
+Plan for Modal: **FP8-Dynamic on one L40S** (cheapest GPU that fits) or BF16 on A100-80GB. NVFP4 claims <0.5% loss vs BF16; check vLLM supports it on the chosen GPU (native FP4 is a Blackwell feature). FP8 repo not linked from the card — find it under "Quantizations".
+
+Bisaya rewording: SEA-LION isn't trained on Cebuano, so Cebuano rows are riskier → native-speaker spot check (see [[Regional Languages]]).
 
 | Alternative | Upside | Downside |
 |---|---|---|
 | Gemma 4 31B | Newest, **Apache 2.0**, 140+ languages | No Filipino score found yet |
-| SEA-LION-Qwen v4.5 27B | Beats plain Qwen on Filipino tasks (PACUTE, 2026) | Licence not checked |
+| `aisingapore/Qwen-SEA-LION-v4.5-27B-IT` (May 2026) | Newer; beats plain Qwen on Filipino (PACUTE); card says MIT, fine-tuned incl. **Filipino**; 262k context; ~51 GiB VRAM | Built on Qwen3.6-27B — **Qwen's licence not checked**; thinking model (set `enable_thinking=False`); adds a second licence family to the release |
 | Qwen2.5 72B | Best open model on FilBench 2025 (63.08%) | Bigger GPUs, older |
 | Llama (any) | Strong | **Avoid**: models trained on Llama outputs must put "Llama" in their name |
 
