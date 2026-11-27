@@ -1,0 +1,12 @@
+# Codes that notes need but PhilHealth case-rate lists leave out (symptoms, status).
+# PENDING: check each against the WHO ICD-10 2019 browser (icd.who.int/browse10/2019/en)
+# and have a clinician confirm before the test set is frozen. Codes only, no WHO titles.
+R05      # symptom: cough
+R06.0    # symptom: shortness of breath
+R07.4    # symptom: chest pain, unspecified
+R10.4    # symptom: abdominal pain, other/unspecified
+R11      # symptom: nausea and vomiting
+R50.9    # symptom: fever, unspecified
+R51      # symptom: headache
+Z72.0    # status: tobacco use
+Z34.9    # status: normal pregnancy supervision

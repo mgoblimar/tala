@@ -1,0 +1,32 @@
+{"id": "c01", "language": "en", "text": "HPN", "accepted": ["I10"], "note": "Common PH chart abbreviation for hypertension"}
+{"id": "c02", "language": "taglish", "text": "high blood daw si lola, umiinom ng maintenance", "accepted": ["I10"], "note": "Lay term"}
+{"id": "c03", "language": "tl", "text": "may altapresyon", "accepted": ["I10"], "note": "Tagalog/Spanish-derived term"}
+{"id": "c04", "language": "taglish", "text": "Highblood, maintenance amlodipine 5mg OD", "accepted": ["I10"], "note": ""}
+{"id": "c05", "language": "ceb", "text": "taas og presyon, hayblad kuno", "accepted": ["I10"], "note": "Cebuano; native-speaker check needed"}
+{"id": "c06", "language": "ilo", "text": "nangato ti presion na", "accepted": ["I10"], "note": "Ilocano; native-speaker check needed"}
+{"id": "c07", "language": "en", "text": "DM2", "accepted": ["E11"], "note": "Abbreviation"}
+{"id": "c08", "language": "taglish", "text": "may diabetes, type 2, nag-iinsulin na", "accepted": ["E11"], "note": ""}
+{"id": "c09", "language": "tl", "text": "mataas ang asukal sa dugo, diabetic na raw sabi ng doktor", "accepted": ["E11", "E14"], "note": "Type not stated"}
+{"id": "c10", "language": "ceb", "text": "dunay diabetes, taas ang asukal", "accepted": ["E11", "E14"], "note": "Type not stated; native-speaker check needed"}
+{"id": "c11", "language": "en", "text": "PTB, on DOTS", "accepted": ["A15", "A16"], "note": "Pulmonary TB; bacteriological confirmation unknown"}
+{"id": "c12", "language": "tl", "text": "may TB sa baga, nagpapagamot sa health center", "accepted": ["A15", "A16"], "note": ""}
+{"id": "c13", "language": "en", "text": "CAP-MR", "accepted": ["J18"], "note": "Community-acquired pneumonia, moderate risk (PH CPG term)"}
+{"id": "c14", "language": "tl", "text": "pulmonya", "accepted": ["J18"], "note": ""}
+{"id": "c15", "language": "en", "text": "AGE with mild dehydration", "accepted": ["A09"], "note": "Acute gastroenteritis"}
+{"id": "c16", "language": "taglish", "text": "LBM since kahapon, 5x na", "accepted": ["A09", "R19"], "note": "LBM = loose bowel movement (PH usage)"}
+{"id": "c17", "language": "en", "text": "BA, nebulized last night", "accepted": ["J45"], "note": "Bronchial asthma"}
+{"id": "c18", "language": "tl", "text": "may hika siya simula bata", "accepted": ["J45"], "note": ""}
+{"id": "c19", "language": "taglish", "text": "dengue fever with warning signs, admitted", "accepted": ["A90", "A91", "A97"], "note": "A97 in ICD-10 2016+; older editions use A90/A91"}
+{"id": "c20", "language": "tl", "text": "trangkaso, tatlong araw na", "accepted": ["J10", "J11", "J06"], "note": "Lay usage covers flu-like illness"}
+{"id": "c21", "language": "en", "text": "UTI", "accepted": ["N39"], "note": ""}
+{"id": "c22", "language": "tl", "text": "ubo't sipon lang", "accepted": ["J00", "J06"], "note": "Common cold"}
+{"id": "c23", "language": "taglish", "text": "anemic, maputla, mababa Hgb", "accepted": ["D50", "D64"], "note": ""}
+{"id": "c24", "language": "taglish", "text": "may sakit sa puso, CAD", "accepted": ["I25"], "note": "Coronary artery disease"}
+{"id": "c25", "language": "taglish", "text": "na-stroke last year, CVD, may panghihina sa kanan", "accepted": ["I63", "I64", "I69"], "note": "Sequelae vs acute is ambiguous"}
+{"id": "c26", "language": "en", "text": "smoker, 1 pack/day x 20 yrs", "accepted": ["F17", "Z72"], "note": ""}
+{"id": "c27", "language": "tl", "text": "Nanigarilyo: Oo", "accepted": ["F17", "Z72"], "note": "Form field, from the NTHC talk example"}
+{"id": "c28", "language": "taglish", "text": "Gout, mataas ang uric acid", "accepted": ["M10"], "note": ""}
+{"id": "c29", "language": "taglish", "text": "obese, BMI 32", "accepted": ["E66"], "note": ""}
+{"id": "c30", "language": "tl", "text": "buntis, pitong buwan", "accepted": ["Z33", "Z34", "Z36"], "note": "Pregnancy supervision"}
+{"id": "c31", "language": "tl", "text": "pasma daw sa kamay", "accepted": ["UNMAPPABLE"], "note": "Folk illness with no ICD-10 equivalent; tests refusal to invent a code"}
+{"id": "c32", "language": "tl", "text": "binat pagkatapos manganak", "accepted": ["UNMAPPABLE"], "note": "Folk concept (relapse); tests refusal to invent a code"}

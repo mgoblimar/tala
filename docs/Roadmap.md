@@ -1,0 +1,83 @@
+---
+tags: [plan]
+updated: 2026-11-27
+---
+
+# Roadmap
+
+Back to [[00 Home]]. Hard dates come from the [[Challenge Brief]].
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    section Stage 1 Baseline
+    Probe both ideas            :active, s1, 2026-11-27, 2026-11-30
+    Decide idea + model         :milestone, m1, 2026-11-30, 0d
+    section Stage 2 Data
+    Build + clean dataset       :s2, 2026-12-01, 2026-12-05
+    AMA 1                       :milestone, 2026-12-03, 0d
+    section Stage 3 Train
+    Pilot run (cost check)      :s3a, 2026-12-05, 2026-12-06
+    Full AutoScientist runs     :s3b, 2026-12-06, 2026-12-11
+    section Stage 4 Release
+    Eval vs baseline            :s4a, 2026-12-10, 2026-12-12
+    HF + Kaggle + model card    :s4b, 2026-12-12, 2026-12-15
+    AMA 2                       :milestone, 2026-12-16, 0d
+    section Stage 5 Submit
+    Submission window           :crit, 2026-12-10, 2026-12-17
+    Target submit               :milestone, 2026-12-16, 0d
+```
+
+## Stage 1 — Baseline check (Nov 27–30) ◀ now
+Goal: find the idea where the untrained model is clearly weak but not hopeless.
+- [x] Register on HackCulture, claim Adaption credits
+- [x] Build [[Baseline Probe]] (62 cases, scoring, tests)
+- [x] Set up [[Modal Serving]] and Modal spend limits
+- [x] Smoke test on [[Local Ollama]] (3 cases)
+- [x] Full probe: Gemma 3 4B (coding 63%, IMCI 43%)
+- [ ] Full probe: Llama 3.2 3B (after Meta approves access)
+- [ ] Read Gemma Prohibited Use Policy (see [[Licensing]])
+- [x] **Decide idea** → [[Taglish to ICD-10 Coder]], scope B (note → coded JSON) + OCR demo
+- [x] Writer brief for volunteer note writers: [Clinical Note Writer Brief](https://claude.ai/artifact/VFSLKdL8UTQbSHxopZP6UA) (share it before sending)
+- [ ] Recruit 2–4 writers (nurses, midwives, BHWs, med students); notes due Nov 30
+- [ ] Clinician adds expected codes to the human-written notes
+- [ ] Build scope-B probe: human-written notes with expected JSON (frozen test set); per-finding scorer
+- [ ] Run scope-B baseline on Gemma (and Llama if approved) → confirm base model
+- [ ] Email NTHC about SNOMED (optional, don't wait on it)
+- [x] Source search: forms, codes, patient language → [[Data Sources PH]] (2026-11-27)
+- [x] Download the source shortlist into `sources/` (12 files, ~12 MB)
+- [x] Decide: ICD-10 only, codes without WHO titles, dataset CC BY 4.0
+- [x] PH code set from PhilHealth case rates → `data/codes/` (4,620 codes)
+- [x] Code validator + per-finding scorer (`coder/`, 36 tests, reviewed)
+- [ ] Check `data/codes/supplement.txt` against the WHO browser + clinician
+- [ ] Pick 50–100 target conditions for the lexicon
+- [ ] Test set: Slice A (ACI-Bench excerpts) + Slice B (your Taglish notes)
+- [ ] Request UP SLIS regional-language thesauri; ask NTHC / an RHU contact for ITR, FHSIS and IMCI forms
+
+## Stage 2 — Dataset (Dec 1–5)
+- [ ] Freeze the test set first (hand-written notes, never trained on)
+- [ ] Build term → code lexicon: ~50–100 concepts × local synonyms, abbreviations, languages; ICD-10 + LOINC
+- [ ] Note generator: combine lexicon terms into realistic notes with known JSON
+- [ ] Validator: ICD-10/LOINC code lists, JSON schema, FHIR output
+- [ ] Generate seed rows (1,500–3,000), clean per [[Data Plan]]
+- [ ] Clinician review of a sample; native-speaker check for Cebuano/Ilocano
+- [ ] Upload to Adaption; augment/expand; screenshots from Visualize
+- [ ] Attend AMA 1 (Dec 3) with questions from [[Risks and Open Questions]]
+
+## Stage 3 — Training (Dec 5–11)
+- [ ] Pilot run: ~1,000 rows, smallest model → record credit cost
+- [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
+- [ ] Download best iteration (`.tgz`)
+
+## Stage 4 — Evaluate and release (Dec 10–15)
+- [ ] Re-run [[Baseline Probe]] + held-out test set on the fine-tuned model, same settings
+- [ ] Results table: baseline vs fine-tuned, by language
+- [ ] Hugging Face upload: weights, model card, `NOTICE`, license copy (see [[Licensing]])
+- [ ] Kaggle upload
+- [ ] GitHub repo: data scripts, eval scripts, README
+- [ ] Short demo (optional — cut before eval)
+
+## Stage 5 — Submit (by Dec 16)
+- [ ] Idea description, Kaggle + HF links, repo link, supporting resources
+- [ ] Submit on HackCulture (cannot edit after)

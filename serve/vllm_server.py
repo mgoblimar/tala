@@ -1,0 +1,63 @@
+"""Serve a base model on Modal as an OpenAI-compatible endpoint (vLLM).
+
+The model is chosen at deploy time with SERVE_MODEL (default: Gemma 3 4B IT)
+and baked into the image, so each model gets its own Modal app and URL.
+
+Needs two Modal secrets:
+    huggingface   -> HF_TOKEN (read token; accept the model's license on HF first)
+    vllm-api-key  -> VLLM_API_KEY (any long random string; same as PROBE_API_KEY)
+
+Deploy:
+    modal deploy serve/vllm_server.py
+    $env:SERVE_MODEL = "meta-llama/Llama-3.2-3B-Instruct"; modal deploy serve/vllm_server.py
+"""
+
+import os
+import subprocess
+
+import modal
+
+DEFAULT_MODEL = "google/gemma-3-4b-it"
+MODEL_NAME = os.environ.get("SERVE_MODEL", DEFAULT_MODEL)
+APP_SLUG = MODEL_NAME.split("/")[-1].lower().replace(".", "-").replace("_", "-")
+
+VLLM_PORT = 8000
+MAX_MODEL_LEN = 8192          # probe prompts are short; keeps GPU memory low
+GPU_TYPE = "L4"               # 24 GB is enough for a 3-4B model in bf16
+IDLE_SHUTDOWN_SECONDS = 5 * 60
+STARTUP_TIMEOUT_SECONDS = 15 * 60
+MINUTES = 60
+
+image = (
+    modal.Image.from_registry("nvidia/cuda:12.8.0-devel-ubuntu22.04", add_python="3.12")
+    .entrypoint([])
+    .pip_install("vllm==0.10.1.1", "huggingface_hub[hf_transfer]==0.34.4")
+    .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "SERVE_MODEL": MODEL_NAME})
+)
+
+hf_cache = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
+vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
+
+app = modal.App(f"probe-vllm-{APP_SLUG}")
+
+
+@app.function(
+    image=image,
+    gpu=GPU_TYPE,
+    secrets=[modal.Secret.from_name("huggingface"), modal.Secret.from_name("vllm-api-key")],
+    volumes={"/root/.cache/huggingface": hf_cache, "/root/.cache/vllm": vllm_cache},
+    scaledown_window=IDLE_SHUTDOWN_SECONDS,
+    timeout=60 * MINUTES,
+)
+@modal.concurrent(max_inputs=16)
+@modal.web_server(port=VLLM_PORT, startup_timeout=STARTUP_TIMEOUT_SECONDS)
+def serve() -> None:
+    command = [
+        "vllm", "serve", os.environ["SERVE_MODEL"],
+        "--served-model-name", os.environ["SERVE_MODEL"],
+        "--host", "0.0.0.0",
+        "--port", str(VLLM_PORT),
+        "--max-model-len", str(MAX_MODEL_LEN),
+        "--api-key", os.environ["VLLM_API_KEY"],
+    ]
+    subprocess.Popen(command)
