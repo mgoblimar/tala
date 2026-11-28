@@ -81,7 +81,8 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [ ] Full run: 4,460 rows, more epochs (pilot loss still falling); fix looping and `.9` codes
   - [x] Helper: `recommend` (free settings preview), `--epochs`, duplicate-run protection; guide section "Full run"
   - [x] **Training set v2** (6,864 rows, 144 codes; 66 new conditions) → [[Data Plan]]
-  - [ ] Upload `train_v2.csv` → `recommend` → `start --iterations 3` (+ `--epochs 2` if it picks 1)
+  - [x] Uploaded `train_v2.csv` → dataset `a243c922-f603-4f6b-98c2-e029d54a409c`; recommend: LoRA r16, 1 epoch, lr 1e-5
+  - [ ] **Full run started 2026-11-28:** run `3c7fc206-fce9-4a38-9d74-37cd1433c3c0`, 3 iterations, 2 epochs (override), credits before 1,250
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
 
