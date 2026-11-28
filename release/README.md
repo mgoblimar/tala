@@ -90,7 +90,7 @@ Metric: per-finding F1 at the ICD-10 category level (first 3 characters), plus e
 | Gemma 3 4B PT (base, untrained) | 0.00 | 0.00 | 0.00 | 0.00 | 100% |
 | Gemma 3 4B IT (Google's instruction-tuned, reference) | 0.33 | 0.42 | 0.27 | 0.23 | 21% |
 | **Tala** (pilot: 1,200 rows, 1 epoch) | **0.58** | **0.60** | **0.56** | **0.30** | **14%** |
-| **Tala** (full run) | TBD | TBD | TBD | TBD | TBD |
+| **Tala** (full run: 6,864 rows, 5 epochs) | **0.66** | **0.64** | **0.67** | **0.52** | **8%** |
 
 The untrained PT model only repeats the instruction, so the IT model is the meaningful bar.
 

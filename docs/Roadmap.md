@@ -82,7 +82,7 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
   - [x] Helper: `recommend` (free settings preview), `--epochs`, duplicate-run protection; guide section "Full run"
   - [x] **Training set v2** (6,864 rows, 144 codes; 66 new conditions) → [[Data Plan]]
   - [x] Uploaded `train_v2.csv` → dataset `a243c922-f603-4f6b-98c2-e029d54a409c`; recommend: LoRA r16, 1 epoch, lr 1e-5
-  - [ ] **Full run started 2026-11-28:** run `3c7fc206-fce9-4a38-9d74-37cd1433c3c0`, 3 iterations, 2 epochs (override), credits before 1,250
+  - [x] **Full run 2026-11-28:** run `3c7fc206-fce9-4a38-9d74-37cd1433c3c0` stopped after 2 iterations (win rate 0.87); LoRA r32, 5 epochs → **category F1 0.66, exact 0.52, PH notes 0.67** (pilot 0.58 / IT 0.33); credits used: TBD
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
 
