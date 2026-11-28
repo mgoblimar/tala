@@ -86,6 +86,12 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
 
+## Next session (planned 2026-11-29) — no training needed
+- [ ] **Verify layer** for `tools/try_tala.py` and the FHIR converter: (1) title check — mention vs the code's public-domain ICD-10-CM title, flag no overlap; (2) confidence from vLLM token logprobs, flag low. Motivation: Kawasaki disease → B34.0 (valid code, wrong disease)
+- [ ] **Filipino-impression test group**: notes whose diagnosis is written in Tagalog/Cebuano ("Imp: pilay sa bukung-bukong"); the generator always writes the impression in formal English, so this is untested
+- [ ] **FHIR converter**: Tala JSON → FHIR Bundle of provisional `Condition` resources (ICD-10 system URL, UNMAPPABLE kept as text)
+- [ ] Decide on a v3 training run only if the new test group shows a real weakness
+
 ## Stage 4 — Evaluate and release (Dec 10–15)
 - [ ] Re-run [[Baseline Probe]] + held-out test set on the fine-tuned model, same settings
 - [ ] Results table: baseline vs fine-tuned, by language
