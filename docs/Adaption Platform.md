@@ -23,10 +23,18 @@ Back to [[00 Home]]
 ## Small models of interest
 | Model | Full fine-tune | LoRA |
 |---|---|---|
-| Gemma 3 4B IT | ✓ | ✓ |
-| Llama 3.2 3B Instruct | ✓ | ✓ |
-| Qwen 3.5 0.8B | | ✓ |
-| Mistral 7B Instruct v0.2 | | ✓ |
+Checked with `list_models()` on 2026-11-28 (the earlier list from the docs was wrong — **no Gemma 3 4B IT, no Llama 3.2 3B**):
+
+| Model | Methods | Full | LoRA |
+|---|---|---|---|
+| **google/gemma-3-4b-pt** (our pick) | SFT | ✓ | ✓ |
+| Qwen/Qwen3.5-2B | SFT, DPO | ✓ | ✓ |
+| Qwen/Qwen3.5-4B (fallback) | SFT, DPO | ✓ | ✓ |
+| Qwen/Qwen3-4B-Base | SFT, DPO | ✓ | ✓ |
+| Qwen/Qwen3.5-9B | SFT, DPO | | ✓ |
+| google/gemma-4-31B-it | SFT, DPO | ✓ | ✓ |
+
+Also listed: Gemma 4 31B VLM, gpt-oss 20B/120B, Llama 3.3 70B, Llama 4 Scout, Mixtral 8x7B, Nemotron 3 Nano/Super, Qwen3.5 122B, Qwen3.6 35B.
 Authoritative list: `client.autoscientist.list_models()`.
 
 ## SDK

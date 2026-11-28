@@ -1,6 +1,6 @@
 ---
 tags: [plan]
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Roadmap
@@ -29,7 +29,7 @@ gantt
     Target submit               :milestone, 2026-12-16, 0d
 ```
 
-## Stage 1 — Baseline check (Nov 27–30) ◀ now
+## Stage 1 — Baseline check (Nov 27–30) ✓ mostly done
 Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [x] Register on HackCulture, claim Adaption credits
 - [x] Build [[Baseline Probe]] (62 cases, scoring, tests)
@@ -60,7 +60,7 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [ ] Find one med/nursing student to review Slice A + B codes (~1 hour)
 - [ ] Request UP SLIS regional-language thesauri; ask NTHC / an RHU contact for ITR, FHSIS and IMCI forms
 
-## Stage 2 — Dataset (Dec 1–5)
+## Stage 2 — Dataset (Dec 1–5) ✓ v1 built early (Nov 28); reviews pending
 - [ ] Freeze the test set first (hand-written notes, never trained on)
 - [x] Draft term lexicon: 259 terms for all 80 concepts → `data/lexicon/terms.csv` (2026-11-27)
 - [x] Ground it against downloaded sources (`tools/ground_lexicon.py`): 90/259 found; only 5/79 lay terms found
@@ -72,8 +72,11 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [ ] Upload to Adaption; augment/expand; screenshots from Visualize
 - [ ] Attend AMA 1 (Dec 3) with questions from [[Risks and Open Questions]]
 
-## Stage 3 — Training (Dec 5–11)
-- [ ] Pilot run: ~1,000 rows, smallest model → record credit cost
+## Stage 3 — Training (Dec 5–11) ◀ now (started early)
+- [x] Adaption key works; model list checked → no Gemma 3 4B IT, train from `google/gemma-3-4b-pt` (2026-11-28)
+- [x] PT baseline on Modal: category F1 0.00 (IT reference 0.33)
+- [ ] Pilot run: 1,200 rows, Gemma 3 4B PT, 1 iteration → record credit cost ([[Adaption Pilot Guide]])
+- [ ] Score the pilot model on the 83 notes; < 0.33 → consider Qwen3.5-4B or more data
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
 

@@ -9,7 +9,9 @@ Fine-tune a small open model on Adaption for a Philippine healthcare task, prove
 
 > [!info] Current stage
 > **Project chosen:** **Tala** ([[Taglish to ICD-10 Coder]]), scope B — one fine-tuned model turns Philippine clinical notes into coded JSON, plus an OCR demo. [[IMCI Classifier]] is the backup.
-> **Next:** scope-B probe (hand-written notes + per-finding scorer), then the lexicon and dataset.
+> **Model name:** Tala (`Tala-ICD10-gemma-3-4b-pt`), trained from Gemma 3 4B PT (Adaption has no 4B IT).
+> **Done:** test set (83 notes), baselines (IT 0.33, PT 0.00), training set v1 (4,460 rows).
+> **Next:** Adaption pilot (1,200 rows, 1 iteration) → score Tala on the 83 notes. Story so far: [[2026-11-28]].
 
 ## Plan
 - [[Roadmap]] — stages, dates, checklist
@@ -45,4 +47,5 @@ Fine-tune a small open model on Adaption for a Philippine healthcare task, prove
 
 ## Logs
 - [[2026-11-27]]
+- [[2026-11-28]] — includes the "how we got here" story
 - Templates: [[Daily Log Template]], [[Experiment Template]]

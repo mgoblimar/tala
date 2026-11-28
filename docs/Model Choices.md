@@ -9,7 +9,7 @@ Back to [[00 Home]] · Related: [[Regional Languages]], [[Licensing]], [[Modal S
 
 Two different jobs need a model:
 1. **Teacher** — rewords our plain template notes into natural Taglish / Tagalog / Bisaya (training data only, runs on Modal).
-2. **Student** — the small model we fine-tune on Adaption and release (currently Gemma 3 4B IT).
+2. **Student** — the small model we fine-tune on Adaption and release (**Gemma 3 4B PT** — Adaption has no 4B IT; see [[Decision Log]] 2026-11-28).
 
 ## Teacher for the rewording step (checked 2026-11-27)
 **Pick: `aisingapore/Gemma-SEA-LION-v4-27B-IT`**
