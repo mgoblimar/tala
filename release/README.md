@@ -57,11 +57,13 @@ Codes are WHO ICD-10, including the Philippine 2016 updates used by PhilHealth (
 
 ## How to use
 
-Send the coding instruction and the note as one user turn, with Gemma's chat format (`<start_of_turn>user … <end_of_turn>\n<start_of_turn>model\n`). The exact instruction text is `SYSTEM_PROMPT` in `coder/prompt.py` of the project repository (TBD: link), version `v1`. Use greedy decoding (temperature 0).
+Send the coding instruction and the note as **one user turn** (`<instruction>\n\n<note>`), using the chat template shipped with the model (`<bos>[INST] … [/INST]`, the format Adaption trained with). The exact instruction text is `SYSTEM_PROMPT` in `coder/prompt.py` of the project repository (TBD: link), version `v1`. Use greedy decoding (temperature 0).
 
 ```python
 # TBD: final snippet once the weight format (LoRA adapter or merged weights) is known.
 ```
+
+The weights are a text-only `Gemma3ForCausalLM` (the LoRA from Adaption merged into Gemma 3 4B PT; vision tower removed). Its `config.json` uses the newer per-layer rope format: TBD minimum `transformers` version (written by 5.13; vLLM 0.10.1.1 loads it).
 
 Always validate the output: parse the JSON, and check every code against an ICD-10 list (the repository's validator does both).
 
@@ -87,7 +89,8 @@ Metric: per-finding F1 at the ICD-10 category level (first 3 characters), plus e
 |---|---|---|---|---|---|
 | Gemma 3 4B PT (base, untrained) | 0.00 | 0.00 | 0.00 | 0.00 | 100% |
 | Gemma 3 4B IT (Google's instruction-tuned, reference) | 0.33 | 0.42 | 0.27 | 0.23 | 21% |
-| **Tala** | TBD | TBD | TBD | TBD | TBD |
+| **Tala** (pilot: 1,200 rows, 1 epoch) | **0.58** | **0.60** | **0.56** | **0.30** | **14%** |
+| **Tala** (full run) | TBD | TBD | TBD | TBD | TBD |
 
 The untrained PT model only repeats the instruction, so the IT model is the meaningful bar.
 

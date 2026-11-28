@@ -18,7 +18,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 import tarfile
 from pathlib import Path, PurePosixPath
@@ -29,6 +31,7 @@ VOLUME = "tala-checkpoints"
 WEIGHT_SUFFIXES = (".safetensors", ".bin")
 DEFAULT_LORA_RANK = 16
 VLLM_LORA_RANKS = (8, 16, 32, 64, 128, 256, 320, 512)
+ZSTD_MAGIC = bytes.fromhex("28b52ffd")
 SAFE_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
 WINDOWS_RESERVED = re.compile(r"^(con|prn|aux|nul|com\d|lpt\d)(\..*)?$", re.IGNORECASE)
 NON_TEXT_MODULE_HINTS = ("vision", "multi_modal", "projector")
@@ -56,15 +59,46 @@ def check_members(members: list[tarfile.TarInfo]) -> None:
             raise UnsafeArchive(f"links and special files are not allowed: {member.name}")
 
 
+def is_zstd(archive: Path) -> bool:
+    """Adaption's download is a zstd-compressed tar despite the .tgz name."""
+    with open(archive, "rb") as handle:
+        return handle.read(4) == ZSTD_MAGIC
+
+
+def system_tar() -> Path:
+    """Windows' built-in bsdtar (it reads zstd; Python 3.12's tarfile doesn't)."""
+    tar = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "tar.exe"
+    if not tar.exists():
+        raise UnsafeArchive("zstd archive, and Windows tar.exe wasn't found to read it")
+    return tar
+
+
+def zstd_to_plain_tar(archive: Path, plain: Path) -> None:
+    """Re-pack a .tar.zst into an uncompressed .tar without extracting any file."""
+    result = subprocess.run([str(system_tar()), "-cf", str(plain), f"@{archive}"],
+                            capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        plain.unlink(missing_ok=True)
+        raise tarfile.TarError(f"tar.exe couldn't read the zstd archive: {result.stderr.strip()}")
+
+
 def extract(archive: Path, target: Path) -> None:
     """Unpack archive into a new target folder after checking every member."""
     if target.exists():
         raise FileExistsError(f"{target} already exists; delete it first so old files don't mix in")
-    with tarfile.open(archive, "r:*") as tar:
-        members = tar.getmembers()
-        check_members(members)
-        target.mkdir(parents=True)
-        tar.extractall(target, members=members, filter="data")
+    plain = None
+    if is_zstd(archive):
+        plain = archive.with_name(archive.name + ".plain.tar")
+        zstd_to_plain_tar(archive, plain)
+    try:
+        with tarfile.open(plain or archive, "r:*") as tar:
+            members = tar.getmembers()
+            check_members(members)
+            target.mkdir(parents=True)
+            tar.extractall(target, members=members, filter="data")
+    finally:
+        if plain is not None:
+            plain.unlink(missing_ok=True)
 
 
 def _find(root: Path, name: str) -> Path | None:
@@ -186,32 +220,32 @@ def vllm_lora_rank(rank: int) -> int:
 
 
 def next_commands(info: dict, name: str) -> list[str]:
-    """PowerShell commands to upload and serve this checkpoint on Modal.
+    """PowerShell commands to upload, (for a LoRA) merge, and serve this checkpoint on Modal.
 
-    Clears every SERVE_* variable first, so settings left from an earlier deploy
-    in the same window can't change what gets served.
+    Adaption's LoRA targets text-only Gemma, so it is merged into Google's PT
+    weights (serve/merge_lora.py) and served as full weights. Every SERVE_*
+    variable is cleared first, so settings left from an earlier deploy in the
+    same window can't change what gets served.
     """
     if not SAFE_NAME.match(name):
         raise ValueError(f"unexpected checkpoint name {name!r}")
     folder = info["folder"].as_posix()
     upload = f".venv\\Scripts\\modal.exe volume put {VOLUME} \"{folder}\" /{name}"
     reset = "Remove-Item " + ",".join(f"Env:{v}" for v in SERVE_VARS) + " -ErrorAction SilentlyContinue"
-    env = [reset, f'$env:SERVE_CHECKPOINT = "{name}"']
+    served = f"{name}-merged" if info["kind"] == "lora" else name
+    env = [reset, f'$env:SERVE_CHECKPOINT = "{served}"', '$env:SERVE_CHECKPOINT_FULL = "1"']
     if not info["chat_template"]:
         env.append('$env:SERVE_CHAT_TEMPLATE = "gemma3"')
-    if info["kind"] == "lora":
-        env.append(f'$env:SERVE_LORA_RANK = "{vllm_lora_rank(info["lora_rank"])}"')
-    else:
-        env.append('$env:SERVE_CHECKPOINT_FULL = "1"')
     deploy = "; ".join(env) + "; .venv\\Scripts\\modal.exe deploy serve/vllm_server.py"
-    return [f".venv\\Scripts\\modal.exe volume create {VOLUME}   # once; an error saying it exists is fine",
-            upload, deploy]
+    commands = [f".venv\\Scripts\\modal.exe volume create {VOLUME}   # once; an error saying it exists is fine",
+                upload]
+    if info["kind"] == "lora":
+        commands.append(f".venv\\Scripts\\modal.exe run serve/merge_lora.py --run-id {name}")
+    return commands + [deploy]
 
 
 def _warnings(info: dict) -> list[str]:
     warnings = []
-    if info["chat_template"] and not info.get("gemma_turns"):
-        warnings.append("its chat template doesn't use Gemma's <start_of_turn> markers")
     base = info.get("base_model") or ""
     if base and base.rstrip("/").split("/")[-1] != BASE_MODEL.split("/")[-1]:
         warnings.append(f"base model is {base}, expected {BASE_MODEL}")
@@ -237,6 +271,9 @@ def report(info: dict) -> list[str]:
     lines.append(f"chat template included: {info['chat_template']}")
     if not info["chat_template"]:
         lines.append("note: no chat template, so it will be served with serve/chat_templates/gemma3.jinja")
+    elif not info.get("gemma_turns"):
+        lines.append("note: its chat template isn't Gemma's (Adaption ships an [INST] one); score with "
+                     "coder/run_eval.py --prompt-style single")
     lines += [f"WARNING: {w}. Send Claude this output before serving." for w in _warnings(info)]
     return lines
 

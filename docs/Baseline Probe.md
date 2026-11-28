@@ -62,10 +62,13 @@ Runner: `coder/run_eval.py` (prompt `coder/prompt.py` v1, temperature 0, max 600
 |---|---|---|---|---|---|---|---|
 | 2026-11-27 | google/gemma-3-4b-it (bf16) | Modal L4 | 83 | **0.33** | 0.23 | 21% | 0% |
 | 2026-11-28 | **google/gemma-3-4b-pt** (bf16, Gemma 3 chat template) — **the model Tala trains from** | Modal L4 | 83 | **0.00** | 0.00 | 100% | 0% |
+| 2026-11-28 | **Tala pilot** (run `8fa0c847`, 1,200 rows, LoRA r16, 1 epoch; merged, bf16; prompt style `single`) | Modal L4 | 83 | **0.58** | 0.30 | 14% | 2% |
 
 By slice and language (category F1): Slice A English 0.42 · **Slice B PH 0.27** · Tagalog 0.24 · Taglish 0.25 (ceb/ilo/hil/war have 1–2 notes each, too few to read).
 File: `scopeB_google_gemma-3-4b-it_v1_20261127-224212.summary.json`.
 
 **Why two Gemma rows:** Adaption only offers `gemma-3-4b-pt` (pre-trained, not instruction-tuned), so Tala trains from PT. PT is the true before-score; IT (0.33) is the stronger reference — Tala should beat both. PT has no chat template, so it's served with `serve/chat_templates/gemma3.jinja` (`SERVE_CHAT_TEMPLATE=gemma3`). On every note PT echoes the prompt and copies the schema placeholder (`<ICD-10 CODE OR UNMAPPABLE>`) as its code. File: `scopeB_google_gemma-3-4b-pt_v1_20261128-170857.summary.json`.
 
-What goes wrong: it codes symptoms (fever R50.9, headache R51) instead of the diagnosis (dengue, typhoid, leptospirosis), and invents US-only or non-existent codes. Test set codes are still AI-drafted, so re-run after the human review.
+**Tala pilot by slice/language** (category F1): Slice A 0.60 · **Slice B 0.56** (IT 0.27) · Tagalog 0.54 · Taglish 0.54. Errors: 2 notes loop (repeat one finding until the token limit: b13 tl, b32 hil); invalid codes are mostly invented `.9` endings (B95.9, A01.9); a few are real WHO codes missing from our list (E14.9, K35.9), so the invalid rate is slightly overstated. **Format:** Adaption/Together trained with an `[INST] … [/INST]` template (shipped `chat_template.jinja`), one user turn = the training row; `--prompt-style single` sends exactly that. Raw text (no template) gave no JSON. For Gemma templates `single` and `chat` produce the same text, so the IT/PT baselines are comparable. File: `scopeB_Tala-ICD10-gemma-3-4b-pt_v1_single_20261128-185353.summary.json`.
+
+What goes wrong (IT baseline): it codes symptoms (fever R50.9, headache R51) instead of the diagnosis (dengue, typhoid, leptospirosis), and invents US-only or non-existent codes. Test set codes are still AI-drafted, so re-run after the human review.

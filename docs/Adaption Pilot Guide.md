@@ -88,6 +88,7 @@ You can also watch it in the app on the **AutoScientist** tab.
 It saves to `checkpoints/<run_id>.tgz` (not committed to git).
 
 ### 10. Unpack and check the download
+The file is named `.tgz` but is zstd-compressed; the script opens it with Windows' built-in `tar.exe`.
 ```powershell
 .\.venv\Scripts\python.exe tools/checkpoint.py checkpoints/<run_id>.tgz
 ```
@@ -95,7 +96,8 @@ It safely unpacks into `checkpoints/<run_id>/` and prints what it found: **LoRA 
 
 ### 11. Tell Claude
 Send: the **best win rate** from step 8, the **credits used**, and the output of step 10. Don't send the key. Claude then:
-- uploads the checkpoint to Modal (`tala-checkpoints` volume) and serves it as `Tala-ICD10-gemma-3-4b-pt` (`serve/vllm_server.py` with `SERVE_CHECKPOINT`);
+- uploads the checkpoint to Modal (`tala-checkpoints` volume), merges the LoRA into Google's Gemma 3 4B PT (`serve/merge_lora.py`), and serves the merged model as `Tala-ICD10-gemma-3-4b-pt` (`serve/vllm_server.py`, `SERVE_CHECKPOINT=<run_id>-merged`, `SERVE_CHECKPOINT_FULL=1`);
+- scores it with `--prompt-style single` (the `[INST]` format Adaption trained with);
 - runs the same 83-note test (`coder/run_eval.py` with `PROBE_MODEL` = `Tala-ICD10-gemma-3-4b-pt`) against the baselines (PT 0.00, IT 0.33);
 - estimates the full run's cost from the pilot and prepares the full-run command.
 

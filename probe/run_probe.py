@@ -82,28 +82,18 @@ def read_config():
     return {name: os.environ[name] for name in names}
 
 
-def chat(config, system_prompt, user_text, max_tokens=MAX_REPLY_TOKENS, temperature=0,
-         extra=None):
-    """Call /chat/completions once; return (reply_text, error_message)."""
-    url = config["PROBE_BASE_URL"].rstrip("/") + "/chat/completions"
-    body = json.dumps({
-        "model": config["PROBE_MODEL"],
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_text},
-        ],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        **(extra or {}),
-    }).encode("utf-8")
-    request = urllib.request.Request(url, data=body, method="POST", headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {config['PROBE_API_KEY']}",
-    })
+def _post(config, path, body, read_text):
+    """POST a JSON body to the endpoint; return (text, error_message)."""
+    url = config["PROBE_BASE_URL"].rstrip("/") + path
+    request = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
+                                     headers={
+                                         "Content-Type": "application/json",
+                                         "Authorization": f"Bearer {config['PROBE_API_KEY']}",
+                                     })
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
             payload = json.loads(response.read().decode("utf-8"))
-        content = payload["choices"][0]["message"]["content"]
+        content = read_text(payload)
         return (content, None) if content else (None, "empty content")
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", errors="replace")[:300]
@@ -111,6 +101,27 @@ def chat(config, system_prompt, user_text, max_tokens=MAX_REPLY_TOKENS, temperat
     except (OSError, KeyError, IndexError, TypeError, ValueError) as error:
         # OSError covers URLError, timeouts and dropped connections.
         return None, f"{type(error).__name__}: {error}"
+
+
+def chat(config, system_prompt, user_text, max_tokens=MAX_REPLY_TOKENS, temperature=0,
+         extra=None):
+    """Call /chat/completions once; return (reply_text, error_message).
+
+    With system_prompt None or "", only the user message is sent.
+    """
+    messages = [{"role": "system", "content": system_prompt}] if system_prompt else []
+    messages.append({"role": "user", "content": user_text})
+    body = {"model": config["PROBE_MODEL"], "messages": messages,
+            "temperature": temperature, "max_tokens": max_tokens, **(extra or {})}
+    return _post(config, "/chat/completions", body,
+                 lambda payload: payload["choices"][0]["message"]["content"])
+
+
+def complete(config, prompt, max_tokens=MAX_REPLY_TOKENS, temperature=0):
+    """Call /completions once with raw text (no chat template); return (text, error)."""
+    body = {"model": config["PROBE_MODEL"], "prompt": prompt,
+            "temperature": temperature, "max_tokens": max_tokens}
+    return _post(config, "/completions", body, lambda payload: payload["choices"][0]["text"])
 
 
 def run_suite(name, config, limit):

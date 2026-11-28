@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import io
+import subprocess
 import json
 import tarfile
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools.checkpoint import (UnsafeArchive, detect, extract, has_chat_template, lora_rank,
+from tools.checkpoint import (UnsafeArchive, system_tar, detect, extract, has_chat_template, lora_rank,
                               next_commands, report, save_chat_template, vllm_lora_rank)
 
 
@@ -77,6 +78,19 @@ class ArchiveSafetyTest(unittest.TestCase):
         (self.dir / "out").mkdir()
         with self.assertRaises(FileExistsError):
             extract(archive, self.dir / "out")
+
+    def test_extracts_zstd_archive(self) -> None:
+        try:
+            tar = system_tar()
+        except UnsafeArchive:
+            self.skipTest("no Windows tar.exe")
+        plain = self.dir / "plain.tgz"
+        _make_archive(plain, LORA_FILES)
+        zst = self.dir / "run.tgz"
+        subprocess.run([str(tar), "--zstd", "-cf", str(zst), f"@{plain}"], check=True)
+        extract(zst, self.dir / "out")
+        self.assertTrue((self.dir / "out/run/adapter/adapter_config.json").exists())
+        self.assertFalse((self.dir / "run.tgz.plain.tar").exists())
 
     def test_refuses_symlinks(self) -> None:
         link = tarfile.TarInfo("link")
@@ -178,8 +192,11 @@ class ChatTemplateTest(unittest.TestCase):
         (self.dir / "tokenizer_config.json").write_text(
             json.dumps({"chat_template": "<|im_start|>user"}), encoding="utf-8")
         self.assertFalse(save_chat_template(self.dir))
-        info = {"kind": "lora", "folder": self.dir, "chat_template": True, "gemma_turns": False}
-        self.assertIn("WARNING", " ".join(report(info)))
+        info = {"kind": "lora", "folder": self.dir, "chat_template": True, "gemma_turns": False,
+                "lora_rank": 16}
+        text = " ".join(report(info))
+        self.assertIn("--prompt-style single", text)
+        self.assertNotIn("WARNING", text)
 
     def test_no_template_writes_nothing(self) -> None:
         self.assertFalse(save_chat_template(self.dir))
@@ -213,14 +230,15 @@ class CommandsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             vllm_lora_rank(1000)
 
-    def test_lora_commands_set_rank_not_full(self) -> None:
+    def test_lora_commands_merge_then_serve_full(self) -> None:
         info = {"kind": "lora", "folder": Path("checkpoints/r1/adapter"), "lora_rank": 24,
                 "chat_template": False}
-        deploy = next_commands(info, "r1")[-1]
+        commands = next_commands(info, "r1")
+        deploy = commands[-1]
+        self.assertIn("merge_lora.py --run-id r1", commands[-2])
         self.assertIn('SERVE_CHAT_TEMPLATE = "gemma3"', deploy)
-        self.assertIn('SERVE_LORA_RANK = "32"', deploy)
-        self.assertNotIn("$env:SERVE_CHECKPOINT_FULL", deploy)
-        self.assertIn('SERVE_CHECKPOINT = "r1"', deploy)
+        self.assertIn('$env:SERVE_CHECKPOINT = "r1-merged"', deploy)
+        self.assertIn('$env:SERVE_CHECKPOINT_FULL = "1"', deploy)
 
     def test_full_commands_mark_full(self) -> None:
         info = {"kind": "full", "folder": Path("checkpoints/r1/model"), "chat_template": True}

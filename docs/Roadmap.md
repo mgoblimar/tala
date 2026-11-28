@@ -77,7 +77,8 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [x] PT baseline on Modal: category F1 0.00 (IT reference 0.33)
 - [x] Pilot run: 1,200 rows, Gemma 3 4B PT, 1 iteration → record credit cost ([[Adaption Pilot Guide]]) — started 2026-11-28, run `8fa0c847-ab99-4769-b6bf-9f00f57d1dd4` → succeeded in 27 min, win rate 0.68 (LoRA r16, 1 epoch); credits TBD
 - [x] Checkpoint tools ready: `tools/checkpoint.py` (safe unpack + detect LoRA/full) and `SERVE_CHECKPOINT` mode in `serve/vllm_server.py` — untested until the real download
-- [ ] Score the pilot model on the 83 notes; < 0.33 → consider Qwen3.5-4B or more data
+- [x] Score the pilot model on the 83 notes → **0.58** (IT 0.33, PT 0.00); PH notes 0.56 vs 0.27. Stay on Gemma PT
+- [ ] Full run: 4,460 rows, more epochs (pilot loss still falling); fix looping and `.9` codes
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
 

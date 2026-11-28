@@ -30,7 +30,7 @@ from coder.output import parse_findings  # noqa: E402
 from coder.prompt import PROMPT_VERSION, SYSTEM_PROMPT  # noqa: E402
 from coder.scoring import score_dataset  # noqa: E402
 from coder.testset import load_slice_a, load_slice_b  # noqa: E402
-from run_probe import chat, read_config  # noqa: E402
+from run_probe import chat, complete, read_config  # noqa: E402
 
 SLICE_FILES = {
     "A": ROOT / "data/test/slice_a_draft.jsonl",
@@ -43,6 +43,11 @@ CODE_FILES = [
     ROOT / "data/codes/supplement.txt",
 ]
 MAX_REPLY_TOKENS = 600
+# How the instruction reaches the model:
+#   chat   - system message + user note (Gemma templates fold them into one turn)
+#   single - one user message "<instruction>\n\n<note>", exactly the training row
+#   raw    - the training row as plain text, no chat template (/completions)
+PROMPT_STYLES = ("chat", "single", "raw")
 RESULTS_DIR = ROOT / "coder/results"
 
 
@@ -67,20 +72,32 @@ def check_gold(rows: list[dict], codes: frozenset[str]) -> list[str]:
     return problems
 
 
-def _run_path(model: str) -> Path:
+def _run_path(model: str, style: str = "chat") -> Path:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     safe_model = "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in model)
-    return RESULTS_DIR / f"scopeB_{safe_model}_{PROMPT_VERSION}_{stamp}"
+    suffix = "" if style == "chat" else f"_{style}"
+    return RESULTS_DIR / f"scopeB_{safe_model}_{PROMPT_VERSION}{suffix}_{stamp}"
 
 
-def run(rows: list[dict], config: dict, rows_path: Path) -> list[dict]:
+def ask(config: dict, text: str, style: str = "chat") -> tuple[str | None, str | None]:
+    """Send one note in the chosen prompt style; return (reply, request_error)."""
+    if style == "chat":
+        return chat(config, SYSTEM_PROMPT, text, max_tokens=MAX_REPLY_TOKENS)
+    row_text = f"{SYSTEM_PROMPT}\n\n{text}"
+    if style == "single":
+        return chat(config, None, row_text, max_tokens=MAX_REPLY_TOKENS)
+    if style == "raw":
+        return complete(config, row_text, max_tokens=MAX_REPLY_TOKENS)
+    raise ValueError(f"unknown prompt style {style}")
+
+
+def run(rows: list[dict], config: dict, rows_path: Path, style: str = "chat") -> list[dict]:
     """Call the model per note; each result is appended to rows_path at once,
     so a crash mid-run keeps everything already paid for."""
     results = []
     with open(rows_path, "a", encoding="utf-8") as sink:
         for row in rows:
-            reply, request_error = chat(config, SYSTEM_PROMPT, row["text"],
-                                        max_tokens=MAX_REPLY_TOKENS)
+            reply, request_error = ask(config, row["text"], style)
             predicted, parse_error = parse_findings(reply) if reply else (None, None)
             result = {**row, "reply": reply, "request_error": request_error,
                       "parse_error": parse_error, "predicted": predicted}
@@ -115,8 +132,9 @@ def report(results: list[dict], codes: frozenset[str]) -> dict:
     return summary
 
 
-def save_summary(summary: dict, model: str, run_path: Path) -> None:
-    payload = {"model": model, "prompt_version": PROMPT_VERSION, "summary": summary}
+def save_summary(summary: dict, model: str, run_path: Path, style: str = "chat") -> None:
+    payload = {"model": model, "prompt_version": PROMPT_VERSION, "prompt_style": style,
+               "summary": summary}
     path = run_path.with_suffix(".summary.json")
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nsaved {path.relative_to(ROOT)} and {run_path.with_suffix('.rows.jsonl').name}")
@@ -128,6 +146,8 @@ def main() -> int:
     parser.add_argument("--slice", choices=["A", "B", "all"], default="all")
     parser.add_argument("--limit", type=int, default=None, help="first N notes only")
     parser.add_argument("--dry-run", action="store_true", help="load the test set, call nothing")
+    parser.add_argument("--prompt-style", choices=PROMPT_STYLES, default="chat",
+                        help="chat (baselines), single or raw (match a fine-tune's training format)")
     args = parser.parse_args()
 
     if args.limit is not None and args.limit < 1:
@@ -145,11 +165,12 @@ def main() -> int:
         return 0
 
     config = read_config()
-    print(f"== scope B, {config['PROBE_MODEL']}, prompt {PROMPT_VERSION} ==")
+    style = args.prompt_style
+    print(f"== scope B, {config['PROBE_MODEL']}, prompt {PROMPT_VERSION}, style {style} ==")
     RESULTS_DIR.mkdir(exist_ok=True)
-    run_path = _run_path(config["PROBE_MODEL"])
-    results = run(rows, config, run_path.with_suffix(".rows.jsonl"))
-    save_summary(report(results, codes), config["PROBE_MODEL"], run_path)
+    run_path = _run_path(config["PROBE_MODEL"], style)
+    results = run(rows, config, run_path.with_suffix(".rows.jsonl"), style)
+    save_summary(report(results, codes), config["PROBE_MODEL"], run_path, style)
     return 0
 
 

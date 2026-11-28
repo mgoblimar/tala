@@ -254,5 +254,38 @@ class GroundLexiconTests(unittest.TestCase):
         self.assertEqual(find_term("AGE", "abbrev", docs), ("doc", 2))
 
 
+class PromptStyleTest(unittest.TestCase):
+    """run_eval.ask must send exactly the training row for fine-tunes."""
+
+    def setUp(self) -> None:
+        from unittest import mock
+
+        import coder.run_eval as run_eval
+        self.run_eval = run_eval
+        self.chat = mock.patch.object(run_eval, "chat", return_value=("r", None)).start()
+        self.complete = mock.patch.object(run_eval, "complete", return_value=("r", None)).start()
+        self.addCleanup(mock.patch.stopall)
+
+    def test_chat_style_sends_system_and_note(self) -> None:
+        self.run_eval.ask({}, "NOTE", "chat")
+        self.assertEqual(self.chat.call_args[0][1:3], (self.run_eval.SYSTEM_PROMPT, "NOTE"))
+
+    def test_single_style_matches_training_row(self) -> None:
+        from gen.dataset import to_instruction_row
+        self.run_eval.ask({}, "NOTE", "single")
+        expected = to_instruction_row({"note": "NOTE", "completion": "{}"})["instruction"]
+        self.assertIsNone(self.chat.call_args[0][1])
+        self.assertEqual(self.chat.call_args[0][2], expected)
+
+    def test_raw_style_uses_completions(self) -> None:
+        self.run_eval.ask({}, "NOTE", "raw")
+        self.assertTrue(self.complete.call_args[0][1].endswith(chr(10) * 2 + "NOTE"))
+        self.chat.assert_not_called()
+
+    def test_unknown_style_fails(self) -> None:
+        with self.assertRaises(ValueError):
+            self.run_eval.ask({}, "NOTE", "other")
+
+
 if __name__ == "__main__":
     unittest.main()
