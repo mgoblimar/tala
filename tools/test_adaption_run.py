@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import inspect
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -39,8 +41,12 @@ class StartOptionsTest(unittest.TestCase):
 
 class CliTest(unittest.TestCase):
     def _run(self, *args: str) -> subprocess.CompletedProcess:
+        # A throwaway home folder, so the real key file is never read in tests.
+        home = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, home, True)
         return subprocess.run([sys.executable, str(ROOT / "tools/adaption_run.py"), *args],
-                              capture_output=True, text=True, env={"SYSTEMROOT": "C:\Windows"})
+                              capture_output=True, text=True,
+                              env={"SYSTEMROOT": "C:\Windows", "USERPROFILE": home, "HOME": home})
 
     def test_rejects_too_many_epochs(self) -> None:
         result = self._run("start", "ds1", "--epochs", "50")
@@ -50,6 +56,32 @@ class CliTest(unittest.TestCase):
     def test_start_needs_key(self) -> None:
         result = self._run("recommend", "ds1")
         self.assertIn("ADAPTION_API_KEY", result.stderr + result.stdout)
+
+
+class ApiKeyTest(unittest.TestCase):
+    def setUp(self) -> None:
+        from unittest import mock
+
+        import tools.adaption_run as helper
+        self.helper = helper
+        self.dir = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir, True)
+        mock.patch.object(helper, "KEY_FILE", self.dir / "api_key").start()
+        mock.patch.dict("os.environ", {}, clear=True).start()
+        self.addCleanup(mock.patch.stopall)
+
+    def test_env_wins(self) -> None:
+        import os
+        os.environ["ADAPTION_API_KEY"] = " from-env "
+        (self.dir / "api_key").write_text("from-file", encoding="utf-8")
+        self.assertEqual(self.helper._api_key(), "from-env")
+
+    def test_file_with_bom_and_newline(self) -> None:
+        (self.dir / "api_key").write_bytes(b"\xef\xbb\xbffrom-file\r\n")
+        self.assertEqual(self.helper._api_key(), "from-file")
+
+    def test_no_key(self) -> None:
+        self.assertIsNone(self.helper._api_key())
 
 
 if __name__ == "__main__":

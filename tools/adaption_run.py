@@ -31,16 +31,30 @@ LOG = ROOT / "adaption_runs.log"
 MODEL = "google/gemma-3-4b-pt"  # Adaption offers only the PT (pre-trained) Gemma 3 4B
 DOWNLOAD_DIR = ROOT / "checkpoints"
 MAX_EPOCHS = 10
+# Outside the project, so it can't be committed. Created by the user, not by this script.
+KEY_FILE = Path.home() / ".adaption" / "api_key"
+
+
+def _api_key() -> str | None:
+    """The key from $env:ADAPTION_API_KEY, else from the private key file (never printed)."""
+    key = os.environ.get("ADAPTION_API_KEY")
+    if key:
+        return key.strip()
+    try:
+        return KEY_FILE.read_text(encoding="utf-8-sig").strip() or None
+    except OSError:
+        return None
 
 
 def _client():
-    if not os.environ.get("ADAPTION_API_KEY"):
-        sys.exit("Set ADAPTION_API_KEY first (see the top of this file).")
+    key = _api_key()
+    if not key:
+        sys.exit(f"Set ADAPTION_API_KEY first, or save the key to {KEY_FILE} (see the guide).")
     try:
         from adaption import Adaption
     except ImportError:
         sys.exit("Install the SDK first: .venv\\Scripts\\pip install adaption==0.19.0")
-    return Adaption()
+    return Adaption(api_key=key)
 
 
 def _log(line: str) -> None:
