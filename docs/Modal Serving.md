@@ -32,6 +32,11 @@ Another model:
 ```powershell
 $env:SERVE_MODEL = "meta-llama/Llama-3.2-3B-Instruct"; modal deploy serve/vllm_server.py; Remove-Item Env:SERVE_MODEL
 ```
+Base (PT) models have no chat template; add Gemma 3's:
+```powershell
+$env:SERVE_MODEL = "google/gemma-3-4b-pt"; $env:SERVE_CHAT_TEMPLATE = "gemma3"; modal deploy serve/vllm_server.py
+```
+After a redeploy, warm containers keep the old settings: `modal app stop -y <app>` first, then deploy.
 
 ## Warm up, then probe
 ```powershell

@@ -7,7 +7,7 @@ updated: 2026-11-28
 
 # Taglish to ICD-10 Coder
 
-**Release name: Tala** — `Tala-ICD10-gemma-3-4b-it` (*tala* = note/record in Tagalog). See [[Decision Log]].
+**Release name: Tala** — `Tala-ICD10-gemma-3-4b-pt` (*tala* = note/record in Tagalog). See [[Decision Log]].
 
 Part of [[Candidate Ideas]] · Inspired by [[Talk Notes - NTHC UP Manila]] · Prior art in [[Related Work]]
 

@@ -61,8 +61,11 @@ Runner: `coder/run_eval.py` (prompt `coder/prompt.py` v1, temperature 0, max 600
 | Date | Model | Where | Notes | Category F1 | Exact-code F1 | Invalid codes | Bad JSON |
 |---|---|---|---|---|---|---|---|
 | 2026-11-27 | google/gemma-3-4b-it (bf16) | Modal L4 | 83 | **0.33** | 0.23 | 21% | 0% |
+| 2026-11-28 | **google/gemma-3-4b-pt** (bf16, Gemma 3 chat template) — **the model Tala trains from** | Modal L4 | 83 | **0.00** | 0.00 | 100% | 0% |
 
 By slice and language (category F1): Slice A English 0.42 · **Slice B PH 0.27** · Tagalog 0.24 · Taglish 0.25 (ceb/ilo/hil/war have 1–2 notes each, too few to read).
 File: `scopeB_google_gemma-3-4b-it_v1_20261127-224212.summary.json`.
+
+**Why two Gemma rows:** Adaption only offers `gemma-3-4b-pt` (pre-trained, not instruction-tuned), so Tala trains from PT. PT is the true before-score; IT (0.33) is the stronger reference — Tala should beat both. PT has no chat template, so it's served with `serve/chat_templates/gemma3.jinja` (`SERVE_CHAT_TEMPLATE=gemma3`). On every note PT echoes the prompt and copies the schema placeholder (`<ICD-10 CODE OR UNMAPPABLE>`) as its code. File: `scopeB_google_gemma-3-4b-pt_v1_20261128-170857.summary.json`.
 
 What goes wrong: it codes symptoms (fever R50.9, headache R51) instead of the diagnosis (dengue, typhoid, leptospirosis), and invents US-only or non-existent codes. Test set codes are still AI-drafted, so re-run after the human review.

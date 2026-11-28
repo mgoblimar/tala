@@ -9,7 +9,8 @@ Back to [[00 Home]]. Newest first.
 
 | Date | Decision | Why | Revisit if |
 |---|---|---|---|
-| 2026-11-28 | **Model name: Tala** — release as `Tala-ICD10-gemma-3-4b-it` | *Tala* = note/record in Tagalog (also "star"); says what it does; base model named last, no hint Google made it (Gemma Terms) | Name taken on HF/Kaggle |
+| 2026-11-28 | **Train on `google/gemma-3-4b-pt`** (Adaption has no Gemma 3 4B IT; list checked 2026-11-28) | Keeps Gemma licence work, data format and Modal setup; SFT on ~4.5k rows of one fixed task suits a base model | PT pilot fails to learn the JSON format → Qwen3.5-4B |
+| 2026-11-28 | **Model name: Tala** — release as `Tala-ICD10-gemma-3-4b-pt` | *Tala* = note/record in Tagalog (also "star"); says what it does; base model named last, no hint Google made it (Gemma Terms) | Name taken on HF/Kaggle |
 | 2026-11-27 | **ICD-10 only; LOINC dropped** | PH doesn't use LOINC yet (PHCDI/NHDR guide lists it as a gap); simpler model and scoring | NHDR adopts LOINC |
 | 2026-11-27 | **Release ICD-10 codes only, no WHO titles**; credit WHO | WHO states no ICD-10 reuse terms | WHO grants permission |
 | 2026-11-27 | **Dataset license CC BY 4.0** | Works with CC0, CC BY and PH government works | — |

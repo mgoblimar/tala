@@ -16,6 +16,10 @@ Bigger or newer models (rewording teachers) need a larger GPU and a newer vLLM:
     $env:SERVE_VLLM_IMAGE = "vllm/vllm-openai:v0.33.0"; modal deploy serve/vllm_server.py
 Without SERVE_VLLM_IMAGE the original pinned setup (vLLM 0.10.1.1) is used, so the
 Gemma 3 4B baseline stays reproducible.
+
+Base (pre-trained) models ship no chat template. Give them one from serve/chat_templates:
+    $env:SERVE_MODEL = "google/gemma-3-4b-pt"; $env:SERVE_CHAT_TEMPLATE = "gemma3";
+    modal deploy serve/vllm_server.py
 """
 
 import os
@@ -31,6 +35,9 @@ VLLM_PORT = 8000
 MAX_MODEL_LEN = 8192          # probe prompts are short; keeps GPU memory low
 GPU_TYPE = os.environ.get("SERVE_GPU", "L4")  # L4 24 GB fits 3-4B in bf16; 27-31B needs A100-80GB
 VLLM_IMAGE = os.environ.get("SERVE_VLLM_IMAGE")  # e.g. "vllm/vllm-openai:v0.33.0"
+CHAT_TEMPLATE = os.environ.get("SERVE_CHAT_TEMPLATE")  # e.g. "gemma3" -> chat_templates/gemma3.jinja
+TEMPLATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chat_templates")
+REMOTE_TEMPLATE = "/root/chat_template.jinja"
 IDLE_SHUTDOWN_SECONDS = 5 * 60
 STARTUP_TIMEOUT_SECONDS = 20 * 60
 MINUTES = 60
@@ -52,6 +59,13 @@ else:
         .pip_install("vllm==0.10.1.1", "huggingface_hub[hf_transfer]==0.34.4")
         .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "SERVE_MODEL": MODEL_NAME})
     )
+
+if CHAT_TEMPLATE:
+    local_template = os.path.join(TEMPLATE_DIR, f"{CHAT_TEMPLATE}.jinja")
+    if not os.path.exists(local_template):
+        raise SystemExit(f"No chat template {local_template}")
+    image = image.env({"SERVE_CHAT_TEMPLATE_PATH": REMOTE_TEMPLATE}).add_local_file(
+        local_template, REMOTE_TEMPLATE)
 
 hf_cache = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
 vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
@@ -78,4 +92,7 @@ def serve() -> None:
         "--max-model-len", str(MAX_MODEL_LEN),
         "--api-key", os.environ["VLLM_API_KEY"],
     ]
+    template = os.environ.get("SERVE_CHAT_TEMPLATE_PATH")
+    if template:
+        command += ["--chat-template", template]
     subprocess.Popen(command)

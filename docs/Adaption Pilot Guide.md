@@ -12,7 +12,7 @@ Back to [[00 Home]] · Related: [[Adaption Platform]], [[Data Plan]], [[Model Ch
 | | Pilot | Full run (after the pilot) |
 |---|---|---|
 | File | `data/train/train_v1_pilot.csv` — 1,200 rows, same language/type mix as the full set | `data/train/train_v1.csv` — 4,460 rows |
-| Model | `google/gemma-3-4b-it` | same |
+| Model | `google/gemma-3-4b-pt` (Adaption has no 4B IT) | same |
 | Iterations | 1 | 3 (default) |
 | Augmentation | none | none (decide after pilot) |
 
@@ -42,12 +42,18 @@ Replace the text in quotes with your key. Nothing is saved to disk.
 ```powershell
 $env:ADAPTION_API_KEY = "paste-your-key-here"
 ```
+Then clear the screen so the key isn't left showing (masked input with `Read-Host -MaskInput` didn't paste reliably):
+
+```powershell
+Clear-Host
+```
+Use a PowerShell window from the Start menu, not the Terminal panel inside the Claude app.
 
 ### 5. Check the model is available
 ```powershell
 .venv\Scripts\python tools/adaption_run.py models
 ```
-Look for `google/gemma-3-4b-it` in the list.
+Look for `google/gemma-3-4b-pt` in the list. (Adaption doesn't offer `gemma-3-4b-it`.)
 
 ### 6. Upload the pilot file
 It asks you to type `yes`, then uploads and waits until Adaption has processed it.

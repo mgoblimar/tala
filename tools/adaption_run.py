@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "adaption_runs.log"
-MODEL = "google/gemma-3-4b-it"
+MODEL = "google/gemma-3-4b-pt"  # Adaption offers only the PT (pre-trained) Gemma 3 4B
 DOWNLOAD_DIR = ROOT / "checkpoints"
 
 
