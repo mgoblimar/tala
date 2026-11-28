@@ -75,14 +75,14 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 ## Stage 3 — Training (Dec 5–11) ◀ now (started early)
 - [x] Adaption key works; model list checked → no Gemma 3 4B IT, train from `google/gemma-3-4b-pt` (2026-11-28)
 - [x] PT baseline on Modal: category F1 0.00 (IT reference 0.33)
-- [x] Pilot run: 1,200 rows, Gemma 3 4B PT, 1 iteration → record credit cost ([[Adaption Pilot Guide]]) — started 2026-11-28, run `8fa0c847-ab99-4769-b6bf-9f00f57d1dd4` → succeeded in 27 min, win rate 0.68 (LoRA r16, 1 epoch); credits TBD
+- [x] Pilot run: 1,200 rows, Gemma 3 4B PT, 1 iteration → record credit cost ([[Adaption Pilot Guide]]) — started 2026-11-28, run `8fa0c847-ab99-4769-b6bf-9f00f57d1dd4` → succeeded in 27 min, win rate 0.68 (LoRA r16, 1 epoch); Adaption balance unchanged (1,250)
 - [x] Checkpoint tools ready: `tools/checkpoint.py` (safe unpack + detect LoRA/full) and `SERVE_CHECKPOINT` mode in `serve/vllm_server.py` — untested until the real download
 - [x] Score the pilot model on the 83 notes → **0.58** (IT 0.33, PT 0.00); PH notes 0.56 vs 0.27. Stay on Gemma PT
 - [ ] Full run: 4,460 rows, more epochs (pilot loss still falling); fix looping and `.9` codes
   - [x] Helper: `recommend` (free settings preview), `--epochs`, duplicate-run protection; guide section "Full run"
   - [x] **Training set v2** (6,864 rows, 144 codes; 66 new conditions) → [[Data Plan]]
   - [x] Uploaded `train_v2.csv` → dataset `a243c922-f603-4f6b-98c2-e029d54a409c`; recommend: LoRA r16, 1 epoch, lr 1e-5
-  - [x] **Full run 2026-11-28:** run `3c7fc206-fce9-4a38-9d74-37cd1433c3c0` stopped after 2 iterations (win rate 0.87); LoRA r32, 5 epochs → **category F1 0.66, exact 0.52, PH notes 0.67** (pilot 0.58 / IT 0.33); credits used: TBD
+  - [x] **Full run 2026-11-28:** run `3c7fc206-fce9-4a38-9d74-37cd1433c3c0` stopped after 2 iterations (win rate 0.87); LoRA r32, 5 epochs → **category F1 0.66, exact 0.52, PH notes 0.67** (pilot 0.58 / IT 0.33); Adaption balance still 1,250 (checked 2026-11-29; may bill late)
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
 
