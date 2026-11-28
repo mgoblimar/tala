@@ -1,6 +1,6 @@
 ---
 tags: [reference, legal]
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Licensing
@@ -11,6 +11,7 @@ Back to [[00 Home]] · Plain-English notes, not legal advice.
 Source: gemma.ai/resources/terms (Terms last modified 2026-04-01; ai.google.dev/gemma/terms now redirects there) and gemma.ai/resources/prohibited-use (Policy last modified 2024-02-21). Fine-tuned weights are a "Model Derivative". Read 2026-11-27.
 
 When publishing (Terms §3.1):
+Drafts in `release/` (2026-11-28): `README.md` (model card), `NOTICE`, `GEMMA_TERMS.md` (placeholder: paste the official text on release day).
 - [ ] Include the use restrictions (§3.2, Prohibited Use Policy) as an **enforceable provision** in our licence text, and tell users the model is subject to them
 - [ ] Give recipients a **copy of the Gemma Terms of Use** (put the text in the repo/HF upload)
 - [ ] Mark modified files with a prominent "modified" notice

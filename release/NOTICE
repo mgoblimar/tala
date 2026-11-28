@@ -1,0 +1,12 @@
+Tala-ICD10-gemma-3-4b-pt
+
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+This model is a modified version of Gemma 3 4B PT: it was fine-tuned for
+Philippine clinical ICD-10 coding. It is not made or endorsed by Google.
+
+Use of this model is subject to the use restrictions in the Gemma Prohibited
+Use Policy, which are an enforceable part of this model's licence. A copy of
+the Gemma Terms of Use is included as GEMMA_TERMS.md.
+
+ICD-10 codes: WHO International Classification of Diseases, 10th revision.

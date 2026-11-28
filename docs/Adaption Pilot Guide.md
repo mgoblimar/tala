@@ -87,11 +87,17 @@ You can also watch it in the app on the **AutoScientist** tab.
 ```
 It saves to `checkpoints/<run_id>.tgz` (not committed to git).
 
-### 10. Tell Claude
-Send: the **run id**, the **best win rate** from step 8, the **credits used**, and whether the download worked. Don't send the key. Claude then:
-- serves the trained model on Modal and runs the same 83-note test as the baseline (0.33 / PH 0.27);
-- estimates the full run's cost from the pilot;
-- prepares the full-run command.
+### 10. Unpack and check the download
+```powershell
+.\.venv\Scripts\python.exe tools/checkpoint.py checkpoints/<run_id>.tgz
+```
+It safely unpacks into `checkpoints/<run_id>/` and prints what it found: **LoRA adapter** or **full weights**, the base model, whether a chat template is included, and the Modal commands for the next step. Warnings in capitals mean: stop and send Claude the output. If it says the folder already exists, delete `checkpoints/<run_id>/` and run it again.
+
+### 11. Tell Claude
+Send: the **best win rate** from step 8, the **credits used**, and the output of step 10. Don't send the key. Claude then:
+- uploads the checkpoint to Modal (`tala-checkpoints` volume) and serves it as `Tala-ICD10-gemma-3-4b-pt` (`serve/vllm_server.py` with `SERVE_CHECKPOINT`);
+- runs the same 83-note test (`coder/run_eval.py` with `PROBE_MODEL` = `Tala-ICD10-gemma-3-4b-pt`) against the baselines (PT 0.00, IT 0.33);
+- estimates the full run's cost from the pilot and prepares the full-run command.
 
 ## If something goes wrong
 - **"Set ADAPTION_API_KEY first"** → redo step 4 in the same window.

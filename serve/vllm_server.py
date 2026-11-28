@@ -20,6 +20,13 @@ Gemma 3 4B baseline stays reproducible.
 Base (pre-trained) models ship no chat template. Give them one from serve/chat_templates:
     $env:SERVE_MODEL = "google/gemma-3-4b-pt"; $env:SERVE_CHAT_TEMPLATE = "gemma3";
     modal deploy serve/vllm_server.py
+
+A trained Tala checkpoint (uploaded to the "tala-checkpoints" Modal volume by the
+commands tools/checkpoint.py prints) is served with SERVE_CHECKPOINT=<folder>:
+    LoRA adapter  -> on top of google/gemma-3-4b-pt; set SERVE_LORA_RANK
+    full weights  -> set SERVE_CHECKPOINT_FULL=1
+Either way the API model name is Tala-ICD10-gemma-3-4b-pt. A chat template shipped
+in the checkpoint wins over SERVE_CHAT_TEMPLATE.
 """
 
 import os
@@ -28,8 +35,17 @@ import subprocess
 import modal
 
 DEFAULT_MODEL = "google/gemma-3-4b-it"
-MODEL_NAME = os.environ.get("SERVE_MODEL", DEFAULT_MODEL)
-APP_SLUG = MODEL_NAME.split("/")[-1].lower().replace(".", "-").replace("_", "-")
+TALA_BASE_MODEL = "google/gemma-3-4b-pt"
+TALA_NAME = "Tala-ICD10-gemma-3-4b-pt"
+CHECKPOINT = os.environ.get("SERVE_CHECKPOINT", "")
+CHECKPOINT_DIR = "/checkpoints"
+# A Tala checkpoint is always trained from Gemma 3 4B PT, so a leftover SERVE_MODEL
+# (e.g. from an IT baseline deploy) must not swap the base under the adapter.
+MODEL_NAME = TALA_BASE_MODEL if CHECKPOINT else os.environ.get("SERVE_MODEL", DEFAULT_MODEL)
+if CHECKPOINT:
+    APP_SLUG = "tala-" + CHECKPOINT.lower()
+else:
+    APP_SLUG = MODEL_NAME.split("/")[-1].lower().replace(".", "-").replace("_", "-")
 
 VLLM_PORT = 8000
 MAX_MODEL_LEN = 8192          # probe prompts are short; keeps GPU memory low
@@ -67,8 +83,18 @@ if CHAT_TEMPLATE:
     image = image.env({"SERVE_CHAT_TEMPLATE_PATH": REMOTE_TEMPLATE}).add_local_file(
         local_template, REMOTE_TEMPLATE)
 
+if CHECKPOINT:
+    image = image.env({
+        "SERVE_CHECKPOINT": CHECKPOINT,
+        "SERVE_CHECKPOINT_FULL": os.environ.get("SERVE_CHECKPOINT_FULL", ""),
+        "SERVE_LORA_RANK": os.environ.get("SERVE_LORA_RANK", "16"),
+    })
+
 hf_cache = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
 vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
+volumes = {"/root/.cache/huggingface": hf_cache, "/root/.cache/vllm": vllm_cache}
+if CHECKPOINT:
+    volumes[CHECKPOINT_DIR] = modal.Volume.from_name("tala-checkpoints")
 
 app = modal.App(f"probe-vllm-{APP_SLUG}")
 
@@ -77,22 +103,39 @@ app = modal.App(f"probe-vllm-{APP_SLUG}")
     image=image,
     gpu=GPU_TYPE,
     secrets=[modal.Secret.from_name("huggingface"), modal.Secret.from_name("vllm-api-key")],
-    volumes={"/root/.cache/huggingface": hf_cache, "/root/.cache/vllm": vllm_cache},
+    volumes=volumes,
     scaledown_window=IDLE_SHUTDOWN_SECONDS,
     timeout=60 * MINUTES,
 )
 @modal.concurrent(max_inputs=16)
 @modal.web_server(port=VLLM_PORT, startup_timeout=STARTUP_TIMEOUT_SECONDS)
 def serve() -> None:
-    command = [
-        "vllm", "serve", os.environ["SERVE_MODEL"],
-        "--served-model-name", os.environ["SERVE_MODEL"],
+    subprocess.Popen(vllm_command(dict(os.environ)))
+
+
+def vllm_command(env: dict, exists=os.path.exists) -> list[str]:
+    """The vllm serve command for a base model, a LoRA checkpoint or full weights."""
+    base = env["SERVE_MODEL"]
+    checkpoint = env.get("SERVE_CHECKPOINT")
+    folder = f"{CHECKPOINT_DIR}/{checkpoint}" if checkpoint else None
+    if folder and env.get("SERVE_CHECKPOINT_FULL") == "1":
+        command = ["vllm", "serve", folder, "--served-model-name", TALA_NAME]
+        if not exists(f"{folder}/tokenizer_config.json"):
+            command += ["--tokenizer", base]
+    elif folder:
+        command = ["vllm", "serve", base, "--served-model-name", base,
+                   "--enable-lora", "--lora-modules", f"{TALA_NAME}={folder}",
+                   "--max-lora-rank", env.get("SERVE_LORA_RANK", "16")]
+    else:
+        command = ["vllm", "serve", base, "--served-model-name", base]
+    command += [
         "--host", "0.0.0.0",
         "--port", str(VLLM_PORT),
         "--max-model-len", str(MAX_MODEL_LEN),
-        "--api-key", os.environ["VLLM_API_KEY"],
+        "--api-key", env["VLLM_API_KEY"],
     ]
-    template = os.environ.get("SERVE_CHAT_TEMPLATE_PATH")
+    shipped = f"{folder}/chat_template.jinja" if folder else None
+    template = shipped if shipped and exists(shipped) else env.get("SERVE_CHAT_TEMPLATE_PATH")
     if template:
         command += ["--chat-template", template]
-    subprocess.Popen(command)
+    return command

@@ -76,6 +76,7 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [x] Adaption key works; model list checked → no Gemma 3 4B IT, train from `google/gemma-3-4b-pt` (2026-11-28)
 - [x] PT baseline on Modal: category F1 0.00 (IT reference 0.33)
 - [ ] Pilot run: 1,200 rows, Gemma 3 4B PT, 1 iteration → record credit cost ([[Adaption Pilot Guide]]) — started 2026-11-28, run `8fa0c847-ab99-4769-b6bf-9f00f57d1dd4`
+- [x] Checkpoint tools ready: `tools/checkpoint.py` (safe unpack + detect LoRA/full) and `SERVE_CHECKPOINT` mode in `serve/vllm_server.py` — untested until the real download
 - [ ] Score the pilot model on the 83 notes; < 0.33 → consider Qwen3.5-4B or more data
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
@@ -83,6 +84,7 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 ## Stage 4 — Evaluate and release (Dec 10–15)
 - [ ] Re-run [[Baseline Probe]] + held-out test set on the fine-tuned model, same settings
 - [ ] Results table: baseline vs fine-tuned, by language
+- [x] Model card + NOTICE drafted in `release/` (results and Gemma Terms copy still TBD)
 - [ ] Hugging Face upload: weights, model card, `NOTICE`, license copy (see [[Licensing]])
 - [ ] Kaggle upload
 - [ ] GitHub repo: data scripts, eval scripts, README
