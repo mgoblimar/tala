@@ -67,7 +67,7 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [ ] Native-speaker / clinician check of the 169 "needs check" terms (mostly Tagalog/Cebuano lay terms)
 - [x] Note generator v0 `gen/generate.py` (template notes, labels correct by construction); rewording step still to do
 - [ ] Validator: ICD-10/LOINC code lists, JSON schema, FHIR output
-- [ ] Generate seed rows (1,500–3,000), clean per [[Data Plan]]
+- [x] Training set v1: 4,460 rows (3,159 SEA-LION rewrites + 1,301 templates), validated, deduped, leak-checked → `data/train/train_v1.csv` (see [[Data Plan]])
 - [ ] Clinician review of a sample; native-speaker check for Cebuano/Ilocano
 - [ ] Upload to Adaption; augment/expand; screenshots from Visualize
 - [ ] Attend AMA 1 (Dec 3) with questions from [[Risks and Open Questions]]

@@ -56,6 +56,22 @@ Each lexicon entry records its source and line, so the datasheet can show where 
 
 Pipeline: lexicon → template generator (labels known by construction) → LLM paraphrase into Taglish/Tagalog/regional language → validator (codes kept, JSON valid) → de-duplicate and leakage check against the test set → human spot check → Adaption.
 
+## Training set v1 (2026-11-28)
+`gen/pipeline.py` → `data/train/train_v1.csv` (Adaption raw SFT: `instruction` = coding prompt + note, `response` = JSON) and `train_v1.meta.jsonl` (language, kind, source, template).
+
+| Step | Result |
+|---|---|
+| Templates generated (seed 2026) | 4,500 (3,614 non-English sent to the teacher) |
+| Teacher | Gemma-SEA-LION v4 27B on Modal A100-80GB, vLLM 0.33.0 |
+| Rewrites clean after re-validation (stricter validator) | 3,166 / 3,614 (88%) |
+| Rejected | 318 invented numbers · 97 chatbot talk ("pasensya") · 31 new condition / lost negation · 27 missing coded term · 13 other |
+| Duplicates removed / test near-copies removed | 40 / 0 |
+| **Final rows** | **4,460** — 3,159 rewrites + 1,301 templates |
+| Languages | Taglish 1,824 · Tagalog 1,315 · English 871 · Cebuano 450 |
+| Kinds | diagnosis 3,160 · symptoms 674 · folk 626 |
+
+Known gaps: Cebuano rewrites mix in Tagalog (native check pending); some "Advised…/Plan" lines remain (harmless to codes); child notes can carry an adult chronic comorbidity; lexicon terms marked "needs check" are used. Rebuild without new teacher calls: `python gen/pipeline.py --offline --model aisingapore/Gemma-SEA-LION-v4-27B-IT`.
+
 ## Cleaning checklist
 - [ ] Remove exact and near-duplicate rows
 - [ ] No personal data, no real patients (Data Privacy Act of 2012, RA 10173)

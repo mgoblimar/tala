@@ -12,6 +12,7 @@ from pathlib import Path
 from coder.output import parse_findings
 from gen.generate import Concept, build_note, choose_patient, generate, load_concepts
 from gen.reword import build_reword_prompt, validate_reword
+from gen.dataset import dedupe, drop_test_leaks, normalize_note, to_instruction_row
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -208,6 +209,102 @@ class RewordGuardrailTests(unittest.TestCase):
         result = validate_reword(self.ROW, "Inuubo, walang lagnat. Imp: **CAP**", self.LEX)
         self.assertEqual(result["problems"], [])
         self.assertNotIn("*", result["row"]["note"])
+
+
+class DatasetTests(unittest.TestCase):
+    def _row(self, note, rid="r"):
+        return {"id": rid, "note": note, "completion": '{"findings": []}', "language": "tl"}
+
+    def test_normalize_ignores_case_punctuation_and_spacing(self):
+        self.assertEqual(normalize_note("CC:  Ubo, x3 days."), normalize_note("cc ubo x3 days"))
+
+    def test_dedupe_keeps_first_of_each_normalized_note(self):
+        rows = [self._row("Imp: tetanus", "a"), self._row("imp tetanus.", "b"),
+                self._row("Imp: malaria", "c")]
+        kept, dropped = dedupe(rows)
+        self.assertEqual([r["id"] for r in kept], ["a", "c"])
+        self.assertEqual(dropped, 1)
+
+    def test_rows_close_to_a_test_note_are_dropped(self):
+        tests = ["CC: lagnat x4 days, sakit ng ulo. Imp: Dengue without warning signs"]
+        rows = [self._row("CC: lagnat x4 days, sakit ng ulo. Imp: dengue without warning signs", "a"),
+                self._row("65 y/o F. CC: ubo x2 days. Imp: URTI", "b")]
+        kept, dropped = drop_test_leaks(rows, tests, threshold=0.8)
+        self.assertEqual([r["id"] for r in kept], ["b"])
+        self.assertEqual([d["id"] for d in dropped], ["a"])
+
+    def test_reordered_or_embedded_test_notes_are_dropped(self):
+        tests = ["CC: lagnat x4 days, sakit ng ulo. Imp: Dengue without warning signs"]
+        rows = [self._row("Imp: Dengue without warning signs. CC: sakit ng ulo, lagnat x4 days", "a"),
+                self._row("45 y/o M. CC: lagnat x4 days, sakit ng ulo. Imp: Dengue without "
+                          "warning signs. Walang ubo.", "b"),
+                self._row("45 y/o M. CC: ubo x2 days. Imp: URTI", "c")]
+        kept, dropped = drop_test_leaks(rows, tests, threshold=0.8)
+        self.assertEqual([r["id"] for r in kept], ["c"])
+        self.assertEqual(sorted(d["id"] for d in dropped), ["a", "b"])
+
+    def test_short_generic_notes_are_not_called_leaks(self):
+        tests = ["35 y/o F. CC: ubo x2 days, walang lagnat. Imp: URTI, for follow-up"]
+        kept, dropped = drop_test_leaks([self._row("Imp: URTI", "a")], tests)
+        self.assertEqual([r["id"] for r in kept], ["a"])
+
+    def test_instruction_row_puts_the_coding_prompt_before_the_note(self):
+        from coder.prompt import SYSTEM_PROMPT
+        row = to_instruction_row(self._row("Imp: tetanus"))
+        self.assertTrue(row["instruction"].startswith(SYSTEM_PROMPT))
+        self.assertTrue(row["instruction"].endswith("Imp: tetanus"))
+        self.assertEqual(row["response"], '{"findings": []}')
+
+
+class RewordReviewHoleTests(unittest.TestCase):
+    """Label-corrupting rewrites found in code review must be rejected."""
+
+    LEX = {"lagnat": "fever", "fever": "fever", "febrile": "fever", "ubo": "cough",
+           "sipon": "upper respiratory tract infection", "CAP": "community-acquired pneumonia"}
+
+    def _row(self, note, codes=(("ubo", "R05"),), negated=("lagnat",)):
+        findings = [{"mention": m, "icd10": c} for m, c in codes]
+        return {"note": note, "completion": json.dumps({"findings": findings}),
+                "negated_terms": list(negated), "language": "taglish"}
+
+    def assert_rejected(self, row, text):
+        result = validate_reword(row, text, self.LEX)
+        self.assertTrue(result["problems"], text)
+
+    def test_negated_concept_back_as_positive_synonym(self):
+        self.assert_rejected(self._row("Ubo x3 days. Walang lagnat."), "Ubo x3 days. Fever.")
+
+    def test_every_term_of_a_negated_concept_is_checked(self):
+        self.assert_rejected(self._row("Ubo x3 days. Walang lagnat."),
+                             "Ubo x3 days. Walang lagnat. Febrile pa rin.")
+
+    def test_negation_stops_at_but_and_may(self):
+        row = self._row("Ubo x3 days. Walang lagnat.", negated=("lagnat",))
+        self.assert_rejected(row, "Ubo x3 days. Walang sipon pero may lagnat.")
+
+    def test_coded_term_also_negated_elsewhere_is_rejected(self):
+        self.assert_rejected(self._row("Ubo x3 days. Walang lagnat."),
+                             "Ubo x3 days, walang ubo kahapon. Walang lagnat.")
+
+    def test_coded_term_only_in_negated_form_is_rejected(self):
+        self.assert_rejected(self._row("Ubo x3 days. Walang lagnat."),
+                             "Walang ubo x3 days. Walang lagnat.")
+
+    def test_teacher_formatting_leaks_are_rejected(self):
+        row = self._row("Ubo x3 days. Walang lagnat.")
+        for text in ("<think>ok</think> Ubo x3 days. Walang lagnat.",
+                     "- Ubo x3 days\n- Walang lagnat",
+                     "Ubo x3 days.\nA\nB\nC\nWalang lagnat."):
+            self.assert_rejected(row, text)
+
+    def test_swapped_numbers_are_rejected(self):
+        row = self._row("34 y/o M. Ubo x3 days. Walang lagnat.")
+        self.assert_rejected(row, "3 y/o M. Ubo x34 days. Walang lagnat.")
+
+    def test_clean_rewrite_still_passes(self):
+        row = self._row("34 y/o M. Ubo x3 days. Walang lagnat.")
+        result = validate_reword(row, "34 y/o male. CC: Ubo for 3 days, walang lagnat.", self.LEX)
+        self.assertEqual(result["problems"], [])
 
 
 if __name__ == "__main__":
