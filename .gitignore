@@ -9,3 +9,6 @@ gen/results/
 data/train/*_dryrun*
 checkpoints/
 adaption_runs.log
+
+# Personal drafts (emails etc.), never committed
+private/
