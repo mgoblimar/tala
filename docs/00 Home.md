@@ -35,6 +35,7 @@ Fine-tune a small open model on Adaption for a Philippine healthcare task, prove
 - [[Modal Serving]] — `serve/`
 - [[Local Ollama]]
 - [[Adaption Platform]]
+- [[Adaption Pilot Guide]] — your step-by-step upload and pilot training
 
 ## Reference
 - [[Concepts]] — glossary

@@ -1,0 +1,99 @@
+---
+tags: [guide, training, adaption]
+updated: 2026-11-28
+---
+
+# Adaption Pilot Guide
+
+Back to [[00 Home]] · Related: [[Adaption Platform]], [[Data Plan]], [[Model Choices]]
+
+**Goal of the pilot:** train once on a small sample to learn (1) how many credits a run costs and (2) that the whole flow works, before spending on the full run.
+
+| | Pilot | Full run (after the pilot) |
+|---|---|---|
+| File | `data/train/train_v1_pilot.csv` — 1,200 rows, same language/type mix as the full set | `data/train/train_v1.csv` — 4,460 rows |
+| Model | `google/gemma-3-4b-it` | same |
+| Iterations | 1 | 3 (default) |
+| Augmentation | none | none (decide after pilot) |
+
+Adaption's docs don't give a credit estimate before training, so **the pilot is how we measure cost**.
+
+> [!warning] Your key stays with you
+> Never paste the Adaption API key into chat, a file in this project, or a commit. It only goes into the PowerShell window as shown below, and disappears when you close that window.
+
+## Steps
+
+### 1. Note your credit balance
+Sign in at **adaptionlabs.ai/app** and write down your current credit balance (or take a screenshot). After the pilot, the difference is the cost.
+
+### 2. Create an API key
+In the app: **Settings → API keys** → create a key → copy it. It's shown only once.
+
+### 3. Install Adaption's Python library (once)
+Open PowerShell in the project folder (`D:\Projects\UPM\Hackathon\Adaptive Intelligence Challenge`).
+
+```powershell
+.venv\Scripts\pip install adaption==0.19.0
+```
+
+### 4. Put the key in this PowerShell window
+Replace the text in quotes with your key. Nothing is saved to disk.
+
+```powershell
+$env:ADAPTION_API_KEY = "paste-your-key-here"
+```
+
+### 5. Check the model is available
+```powershell
+.venv\Scripts\python tools/adaption_run.py models
+```
+Look for `google/gemma-3-4b-it` in the list.
+
+### 6. Upload the pilot file
+It asks you to type `yes`, then uploads and waits until Adaption has processed it.
+
+```powershell
+.venv\Scripts\python tools/adaption_run.py upload data/train/train_v1_pilot.csv
+```
+It prints a **dataset_id**. It's also saved in `adaption_runs.log`.
+
+### 7. Start the pilot training (spends credits)
+Replace `<dataset_id>` with the id from step 6. It asks you to type `yes`.
+
+```powershell
+.venv\Scripts\python tools/adaption_run.py start <dataset_id> --iterations 1
+```
+It prints a **run id** (also in `adaption_runs.log`).
+
+### 8. Check progress
+Run this now and then. Training time isn't documented; expect tens of minutes to a few hours.
+
+```powershell
+.venv\Scripts\python tools/adaption_run.py status <run_id>
+```
+You can also watch it in the app on the **AutoScientist** tab.
+
+### 9. When it says `succeeded`
+1. Note the new credit balance → cost of the pilot.
+2. Download the trained model:
+```powershell
+.venv\Scripts\python tools/adaption_run.py download <run_id>
+```
+It saves to `checkpoints/<run_id>.tgz` (not committed to git).
+
+### 10. Tell Claude
+Send: the **run id**, the **best win rate** from step 8, the **credits used**, and whether the download worked. Don't send the key. Claude then:
+- serves the trained model on Modal and runs the same 83-note test as the baseline (0.33 / PH 0.27);
+- estimates the full run's cost from the pilot;
+- prepares the full-run command.
+
+## If something goes wrong
+- **"Set ADAPTION_API_KEY first"** → redo step 4 in the same window.
+- **"Install the SDK first"** → redo step 3.
+- **Any other error** → copy the error text (it never contains your key) and send it. The helper was written from Adaption's docs but couldn't be tested without your account, so a renamed field is possible.
+- **Wrong file or settings after starting** → in the app, cancel the run on the AutoScientist tab.
+
+## Notes for the AMA (Dec 3)
+- What does one AutoScientist iteration cost for ~1,000 / ~4,500 rows on Gemma 3 4B?
+- How is the win rate judged, and can we supply our own scorer (JSON validity + ICD-10 match)?
+- `data_format="instruction"` vs `"chat"` for instruction/response data — which do they recommend?

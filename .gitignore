@@ -7,3 +7,5 @@ sources/
 coder/results/
 gen/results/
 data/train/*_dryrun*
+checkpoints/
+adaption_runs.log

@@ -1,0 +1,141 @@
+"""Small helper around the Adaption SDK for uploading data and running AutoScientist.
+
+You run this yourself with your own key; it never prints the key.
+Setup (once):
+    .venv\\Scripts\\pip install adaption==0.19.0
+    $env:ADAPTION_API_KEY = "<paste your key>"     # PowerShell, this window only
+
+Commands (from the project root, with the project's Python):
+    .venv\\Scripts\\python tools/adaption_run.py models
+    .venv\\Scripts\\python tools/adaption_run.py upload data/train/train_v1_pilot.csv
+    .venv\\Scripts\\python tools/adaption_run.py start <dataset_id> --iterations 1
+    .venv\\Scripts\\python tools/adaption_run.py status <run_id>
+    .venv\\Scripts\\python tools/adaption_run.py download <run_id>
+
+Every command that creates something asks you to type "yes" first.
+Ids and results are appended to adaption_runs.log (no secrets in it).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LOG = ROOT / "adaption_runs.log"
+MODEL = "google/gemma-3-4b-it"
+DOWNLOAD_DIR = ROOT / "checkpoints"
+
+
+def _client():
+    if not os.environ.get("ADAPTION_API_KEY"):
+        sys.exit("Set ADAPTION_API_KEY first (see the top of this file).")
+    try:
+        from adaption import Adaption
+    except ImportError:
+        sys.exit("Install the SDK first: .venv\\Scripts\\pip install adaption==0.19.0")
+    return Adaption()
+
+
+def _log(line: str) -> None:
+    with open(LOG, "a", encoding="utf-8") as handle:
+        handle.write(f"{datetime.now():%Y-%m-%d %H:%M}  {line}\n")
+    print(line)
+
+
+def _confirm(what: str) -> None:
+    answer = input(f"{what}\nType yes to continue: ").strip().lower()
+    if answer != "yes":
+        sys.exit("Cancelled.")
+
+
+def cmd_models(_args) -> None:
+    client = _client()
+    for model in client.autoscientist.list_models():
+        print(model)
+
+
+def cmd_upload(args) -> None:
+    path = Path(args.csv)
+    if not path.exists():
+        sys.exit(f"No such file: {path}")
+    _confirm(f"Upload {path} ({path.stat().st_size // 1024} KB) to Adaption as a raw SFT dataset?")
+    client = _client()
+    dataset = client.datasets.upload_file(
+        str(path),
+        processing_mode="raw",
+        column_mapping={"prompt": "instruction", "completion": "response"},
+    )
+    client.datasets.wait_for_completion(dataset.dataset_id)
+    _log(f"uploaded {path.name} -> dataset_id {dataset.dataset_id}")
+
+
+def cmd_start(args) -> None:
+    _confirm(f"Start AutoScientist on dataset {args.dataset_id} with {MODEL}, "
+             f"{args.iterations} iteration(s), no augmentation? This spends Adaption credits.")
+    client = _client()
+    run = client.autoscientist.create(
+        dataset_id=args.dataset_id,
+        model=MODEL,
+        training_method="instruction",
+        data_format="instruction",
+        max_iterations=args.iterations,
+        augmentation_domain_rows=0,
+        augmentation_general_rows=0,
+    )
+    _log(f"started run {run.id} on {args.dataset_id} (model {run.model}, "
+         f"{run.max_iterations} iteration(s), status {run.status})")
+
+
+def cmd_status(args) -> None:
+    client = _client()
+    run = client.autoscientist.get(args.run_id)
+    print(f"status {run.status} | iterations {run.iterations_completed}/{run.max_iterations} | "
+          f"best win rate {run.best_win_rate} (target {run.target_win_rate}) | "
+          f"download ready {run.download_available}")
+    if run.error:
+        print(f"error: {run.error}")
+    if run.status in ("succeeded", "failed", "cancelled"):
+        _log(f"run {run.id}: {run.status}, best win rate {run.best_win_rate}, "
+             f"hyperparams {run.best_hyperparams}")
+
+
+def cmd_download(args) -> None:
+    client = _client()
+    run = client.autoscientist.get(args.run_id)
+    if run.status != "succeeded" or not run.download_available:
+        sys.exit(f"Not ready: status {run.status}, download available {run.download_available}")
+    DOWNLOAD_DIR.mkdir(exist_ok=True)
+    target = DOWNLOAD_DIR / f"{run.id}.tgz"
+    with client.autoscientist.with_streaming_response.download(run.id) as response:
+        response.stream_to_file(str(target))
+    _log(f"downloaded run {run.id} -> {target.relative_to(ROOT)} "
+         f"({target.stat().st_size // (1024 * 1024)} MB)")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("models").set_defaults(func=cmd_models)
+    upload = sub.add_parser("upload")
+    upload.add_argument("csv")
+    upload.set_defaults(func=cmd_upload)
+    start = sub.add_parser("start")
+    start.add_argument("dataset_id")
+    start.add_argument("--iterations", type=int, default=1, choices=range(1, 6))
+    start.set_defaults(func=cmd_start)
+    for name, func in (("status", cmd_status), ("download", cmd_download)):
+        command = sub.add_parser(name)
+        command.add_argument("run_id")
+        command.set_defaults(func=func)
+    args = parser.parse_args()
+    args.func(args)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
