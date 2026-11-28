@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGETS = ROOT / "data/lexicon/target_conditions.csv"
 TERMS = ROOT / "data/lexicon/terms.csv"
 
-DIAGNOSIS_GROUPS = frozenset({"PIDSR", "NTP", "common", "maternal", "child"})
+DIAGNOSIS_GROUPS = frozenset({"PIDSR", "NTP", "common", "maternal", "child", "injury", "visit"})
 CHRONIC = ("hypertension", "type 2 diabetes", "bronchial asthma", "dyslipidemia", "COPD",
            "chronic kidney disease", "ischemic heart disease", "gout", "obesity")
 
@@ -69,11 +69,50 @@ SYMPTOMS_OF = {
     "pre-eclampsia": ("headache",),
     "dehydration": ("nausea and vomiting",),
     "febrile seizure": ("fever",),
+    # v2 additions (2026-11-28)
+    "ankle sprain": ("joint pain",),
+    "wrist sprain": ("joint pain",),
+    "concussion": ("headache", "dizziness"),
+    "sciatica": ("numbness",),
+    "lumbar disc herniation": ("numbness",),
+    "knee osteoarthritis": ("joint pain",),
+    "rheumatoid arthritis": ("joint pain",),
+    "myalgia": ("body weakness / fatigue",),
+    "carpal tunnel syndrome": ("numbness",),
+    "atopic dermatitis / eczema": ("itchiness", "rash"),
+    "contact dermatitis": ("itchiness", "rash"),
+    "urticaria / hives": ("itchiness", "rash"),
+    "psoriasis": ("rash", "itchiness"),
+    "scabies": ("itchiness", "rash"),
+    "hypothyroidism": ("body weakness / fatigue",),
+    "hyperthyroidism": ("palpitations", "weight loss", "tremor"),
+    "diabetic neuropathy": ("numbness",),
+    "migraine": ("headache", "nausea and vomiting"),
+    "tension-type headache": ("headache",),
+    "peripheral neuropathy": ("numbness",),
+    "benign paroxysmal positional vertigo": ("dizziness", "nausea and vomiting"),
+    "atrial fibrillation": ("palpitations",),
+    "varicose veins": ("swelling of legs",),
+    "constipation": ("abdominal pain",),
+    "irritable bowel syndrome": ("abdominal pain",),
+    "gallstones": ("abdominal pain", "nausea and vomiting"),
+    "kidney stone": ("abdominal pain",),
+    "vaginitis": ("itchiness",),
+    "dysmenorrhea": ("abdominal pain",),
+    "insomnia": ("body weakness / fatigue",),
 }
+# v2: symptoms v1 conditions also explain, now that these symptoms exist.
+for _name, _extra in {"pulmonary tuberculosis (bacteriologically confirmed)": ("weight loss",),
+                      "pulmonary tuberculosis (clinically diagnosed)": ("weight loss",),
+                      "anemia": ("body weakness / fatigue",),
+                      "iron deficiency anemia": ("body weakness / fatigue",),
+                      "heart failure": ("swelling of legs",)}.items():
+    SYMPTOMS_OF[_name] = SYMPTOMS_OF[_name] + _extra
 
 # Symptoms people usually report with each folk illness (coded, since no diagnosis explains them).
 FOLK_SYMPTOMS = {
-    "pasma": ("headache", "dizziness", "abdominal pain"),
+    # Pasma is classically described with trembling and numb hands (Tan 2008).
+    "pasma": ("headache", "dizziness", "abdominal pain", "numbness", "tremor"),
     "binat": ("fever", "headache", "dizziness"),
     "usog": ("fever", "abdominal pain", "nausea and vomiting"),
 }
@@ -106,8 +145,15 @@ PATIENT_LINE = {
     "ceb": "{age} anyos, {sex_word}.",
 }
 SEX_WORDS = {"tl": {"M": "lalaki", "F": "babae"}, "ceb": {"M": "lalaki", "F": "babaye"}}
-AGE_RANGES = {"child": (1, 12), "maternal": (16, 42), "default": (18, 80)}
+AGE_RANGES = {"child": (1, 12), "maternal": (16, 42), "injury": (5, 75), "default": (18, 80)}
 FOLK_AGE_RANGES = {"usog": (0, 4)}  # usog is said to affect babies and small children
+# Conditions tied to one sex or an age band.
+SEX_OF = {"benign prostatic hyperplasia": "M", "dysmenorrhea": "F", "vaginitis": "F"}
+CONCEPT_AGE_RANGES = {
+    "benign prostatic hyperplasia": (50, 85), "osteoporosis": (50, 85),
+    "knee osteoarthritis": (45, 85), "dysmenorrhea": (13, 35), "acne": (13, 30),
+    "prediabetes": (30, 75), "diabetic neuropathy": (40, 80), "atrial fibrillation": (50, 85),
+}
 PATIENT_LINE_RATE = 0.7
 
 
@@ -225,10 +271,13 @@ def _capitalize(text: str) -> str:
     return text[0].upper() + text[1:] if text else text
 
 
-def choose_patient(rng: random.Random, group: str, folk: str | None = None) -> tuple[int, str]:
+def choose_patient(rng: random.Random, group: str, folk: str | None = None,
+                   concept: str | None = None) -> tuple[int, str]:
     """Plausible age and sex for the note's main condition."""
-    low, high = FOLK_AGE_RANGES.get(folk or "", AGE_RANGES.get(group, AGE_RANGES["default"]))
-    sex = "F" if group == "maternal" else rng.choice("MF")
+    low, high = (FOLK_AGE_RANGES.get(folk or "")
+                 or CONCEPT_AGE_RANGES.get(concept or "")
+                 or AGE_RANGES.get(group, AGE_RANGES["default"]))
+    sex = SEX_OF.get(concept or "") or ("F" if group == "maternal" else rng.choice("MF"))
     return rng.randint(max(low, 1), high), sex
 
 
@@ -265,11 +314,13 @@ def _sample_note(rng: random.Random, concepts: dict[str, Concept]) -> tuple[dict
     choice["negated"] = rng.sample(free, 1) if free and rng.random() < 0.4 else []
     choice["status"] = rng.sample(groups.get("status", []), 1) \
         if groups.get("status") and rng.random() < 0.15 else []
-    if rng.random() < PATIENT_LINE_RATE:
-        group = concepts[choice["diagnoses"][0]].group if kind == "diagnosis" else "default"
-        choice["patient"] = choose_patient(rng, group, choice.get("folk"))
+    main = choice["diagnoses"][0] if kind == "diagnosis" else None
+    if main in SEX_OF or rng.random() < PATIENT_LINE_RATE:
+        group = concepts[main].group if main else "default"
+        choice["patient"] = choose_patient(rng, group, choice.get("folk"), main)
         if choice["patient"][0] < 15:
-            choice["status"] = []  # no smoking/drinking status for children
+            choice["status"] = []    # no smoking/drinking status for children
+            choice["comorbid"] = []  # no adult chronic diseases in children
     return build_note(rng, concepts, **choice), choice
 
 
@@ -285,8 +336,26 @@ def generate(concepts: dict[str, Concept], n: int, seed: int) -> list[dict]:
             "negated_terms": note["negated_terms"],
             "language": choice["language"],
             "kind": choice["kind"],
+            "concepts": concepts_used(choice),
         })
     return rows
+
+
+def concepts_used(choice: dict) -> list[str]:
+    """Every concept a note mentions (coded or not), for filtering by lexicon batch."""
+    names = [n for key in ("diagnoses", "symptoms", "negated", "comorbid", "status")
+             for n in choice.get(key, ())]
+    if choice.get("folk"):
+        names.append(choice["folk"])
+    if choice["kind"] == "diagnosis":  # explained symptoms are written too
+        names += [s for d in choice["diagnoses"] for s in SYMPTOMS_OF.get(d, ())]
+    return sorted(set(names))
+
+
+def batch_concepts(batch: str, targets: Path = TARGETS) -> frozenset[str]:
+    """Names of the concepts added in one lexicon batch (e.g. "v2")."""
+    with open(targets, encoding="utf-8-sig", newline="") as handle:
+        return frozenset(r["concept"] for r in csv.DictReader(handle) if r.get("batch") == batch)
 
 
 def main(argv: list[str]) -> int:

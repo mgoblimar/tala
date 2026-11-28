@@ -31,8 +31,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "probe"))
 
 from coder.testset import load_slice_a, load_slice_b  # noqa: E402
-from gen.dataset import dedupe, drop_test_leaks, to_instruction_row  # noqa: E402
-from gen.generate import generate, load_concepts  # noqa: E402
+from gen.dataset import (dedupe, drop_child_adult, drop_contradictions,  # noqa: E402
+                         drop_test_leaks, to_instruction_row)
+from gen.generate import batch_concepts, generate, load_concepts  # noqa: E402
 from gen.reword import validate_reword  # noqa: E402
 from gen.reword_pilot import load_lexicon, reword_one  # noqa: E402
 from run_probe import load_env_file  # noqa: E402
@@ -142,6 +143,17 @@ def assemble(rows: list[dict], checked: dict[str, dict]) -> list[dict]:
     return final
 
 
+def load_meta_rows(base: Path) -> list[dict]:
+    """Rows of an earlier set from its .meta.jsonl (note, completion, language, kind, source)."""
+    path = base.with_suffix(".meta.jsonl")
+    with open(path, encoding="utf-8") as handle:
+        rows = [json.loads(line) for line in handle if line.strip()]
+    missing = [r.get("id") for r in rows if not {"note", "completion"} <= set(r)]
+    if missing:
+        sys.exit(f"{path.name}: rows without note/completion: {missing[:3]}")
+    return rows
+
+
 def _test_texts() -> list[str]:
     return [r["text"] for r in load_slice_a(TEST_FILES[0]) + load_slice_b(TEST_FILES[1])]
 
@@ -193,6 +205,12 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="skip the teacher")
     parser.add_argument("--offline", action="store_true",
                         help="use cached rewrites only; send nothing to the teacher")
+    parser.add_argument("--focus-batch", default=None,
+                        help='keep only generated notes that mention a concept from this '
+                             'lexicon batch (e.g. "v2")')
+    parser.add_argument("--merge-with", type=Path, default=None,
+                        help="earlier set to add these rows to, e.g. data/train/train_v1 "
+                             "(its rows are reused as they are, minus child/adult-disease rows)")
     args = parser.parse_args()
     if not args.dry_run and not args.model:
         parser.error("--model is required unless --dry-run")
@@ -200,6 +218,12 @@ def main() -> int:
         parser.error("--base-url is required unless --dry-run or --offline")
 
     rows = generate(load_concepts(), n=args.n, seed=args.seed)
+    if args.focus_batch:
+        focus = batch_concepts(args.focus_batch)
+        if not focus:
+            sys.exit(f"no concepts in lexicon batch {args.focus_batch!r}")
+        rows = [r for r in rows if focus & set(r["concepts"])]
+        print(f"{len(rows)} of {args.n} generated notes mention a {args.focus_batch} concept")
     to_reword = [r for r in rows if r["language"] != "en"]
     checked: dict[str, dict] = {}
     sent = failed = 0
@@ -222,6 +246,21 @@ def main() -> int:
                 checked[row["id"]] = result
 
     final = assemble(rows, checked)
+    if args.merge_with:
+        base = load_meta_rows(args.merge_with)
+        base, child_rows = drop_child_adult(base)
+        print(f"merging {len(base)} rows from {args.merge_with.name} "
+              f"({child_rows} child notes with adult diseases dropped)")
+        final = base + final
+        ids = [r["id"] for r in final]
+        if len(ids) != len(set(ids)):
+            sys.exit("merged rows share ids; use a different --seed than the merged set")
+    final, child_rows = drop_child_adult(final)
+    concepts = load_concepts()
+    code_to_concept = {c.code: c.name for c in concepts.values() if c.code != "UNMAPPABLE"}
+    final, contradictions = drop_contradictions(final, load_lexicon(), code_to_concept)
+    print(f"dropped {child_rows} child notes with adult diseases and "
+          f"{contradictions} notes negating a symptom their diagnosis explains")
     final, duplicates = dedupe(final)
     final, leaks = drop_test_leaks(final, _test_texts())
     csv_path, meta_path = write_outputs(final, args.name + ("_dryrun" if args.dry_run else ""))

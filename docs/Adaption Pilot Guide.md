@@ -11,7 +11,7 @@ Back to [[00 Home]] · Related: [[Adaption Platform]], [[Data Plan]], [[Model Ch
 
 | | Pilot | Full run (after the pilot) |
 |---|---|---|
-| File | `data/train/train_v1_pilot.csv` — 1,200 rows, same language/type mix as the full set | `data/train/train_v1.csv` — 4,460 rows |
+| File | `data/train/train_v1_pilot.csv` — 1,200 rows, same language/type mix as the full set | `data/train/train_v2.csv` — 6,864 rows (v1 + 66 more conditions) |
 | Model | `google/gemma-3-4b-pt` (Adaption has no 4B IT) | same |
 | Iterations | 1 | 3 (default) |
 | Augmentation | none | none (decide after pilot) |
@@ -103,7 +103,7 @@ Send: the **best win rate** from step 8, the **credits used**, and the output of
 
 ## Full run (after the pilot)
 
-The pilot (1,200 rows, 1 epoch) scored **0.58** vs Google's IT **0.33**, with training loss still falling. The full run uses all **4,460 rows** and up to **3 iterations**.
+The pilot (1,200 rows, 1 epoch) scored **0.58** vs Google's IT **0.33**, with training loss still falling. The pilot's error analysis showed v1 covers only 78 codes, so the full run uses **training set v2: 6,864 rows, 144 codes** (see [[Data Plan]]) and up to **3 iterations**.
 
 Same PowerShell window rules as above: Start-menu window, set the key, `Clear-Host`.
 
@@ -112,7 +112,7 @@ The pilot left it at 1,250. Write it down again now.
 
 ### F2. Upload the full set
 ```powershell
-.\.venv\Scripts\python.exe tools/adaption_run.py upload data/train/train_v1.csv
+.\.venv\Scripts\python.exe tools/adaption_run.py upload data/train/train_v2.csv
 ```
 Note the new **dataset_id**.
 

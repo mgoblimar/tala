@@ -258,3 +258,184 @@ binat,nabinat,folk,tl
 usog,usog,folk,tl
 usog,nausog,folk,tl
 usog,buyag,folk,ceb
+ankle sprain,ankle sprain,name,en
+ankle sprain,sprained ankle,name,en
+ankle sprain,pilay sa bukung-bukong,lay,tl
+ankle sprain,piang sa buolbuol,lay,ceb
+wrist sprain,wrist sprain,name,en
+wrist sprain,sprained wrist,name,en
+wrist sprain,pilay sa pulso,lay,tl
+wrist sprain,piang sa pulso,lay,ceb
+lumbar sprain / back strain,lumbar strain,name,en
+lumbar sprain / back strain,back strain,name,en
+lumbar sprain / back strain,lumbosacral strain,name,en
+lumbar sprain / back strain,pilay sa likod,lay,tl
+lumbar sprain / back strain,piang sa likod,lay,ceb
+neck strain,neck strain,name,en
+neck strain,cervical strain,name,en
+neck strain,pilay sa leeg,lay,tl
+neck strain,piang sa liog,lay,ceb
+open wound of hand or finger,hand laceration,name,en
+open wound of hand or finger,laceration of finger,name,en
+open wound of hand or finger,sugat sa kamay,lay,tl
+open wound of hand or finger,samad sa kamot,lay,ceb
+open wound of head / scalp laceration,scalp laceration,name,en
+open wound of head / scalp laceration,head wound,name,en
+open wound of head / scalp laceration,sugat sa ulo,lay,tl
+open wound of head / scalp laceration,samad sa ulo,lay,ceb
+open wound of leg,leg laceration,name,en
+open wound of leg,wound on the leg,name,en
+open wound of leg,sugat sa binti,lay,tl
+open wound of leg,samad sa bitiis,lay,ceb
+contusion of knee,knee contusion,name,en
+contusion of knee,contusion of the knee,name,en
+contusion of knee,pasa sa tuhod,lay,tl
+contusion of knee,bun-og sa tuhod,lay,ceb
+fracture of forearm,forearm fracture,name,en
+fracture of forearm,fracture of the radius,name,en
+fracture of forearm,bali sa braso,lay,tl
+fracture of forearm,bali sa bukton,lay,ceb
+fracture of lower leg,tibial fracture,name,en
+fracture of lower leg,fracture of the lower leg,name,en
+fracture of lower leg,bali sa binti,lay,tl
+fracture of lower leg,bali sa bitiis,lay,ceb
+"burn, second degree",second degree burn,name,en
+"burn, second degree",2nd degree burn,name,en
+"burn, second degree",paso,lay,tl
+concussion,concussion,name,en
+concussion,cerebral concussion,name,en
+dog bite,dog bite,name,en
+dog bite,dog bite wound,name,en
+dog bite,kagat ng aso,lay,tl
+dog bite,paak sa iro,lay,ceb
+neck pain,neck pain,name,en
+neck pain,cervicalgia,name,en
+neck pain,pananakit ng leeg,lay,tl
+neck pain,sakit sa liog,lay,ceb
+sciatica,sciatica,name,en
+sciatica,sciatic pain,name,en
+lumbar disc herniation,lumbar disc herniation,name,en
+lumbar disc herniation,herniated disc,name,en
+lumbar disc herniation,HNP,abbrev,en
+knee osteoarthritis,knee osteoarthritis,name,en
+knee osteoarthritis,OA of the knee,abbrev,en
+rheumatoid arthritis,rheumatoid arthritis,name,en
+osteoporosis,osteoporosis,name,en
+frozen shoulder,frozen shoulder,name,en
+frozen shoulder,adhesive capsulitis,name,en
+myalgia,myalgia,name,en
+myalgia,muscle pain,name,en
+myalgia,pananakit ng kalamnan,lay,tl
+myalgia,sakit sa kaunoran,lay,ceb
+plantar fasciitis,plantar fasciitis,name,en
+carpal tunnel syndrome,carpal tunnel syndrome,name,en
+carpal tunnel syndrome,CTS,abbrev,en
+acne,acne,name,en
+acne,acne vulgaris,name,en
+acne,tagihawat,lay,tl
+atopic dermatitis / eczema,atopic dermatitis,name,en
+atopic dermatitis / eczema,eczema,name,en
+atopic dermatitis / eczema,eksema,lay,tl
+contact dermatitis,contact dermatitis,name,en
+urticaria / hives,urticaria,name,en
+urticaria / hives,hives,name,en
+urticaria / hives,pantal,lay,tl
+psoriasis,psoriasis,name,en
+furuncle / boil,furuncle,name,en
+furuncle / boil,furunculosis,name,en
+furuncle / boil,pigsa,lay,tl
+conjunctivitis,conjunctivitis,name,en
+conjunctivitis,sore eyes,lay,taglish
+conjunctivitis,pamumula ng mata,lay,tl
+allergic rhinitis,allergic rhinitis,name,en
+allergic rhinitis,allergy sa ilong,lay,taglish
+stye,stye,name,en
+stye,hordeolum,name,en
+stye,kuliti,lay,tl
+impacted cerumen,impacted cerumen,name,en
+impacted cerumen,cerumen impaction,name,en
+impacted cerumen,baradong tutuli,lay,tl
+hypothyroidism,hypothyroidism,name,en
+hyperthyroidism,hyperthyroidism,name,en
+prediabetes,prediabetes,name,en
+prediabetes,impaired fasting glucose,name,en
+diabetic neuropathy,diabetic neuropathy,name,en
+migraine,migraine,name,en
+migraine,migraine headache,name,en
+tension-type headache,tension-type headache,name,en
+tension-type headache,tension headache,name,en
+epilepsy,epilepsy,name,en
+epilepsy,seizure disorder,name,en
+Bell's palsy,Bell's palsy,name,en
+Bell's palsy,facial nerve palsy,name,en
+peripheral neuropathy,peripheral neuropathy,name,en
+benign paroxysmal positional vertigo,BPPV,abbrev,en
+benign paroxysmal positional vertigo,benign paroxysmal positional vertigo,name,en
+atrial fibrillation,atrial fibrillation,name,en
+atrial fibrillation,AFib,abbrev,en
+varicose veins,varicose veins,name,en
+varicose veins,varicosities,name,en
+constipation,constipation,name,en
+constipation,tibi,lay,tl
+constipation,hirap dumumi,lay,tl
+constipation,lisod malibang,lay,ceb
+irritable bowel syndrome,irritable bowel syndrome,name,en
+irritable bowel syndrome,IBS,abbrev,en
+gallstones,cholelithiasis,name,en
+gallstones,gallstones,name,en
+gallstones,bato sa apdo,lay,tl
+fatty liver,fatty liver,name,en
+fatty liver,hepatic steatosis,name,en
+benign prostatic hyperplasia,benign prostatic hyperplasia,name,en
+benign prostatic hyperplasia,BPH,abbrev,en
+kidney stone,nephrolithiasis,name,en
+kidney stone,kidney stone,name,en
+kidney stone,bato sa bato,lay,tl
+vaginitis,vaginitis,name,en
+dysmenorrhea,dysmenorrhea,name,en
+dysmenorrhea,masakit na regla,lay,tl
+dysmenorrhea,sakit sa puson kung regla,lay,ceb
+insomnia,insomnia,name,en
+insomnia,hirap matulog,lay,tl
+insomnia,lisod makatulog,lay,ceb
+general check-up,annual physical exam,name,en
+general check-up,general check-up,name,en
+general check-up,APE,abbrev,en
+immunization visit,for immunization,name,en
+immunization visit,for vaccination,name,en
+immunization visit,bakuna,lay,tl
+family planning counselling,family planning counseling,name,en
+family planning counselling,FP counseling,abbrev,en
+body weakness / fatigue,body weakness,name,en
+body weakness / fatigue,fatigue,name,en
+body weakness / fatigue,body malaise,name,en
+body weakness / fatigue,panghihina,lay,tl
+body weakness / fatigue,kaluya,lay,ceb
+numbness,numbness,name,en
+numbness,paresthesia,name,en
+numbness,pamamanhid,lay,tl
+numbness,pamanhid,lay,ceb
+tremor,tremor,name,en
+tremor,trembling,name,en
+tremor,panginginig,lay,tl
+tremor,pagkurog,lay,ceb
+joint pain,joint pain,name,en
+joint pain,arthralgia,name,en
+joint pain,pananakit ng kasukasuan,lay,tl
+joint pain,sakit sa lutahan,lay,ceb
+rash,rash,name,en
+rash,skin rash,name,en
+rash,butlig sa balat,lay,tl
+itchiness,itchiness,name,en
+itchiness,pruritus,name,en
+itchiness,pangangati,lay,tl
+itchiness,katol,lay,ceb
+palpitations,palpitations,name,en
+palpitations,pagkabog ng dibdib,lay,tl
+swelling of legs,leg swelling,name,en
+swelling of legs,bipedal edema,name,en
+swelling of legs,pamamaga ng paa,lay,tl
+swelling of legs,panghubag sa tiil,lay,ceb
+weight loss,weight loss,name,en
+weight loss,pagbaba ng timbang,lay,tl
+weight loss,pagniwang,lay,ceb

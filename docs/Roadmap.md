@@ -80,7 +80,8 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 - [x] Score the pilot model on the 83 notes → **0.58** (IT 0.33, PT 0.00); PH notes 0.56 vs 0.27. Stay on Gemma PT
 - [ ] Full run: 4,460 rows, more epochs (pilot loss still falling); fix looping and `.9` codes
   - [x] Helper: `recommend` (free settings preview), `--epochs`, duplicate-run protection; guide section "Full run"
-  - [ ] You: upload `train_v1.csv` → `recommend` → `start --iterations 3` (+ `--epochs 2` if it picks 1)
+  - [x] **Training set v2** (6,864 rows, 144 codes; 66 new conditions) → [[Data Plan]]
+  - [ ] Upload `train_v2.csv` → `recommend` → `start --iterations 3` (+ `--epochs 2` if it picks 1)
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
 - [ ] Download best iteration (`.tgz`)
 

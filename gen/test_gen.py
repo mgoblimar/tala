@@ -307,5 +307,128 @@ class RewordReviewHoleTests(unittest.TestCase):
         self.assertEqual(result["problems"], [])
 
 
+class V2Tests(unittest.TestCase):
+    """Lexicon batch v2 (2026-11-28): wider condition coverage and patient realism."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.concepts = load_concepts(ROOT / "data/lexicon/target_conditions.csv",
+                                     ROOT / "data/lexicon/terms.csv")
+        cls.rows = generate(cls.concepts, n=1500, seed=29)
+
+    def test_v2_batch_is_loaded_and_has_terms(self):
+        from gen.generate import batch_concepts
+        v2 = batch_concepts("v2")
+        self.assertGreaterEqual(len(v2), 60)
+        self.assertTrue(v2 <= set(self.concepts))
+        for name in v2:
+            self.assertTrue(self.concepts[name].terms.get("en"), name)
+
+    def test_v2_codes_are_valid(self):
+        from coder.icd10 import is_valid, load_code_set
+        from gen.generate import batch_concepts
+        codes = load_code_set(*(ROOT / f"data/codes/{n}" for n in (
+            "icd10cm_2027.txt", "ph_case_rates_2024.txt", "ph_case_rates_2017.txt",
+            "supplement.txt")))
+        for name in batch_concepts("v2"):
+            self.assertTrue(is_valid(self.concepts[name].code, codes), name)
+
+    def test_children_never_get_adult_chronic_codes(self):
+        from gen.dataset import ADULT_ONLY_CODES, note_age
+        for row in self.rows:
+            age = note_age(row["note"])
+            if age is not None and age < 15:
+                codes = [f["icd10"] for f in json.loads(row["completion"])["findings"]]
+                self.assertFalse([c for c in codes if c.startswith(ADULT_ONLY_CODES)], row)
+
+    def test_sex_specific_conditions_get_the_right_sex(self):
+        male = ("M.", "M ", "male", "lalaki")
+        for row in self.rows:
+            codes = [f["icd10"] for f in json.loads(row["completion"])["findings"]]
+            first_line = row["note"].split(".")[0] + "."
+            if "N40" in codes:
+                self.assertTrue(any(m in first_line for m in male), row["note"])
+            if "N94.6" in codes or "N76.0" in codes:
+                self.assertFalse(" M." in first_line or "lalaki" in first_line, row["note"])
+
+    def test_concepts_used_lists_explained_symptoms(self):
+        from gen.generate import concepts_used
+        names = concepts_used({"kind": "diagnosis", "diagnoses": ["atrial fibrillation"],
+                               "negated": ["fever"]})
+        self.assertEqual(names, ["atrial fibrillation", "fever", "palpitations"])
+
+
+class ChildAdultFilterTests(unittest.TestCase):
+    def _row(self, note, codes):
+        findings = [{"mention": "x", "icd10": c} for c in codes]
+        return {"note": note, "completion": json.dumps({"findings": findings})}
+
+    def test_drops_child_with_adult_disease_only(self):
+        from gen.dataset import drop_child_adult
+        rows = [self._row("10 y/o babae, may alta presyon. Imp: MAM", ["I10", "E44.0"]),
+                self._row("10 taong gulang, lalaki. Imp: AGE", ["A09"]),
+                self._row("45 y/o M. Known HPN. Imp: AGE", ["I10", "A09"]),
+                self._row("Imp: HPN", ["I10"])]
+        kept, dropped = drop_child_adult(rows)
+        self.assertEqual(dropped, 1)
+        self.assertEqual(len(kept), 3)
+
+    def test_note_age_reads_each_language(self):
+        from gen.dataset import note_age
+        self.assertEqual(note_age("34 y/o M. CC: ubo"), 34)
+        self.assertEqual(note_age("7 taong gulang, babae."), 7)
+        self.assertEqual(note_age("60 anyos, lalaki."), 60)
+        self.assertIsNone(note_age("Imp: dengue"))
+
+    def test_note_age_after_a_preamble_and_in_months(self):
+        from gen.dataset import note_age
+        self.assertEqual(note_age("Pasyente, 61 y/o babae. CC: hilo"), 61)
+        self.assertEqual(note_age("Bata, 7 na taong gulang."), 7)
+        self.assertEqual(note_age("8 months old, male. Usog daw."), 0)
+        self.assertIsNone(note_age("Ubo x3 days. Imp: URTI. Advised 500 mg paracetamol"))
+
+    def test_child_signals_without_age_line(self):
+        from gen.dataset import drop_child_adult
+        usog = self._row("Usog daw. Umiinom ng alak.", ["UNMAPPABLE", "F10.1"])
+        usog = {**usog, "completion": json.dumps({"findings": [
+            {"mention": "Usog", "icd10": "UNMAPPABLE"},
+            {"mention": "Umiinom ng alak", "icd10": "F10.1"}]})}
+        mam = self._row("Known hypertension. Imp: MAM", ["I10", "E44.0"])
+        adult = self._row("Known hypertension. Imp: AGE", ["I10", "A09"])
+        kept, dropped = drop_child_adult([usog, mam, adult])
+        self.assertEqual(dropped, 2)
+        self.assertEqual(kept, [adult])
+
+
+class ContradictionFilterTests(unittest.TestCase):
+    LEX = {"joint pain": "joint pain", "pananakit ng kasukasuan": "joint pain",
+           "frozen shoulder": "frozen shoulder", "lagnat": "fever"}
+    CODES = {"M75.0": "frozen shoulder", "M25.5": "joint pain", "R50.9": "fever"}
+
+    def _row(self, note, codes):
+        return {"note": note, "completion": json.dumps(
+            {"findings": [{"mention": "x", "icd10": c} for c in codes]})}
+
+    def test_negated_explained_symptom_is_dropped(self):
+        from gen.dataset import drop_contradictions
+        rows = [self._row("Walang pananakit ng kasukasuan. Imp: frozen shoulder", ["M75.0"]),
+                self._row("Walang lagnat. Imp: frozen shoulder", ["M75.0"]),
+                self._row("CC: joint pain. Imp: frozen shoulder", ["M75.0"])]
+        kept, dropped = drop_contradictions(rows, self.LEX, self.CODES)
+        self.assertEqual(dropped, 1)
+        self.assertEqual(len(kept), 2)
+
+    def test_explained_symptoms_are_all_symptom_concepts(self):
+        from gen.dataset import EXTRA_EXPLAINS
+        from gen.generate import SYMPTOMS_OF
+        concepts = load_concepts(ROOT / "data/lexicon/target_conditions.csv",
+                                 ROOT / "data/lexicon/terms.csv")
+        for table in (SYMPTOMS_OF, EXTRA_EXPLAINS):
+            for diagnosis, symptoms in table.items():
+                self.assertIn(diagnosis, concepts)
+                for symptom in symptoms:
+                    self.assertEqual(concepts[symptom].group, "symptom", (diagnosis, symptom))
+
+
 if __name__ == "__main__":
     unittest.main()

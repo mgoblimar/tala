@@ -9,6 +9,7 @@ Back to [[00 Home]]. Newest first.
 
 | Date | Decision | Why | Revisit if |
 |---|---|---|---|
+| 2026-11-28 | **Build training set v2 before the full run:** keep v1 (minus 46 child notes with adult diseases), add 66 common primary-care conditions (injuries, musculoskeletal, skin, eye/ear, thyroid, nervous system, digestive/urinary, visit codes, common symptoms) and ~2,500 new notes | Pilot error analysis: training used only 78 codes; a third of test findings were conditions never trained (recall 25-35% vs 65-89% on trained ones). **Disclosure:** the decision to widen coverage came from that test-set analysis; the new conditions were chosen by a chapter-coverage rule, not from the test answers, and v1/v2 scores are both reported | v2 doesn't beat the pilot on the 83 notes |
 | 2026-11-28 | **Train on `google/gemma-3-4b-pt`** (Adaption has no Gemma 3 4B IT; list checked 2026-11-28) | Keeps Gemma licence work, data format and Modal setup; SFT on ~4.5k rows of one fixed task suits a base model | PT pilot fails to learn the JSON format → Qwen3.5-4B |
 | 2026-11-28 | **Model name: Tala** — release as `Tala-ICD10-gemma-3-4b-pt` | *Tala* = note/record in Tagalog (also "star"); says what it does; base model named last, no hint Google made it (Gemma Terms) | Name taken on HF/Kaggle |
 | 2026-11-27 | **ICD-10 only; LOINC dropped** | PH doesn't use LOINC yet (PHCDI/NHDR guide lists it as a gap); simpler model and scoring | NHDR adopts LOINC |

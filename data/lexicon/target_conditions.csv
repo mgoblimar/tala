@@ -1,81 +1,147 @@
-concept,icd10,group,why
-dengue without warning signs,A97.0,PIDSR,notifiable; 2016 PH ICD-10 update
-dengue with warning signs,A97.1,PIDSR,notifiable; 2016 PH ICD-10 update
-typhoid fever,A01.0,PIDSR,notifiable
-cholera,A00.9,PIDSR,notifiable
-acute gastroenteritis / diarrhea,A09,PIDSR,acute bloody diarrhea / AGE; common PH abbreviation AGE
-leptospirosis,A27.9,PIDSR,notifiable; flood season
-measles,B05.9,PIDSR,notifiable
-chickenpox,B01.9,PIDSR,notifiable
-hand foot and mouth disease,B08.4,PIDSR,notifiable
-pertussis,A37.9,PIDSR,notifiable
-diphtheria,A36.9,PIDSR,notifiable
-rabies,A82.9,PIDSR,notifiable
-tetanus,A35,PIDSR,notifiable
-malaria,B54,PIDSR,notifiable
-hepatitis A,B15.9,PIDSR,notifiable
-chronic hepatitis B,B18.1,PIDSR,notifiable
-influenza-like illness,J11.1,PIDSR,ILI surveillance
-COVID-19,U07.1,PIDSR,notifiable
-pulmonary tuberculosis (bacteriologically confirmed),A15.0,NTP,PTB; common PH abbreviation
-pulmonary tuberculosis (clinically diagnosed),A16.2,NTP,PTB without confirmation
-HIV disease,B24,PIDSR,notifiable
-syphilis,A53.9,PIDSR,notifiable
-schistosomiasis,B65.2,PIDSR,endemic (S. japonicum)
-lymphatic filariasis,B74.0,PIDSR,endemic
-meningococcal infection,A39.9,PIDSR,notifiable
-community-acquired pneumonia,J18.9,common,CAP / CAP-MR / CAP-LR
-upper respiratory tract infection,J06.9,common,URTI
-acute bronchitis,J20.9,common,
-bronchial asthma,J45.9,common,BA abbreviation
-COPD,J44.9,common,
-acute pharyngitis,J02.9,common,
-acute tonsillitis,J03.9,common,
-acute sinusitis,J01.9,common,
-otitis media,H66.9,common,
-hypertension,I10,common,HPN / HTN / highblood
-type 2 diabetes,E11.9,common,DM2 / T2DM
-type 1 diabetes,E10.9,common,
-dyslipidemia,E78.5,common,
-ischemic heart disease,I25.9,common,
-heart failure,I50.9,common,CHF
-stroke,I64,common,CVD / CVA
-obesity,E66.9,common,
-gout,M10.9,common,
-chronic kidney disease,N18.9,common,CKD
-anemia,D64.9,common,
-iron deficiency anemia,D50.9,common,
-gastritis,K29.7,common,
-GERD,K21.9,common,
-peptic ulcer disease,K27.9,common,PUD
-acute appendicitis,K35.8,common,
-intestinal parasitism,B82.9,common,
-hemorrhoids,K64.9,common,moved from I84 in the 2016 WHO update
-urinary tract infection,N39.0,common,UTI
-scabies,B86,common,
-impetigo,L01.0,common,
-cellulitis,L03.9,common,
-tinea / fungal skin infection,B35.9,common,an-an / buni
-low back pain,M54.5,common,
-osteoarthritis,M19.9,common,
-depression,F32.9,common,
-anxiety,F41.9,common,
-normal pregnancy (prenatal visit),Z34.9,maternal,Konsulta / MCP
-pre-eclampsia,O14.9,maternal,
-moderate acute malnutrition,E44.0,child,
-severe acute malnutrition,E43,child,
-dehydration,E86,child,
-febrile seizure,R56.0,child,
-tobacco use / smoker,F17.2,status,smoker
-alcohol use,F10.1,status,
-fever,R50.9,symptom,lagnat
-cough,R05,symptom,ubo
-headache,R51,symptom,sakit ng ulo
-abdominal pain,R10.4,symptom,sakit ng tiyan
-nausea and vomiting,R11,symptom,suka
-shortness of breath,R06.0,symptom,hingal
-chest pain,R07.4,symptom,
-dizziness,R42,symptom,hilo
-pasma,UNMAPPABLE,folk,code the symptoms separately
-binat,UNMAPPABLE,folk,code the symptoms separately
-usog,UNMAPPABLE,folk,code the symptoms separately
+concept,icd10,group,why,batch
+dengue without warning signs,A97.0,PIDSR,notifiable; 2016 PH ICD-10 update,v1
+dengue with warning signs,A97.1,PIDSR,notifiable; 2016 PH ICD-10 update,v1
+typhoid fever,A01.0,PIDSR,notifiable,v1
+cholera,A00.9,PIDSR,notifiable,v1
+acute gastroenteritis / diarrhea,A09,PIDSR,acute bloody diarrhea / AGE; common PH abbreviation AGE,v1
+leptospirosis,A27.9,PIDSR,notifiable; flood season,v1
+measles,B05.9,PIDSR,notifiable,v1
+chickenpox,B01.9,PIDSR,notifiable,v1
+hand foot and mouth disease,B08.4,PIDSR,notifiable,v1
+pertussis,A37.9,PIDSR,notifiable,v1
+diphtheria,A36.9,PIDSR,notifiable,v1
+rabies,A82.9,PIDSR,notifiable,v1
+tetanus,A35,PIDSR,notifiable,v1
+malaria,B54,PIDSR,notifiable,v1
+hepatitis A,B15.9,PIDSR,notifiable,v1
+chronic hepatitis B,B18.1,PIDSR,notifiable,v1
+influenza-like illness,J11.1,PIDSR,ILI surveillance,v1
+COVID-19,U07.1,PIDSR,notifiable,v1
+pulmonary tuberculosis (bacteriologically confirmed),A15.0,NTP,PTB; common PH abbreviation,v1
+pulmonary tuberculosis (clinically diagnosed),A16.2,NTP,PTB without confirmation,v1
+HIV disease,B24,PIDSR,notifiable,v1
+syphilis,A53.9,PIDSR,notifiable,v1
+schistosomiasis,B65.2,PIDSR,endemic (S. japonicum),v1
+lymphatic filariasis,B74.0,PIDSR,endemic,v1
+meningococcal infection,A39.9,PIDSR,notifiable,v1
+community-acquired pneumonia,J18.9,common,CAP / CAP-MR / CAP-LR,v1
+upper respiratory tract infection,J06.9,common,URTI,v1
+acute bronchitis,J20.9,common,,v1
+bronchial asthma,J45.9,common,BA abbreviation,v1
+COPD,J44.9,common,,v1
+acute pharyngitis,J02.9,common,,v1
+acute tonsillitis,J03.9,common,,v1
+acute sinusitis,J01.9,common,,v1
+otitis media,H66.9,common,,v1
+hypertension,I10,common,HPN / HTN / highblood,v1
+type 2 diabetes,E11.9,common,DM2 / T2DM,v1
+type 1 diabetes,E10.9,common,,v1
+dyslipidemia,E78.5,common,,v1
+ischemic heart disease,I25.9,common,,v1
+heart failure,I50.9,common,CHF,v1
+stroke,I64,common,CVD / CVA,v1
+obesity,E66.9,common,,v1
+gout,M10.9,common,,v1
+chronic kidney disease,N18.9,common,CKD,v1
+anemia,D64.9,common,,v1
+iron deficiency anemia,D50.9,common,,v1
+gastritis,K29.7,common,,v1
+GERD,K21.9,common,,v1
+peptic ulcer disease,K27.9,common,PUD,v1
+acute appendicitis,K35.8,common,,v1
+intestinal parasitism,B82.9,common,,v1
+hemorrhoids,K64.9,common,moved from I84 in the 2016 WHO update,v1
+urinary tract infection,N39.0,common,UTI,v1
+scabies,B86,common,,v1
+impetigo,L01.0,common,,v1
+cellulitis,L03.9,common,,v1
+tinea / fungal skin infection,B35.9,common,an-an / buni,v1
+low back pain,M54.5,common,,v1
+osteoarthritis,M19.9,common,,v1
+depression,F32.9,common,,v1
+anxiety,F41.9,common,,v1
+normal pregnancy (prenatal visit),Z34.9,maternal,Konsulta / MCP,v1
+pre-eclampsia,O14.9,maternal,,v1
+moderate acute malnutrition,E44.0,child,,v1
+severe acute malnutrition,E43,child,,v1
+dehydration,E86,child,,v1
+febrile seizure,R56.0,child,,v1
+tobacco use / smoker,F17.2,status,smoker,v1
+alcohol use,F10.1,status,,v1
+fever,R50.9,symptom,lagnat,v1
+cough,R05,symptom,ubo,v1
+headache,R51,symptom,sakit ng ulo,v1
+abdominal pain,R10.4,symptom,sakit ng tiyan,v1
+nausea and vomiting,R11,symptom,suka,v1
+shortness of breath,R06.0,symptom,hingal,v1
+chest pain,R07.4,symptom,,v1
+dizziness,R42,symptom,hilo,v1
+pasma,UNMAPPABLE,folk,code the symptoms separately,v1
+binat,UNMAPPABLE,folk,code the symptoms separately,v1
+usog,UNMAPPABLE,folk,code the symptoms separately,v1
+ankle sprain,S93.4,injury,v2 primary-care coverage (injuries); PhilHealth case rate,v2
+wrist sprain,S63.5,injury,v2 primary-care coverage (injuries); PhilHealth case rate,v2
+lumbar sprain / back strain,S33.5,injury,v2 primary-care coverage (injuries),v2
+neck strain,S13.4,injury,v2 primary-care coverage (injuries),v2
+open wound of hand or finger,S61.9,injury,v2 primary-care coverage (injuries); PhilHealth case rate,v2
+open wound of head / scalp laceration,S01.9,injury,v2 primary-care coverage (injuries); PhilHealth case rate,v2
+open wound of leg,S81.9,injury,v2 primary-care coverage (injuries); PhilHealth case rate,v2
+contusion of knee,S80.0,injury,v2 primary-care coverage (injuries),v2
+fracture of forearm,S52.9,injury,v2 primary-care coverage (injuries),v2
+fracture of lower leg,S82.9,injury,v2 primary-care coverage (injuries),v2
+"burn, second degree",T30.2,injury,v2 primary-care coverage (injuries); PhilHealth case rate,v2
+concussion,S06.0,injury,v2 primary-care coverage (injuries),v2
+dog bite,T14.1,injury,v2 primary-care coverage (injuries),v2
+neck pain,M54.2,common,v2 primary-care coverage (musculoskeletal); PhilHealth case rate,v2
+sciatica,M54.3,common,v2 primary-care coverage (musculoskeletal); PhilHealth case rate,v2
+lumbar disc herniation,M51.2,common,v2 primary-care coverage (musculoskeletal); PhilHealth case rate,v2
+knee osteoarthritis,M17.9,common,v2 primary-care coverage (musculoskeletal); PhilHealth case rate,v2
+rheumatoid arthritis,M06.9,common,v2 primary-care coverage (musculoskeletal),v2
+osteoporosis,M81.9,common,v2 primary-care coverage (musculoskeletal); PhilHealth case rate,v2
+frozen shoulder,M75.0,common,v2 primary-care coverage (musculoskeletal); PhilHealth case rate,v2
+myalgia,M79.1,common,v2 primary-care coverage (musculoskeletal),v2
+plantar fasciitis,M72.2,common,v2 primary-care coverage (musculoskeletal); PhilHealth case rate,v2
+carpal tunnel syndrome,G56.0,common,v2 primary-care coverage (nervous system),v2
+acne,L70.0,common,v2 primary-care coverage (skin),v2
+atopic dermatitis / eczema,L20.9,common,v2 primary-care coverage (skin),v2
+contact dermatitis,L25.9,common,v2 primary-care coverage (skin),v2
+urticaria / hives,L50.9,common,v2 primary-care coverage (skin),v2
+psoriasis,L40.9,common,v2 primary-care coverage (skin),v2
+furuncle / boil,L02.9,common,v2 primary-care coverage (skin); PhilHealth case rate,v2
+conjunctivitis,H10.9,common,v2 primary-care coverage (eye/ear),v2
+allergic rhinitis,J30.4,common,v2 primary-care coverage (respiratory),v2
+stye,H00.0,common,v2 primary-care coverage (eye/ear),v2
+impacted cerumen,H61.2,common,v2 primary-care coverage (eye/ear),v2
+hypothyroidism,E03.9,common,v2 primary-care coverage (endocrine); PhilHealth case rate,v2
+hyperthyroidism,E05.9,common,v2 primary-care coverage (endocrine); PhilHealth case rate,v2
+prediabetes,R73.0,common,v2 primary-care coverage (common symptoms),v2
+diabetic neuropathy,E11.4,common,v2 primary-care coverage (endocrine),v2
+migraine,G43.9,common,v2 primary-care coverage (nervous system); PhilHealth case rate,v2
+tension-type headache,G44.2,common,v2 primary-care coverage (nervous system); PhilHealth case rate,v2
+epilepsy,G40.9,common,v2 primary-care coverage (nervous system); PhilHealth case rate,v2
+Bell's palsy,G51.0,common,v2 primary-care coverage (nervous system); PhilHealth case rate,v2
+peripheral neuropathy,G62.9,common,v2 primary-care coverage (nervous system); PhilHealth case rate,v2
+benign paroxysmal positional vertigo,H81.1,common,v2 primary-care coverage (eye/ear); PhilHealth case rate,v2
+atrial fibrillation,I48.9,common,v2 primary-care coverage (circulatory),v2
+varicose veins,I83.9,common,v2 primary-care coverage (circulatory),v2
+constipation,K59.0,common,v2 primary-care coverage (digestive); PhilHealth case rate,v2
+irritable bowel syndrome,K58.9,common,v2 primary-care coverage (digestive),v2
+gallstones,K80.2,common,v2 primary-care coverage (digestive); PhilHealth case rate,v2
+fatty liver,K76.0,common,v2 primary-care coverage (digestive); PhilHealth case rate,v2
+benign prostatic hyperplasia,N40,common,v2 primary-care coverage (genitourinary); PhilHealth case rate,v2
+kidney stone,N20.0,common,v2 primary-care coverage (genitourinary); PhilHealth case rate,v2
+vaginitis,N76.0,common,v2 primary-care coverage (genitourinary),v2
+dysmenorrhea,N94.6,common,v2 primary-care coverage (genitourinary); PhilHealth case rate,v2
+insomnia,G47.0,common,v2 primary-care coverage (nervous system),v2
+general check-up,Z00.0,visit,v2 primary-care coverage (health-service visits),v2
+immunization visit,Z23,child,v2 primary-care coverage (health-service visits),v2
+family planning counselling,Z30.0,maternal,v2 primary-care coverage (health-service visits),v2
+body weakness / fatigue,R53,symptom,v2 primary-care coverage (common symptoms),v2
+numbness,R20.2,symptom,v2 primary-care coverage (common symptoms),v2
+tremor,R25.1,symptom,v2 primary-care coverage (common symptoms),v2
+joint pain,M25.5,symptom,v2 primary-care coverage (musculoskeletal),v2
+rash,R21,symptom,v2 primary-care coverage (common symptoms),v2
+itchiness,L29.9,symptom,v2 primary-care coverage (skin),v2
+palpitations,R00.2,symptom,v2 primary-care coverage (common symptoms),v2
+swelling of legs,R60.0,symptom,v2 primary-care coverage (common symptoms),v2
+weight loss,R63.4,symptom,v2 primary-care coverage (common symptoms),v2

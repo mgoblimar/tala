@@ -17,3 +17,5 @@ R50.9    # symptom: fever, unspecified
 R51      # symptom: headache
 Z72.0    # status: tobacco use
 Z34.9    # status: normal pregnancy supervision
+J30.4    # WHO-only 4th character: allergic rhinitis, unspecified (ICD-10-CM uses J30.9); checked 2026-11-28
+T14.1    # WHO-only: open wound of unspecified body region (ICD-10-CM has no T14.1); checked 2026-11-28

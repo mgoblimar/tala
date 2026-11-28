@@ -258,3 +258,184 @@ binat,nabinat,folk,tl,,,needs check
 usog,usog,folk,tl,,,needs check
 usog,nausog,folk,tl,,,needs check
 usog,buyag,folk,ceb,,,needs check
+ankle sprain,ankle sprain,name,en,,,needs check
+ankle sprain,sprained ankle,name,en,,,needs check
+ankle sprain,pilay sa bukung-bukong,lay,tl,,,needs check
+ankle sprain,piang sa buolbuol,lay,ceb,,,needs check
+wrist sprain,wrist sprain,name,en,,,needs check
+wrist sprain,sprained wrist,name,en,,,needs check
+wrist sprain,pilay sa pulso,lay,tl,,,needs check
+wrist sprain,piang sa pulso,lay,ceb,,,needs check
+lumbar sprain / back strain,lumbar strain,name,en,,,needs check
+lumbar sprain / back strain,back strain,name,en,07_AnnexA_MedicalCaseRates_2017.txt,888,found in source
+lumbar sprain / back strain,lumbosacral strain,name,en,,,needs check
+lumbar sprain / back strain,pilay sa likod,lay,tl,,,needs check
+lumbar sprain / back strain,piang sa likod,lay,ceb,,,needs check
+neck strain,neck strain,name,en,,,needs check
+neck strain,cervical strain,name,en,,,needs check
+neck strain,pilay sa leeg,lay,tl,,,needs check
+neck strain,piang sa liog,lay,ceb,,,needs check
+open wound of hand or finger,hand laceration,name,en,,,needs check
+open wound of hand or finger,laceration of finger,name,en,,,needs check
+open wound of hand or finger,sugat sa kamay,lay,tl,,,needs check
+open wound of hand or finger,samad sa kamot,lay,ceb,,,needs check
+open wound of head / scalp laceration,scalp laceration,name,en,,,needs check
+open wound of head / scalp laceration,head wound,name,en,,,needs check
+open wound of head / scalp laceration,sugat sa ulo,lay,tl,,,needs check
+open wound of head / scalp laceration,samad sa ulo,lay,ceb,,,needs check
+open wound of leg,leg laceration,name,en,,,needs check
+open wound of leg,wound on the leg,name,en,,,needs check
+open wound of leg,sugat sa binti,lay,tl,,,needs check
+open wound of leg,samad sa bitiis,lay,ceb,,,needs check
+contusion of knee,knee contusion,name,en,,,needs check
+contusion of knee,contusion of the knee,name,en,,,needs check
+contusion of knee,pasa sa tuhod,lay,tl,,,needs check
+contusion of knee,bun-og sa tuhod,lay,ceb,,,needs check
+fracture of forearm,forearm fracture,name,en,,,needs check
+fracture of forearm,fracture of the radius,name,en,,,needs check
+fracture of forearm,bali sa braso,lay,tl,,,needs check
+fracture of forearm,bali sa bukton,lay,ceb,,,needs check
+fracture of lower leg,tibial fracture,name,en,,,needs check
+fracture of lower leg,fracture of the lower leg,name,en,,,needs check
+fracture of lower leg,bali sa binti,lay,tl,,,needs check
+fracture of lower leg,bali sa bitiis,lay,ceb,,,needs check
+"burn, second degree",second degree burn,name,en,,,needs check
+"burn, second degree",2nd degree burn,name,en,,,needs check
+"burn, second degree",paso,lay,tl,,,needs check
+concussion,concussion,name,en,07_AnnexA_MedicalCaseRates_2017.txt,5558,found in source
+concussion,cerebral concussion,name,en,,,needs check
+dog bite,dog bite,name,en,,,needs check
+dog bite,dog bite wound,name,en,,,needs check
+dog bite,kagat ng aso,lay,tl,,,needs check
+dog bite,paak sa iro,lay,ceb,,,needs check
+neck pain,neck pain,name,en,,,needs check
+neck pain,cervicalgia,name,en,07_AnnexA_MedicalCaseRates_2017.txt,867,found in source
+neck pain,pananakit ng leeg,lay,tl,,,needs check
+neck pain,sakit sa liog,lay,ceb,,,needs check
+sciatica,sciatica,name,en,07_AnnexA_MedicalCaseRates_2017.txt,785,found in source
+sciatica,sciatic pain,name,en,,,needs check
+lumbar disc herniation,lumbar disc herniation,name,en,,,needs check
+lumbar disc herniation,herniated disc,name,en,,,needs check
+lumbar disc herniation,HNP,abbrev,en,,,needs check
+knee osteoarthritis,knee osteoarthritis,name,en,,,needs check
+knee osteoarthritis,OA of the knee,abbrev,en,,,needs check
+rheumatoid arthritis,rheumatoid arthritis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,472,found in source
+osteoporosis,osteoporosis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,3509,found in source
+frozen shoulder,frozen shoulder,name,en,07_AnnexA_MedicalCaseRates_2017.txt,9292,found in source
+frozen shoulder,adhesive capsulitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,9292,found in source
+myalgia,myalgia,name,en,02_ClaimForm4_2020.txt,83,found in source
+myalgia,muscle pain,name,en,,,needs check
+myalgia,pananakit ng kalamnan,lay,tl,,,needs check
+myalgia,sakit sa kaunoran,lay,ceb,,,needs check
+plantar fasciitis,plantar fasciitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,9277,found in source
+carpal tunnel syndrome,carpal tunnel syndrome,name,en,,,needs check
+carpal tunnel syndrome,CTS,abbrev,en,,,needs check
+acne,acne,name,en,,,needs check
+acne,acne vulgaris,name,en,,,needs check
+acne,tagihawat,lay,tl,,,needs check
+atopic dermatitis / eczema,atopic dermatitis,name,en,,,needs check
+atopic dermatitis / eczema,eczema,name,en,07_AnnexA_MedicalCaseRates_2017.txt,5231,found in source
+atopic dermatitis / eczema,eksema,lay,tl,,,needs check
+contact dermatitis,contact dermatitis,name,en,,,needs check
+urticaria / hives,urticaria,name,en,07_AnnexA_MedicalCaseRates_2017.txt,218,found in source
+urticaria / hives,hives,name,en,,,needs check
+urticaria / hives,pantal,lay,tl,,,needs check
+psoriasis,psoriasis,name,en,,,needs check
+furuncle / boil,furuncle,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14397,found in source
+furuncle / boil,furunculosis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14423,found in source
+furuncle / boil,pigsa,lay,tl,,,needs check
+conjunctivitis,conjunctivitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,10259,found in source
+conjunctivitis,sore eyes,lay,taglish,,,needs check
+conjunctivitis,pamumula ng mata,lay,tl,,,needs check
+allergic rhinitis,allergic rhinitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,769,found in source
+allergic rhinitis,allergy sa ilong,lay,taglish,,,needs check
+stye,stye,name,en,,,needs check
+stye,hordeolum,name,en,,,needs check
+stye,kuliti,lay,tl,,,needs check
+impacted cerumen,impacted cerumen,name,en,,,needs check
+impacted cerumen,cerumen impaction,name,en,,,needs check
+impacted cerumen,baradong tutuli,lay,tl,,,needs check
+hypothyroidism,hypothyroidism,name,en,07_AnnexA_MedicalCaseRates_2017.txt,2313,found in source
+hyperthyroidism,hyperthyroidism,name,en,07_AnnexA_MedicalCaseRates_2017.txt,5149,found in source
+prediabetes,prediabetes,name,en,,,needs check
+prediabetes,impaired fasting glucose,name,en,,,needs check
+diabetic neuropathy,diabetic neuropathy,name,en,,,needs check
+migraine,migraine,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4682,found in source
+migraine,migraine headache,name,en,,,needs check
+tension-type headache,tension-type headache,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4712,found in source
+tension-type headache,tension headache,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4713,found in source
+epilepsy,epilepsy,name,en,07_AnnexA_MedicalCaseRates_2017.txt,4035,found in source
+epilepsy,seizure disorder,name,en,,,needs check
+Bell's palsy,Bell's palsy,name,en,07_AnnexA_MedicalCaseRates_2017.txt,2822,found in source
+Bell's palsy,facial nerve palsy,name,en,,,needs check
+peripheral neuropathy,peripheral neuropathy,name,en,07_AnnexA_MedicalCaseRates_2017.txt,12164,found in source
+benign paroxysmal positional vertigo,BPPV,abbrev,en,,,needs check
+benign paroxysmal positional vertigo,benign paroxysmal positional vertigo,name,en,,,needs check
+atrial fibrillation,atrial fibrillation,name,en,07_AnnexA_MedicalCaseRates_2017.txt,1219,found in source
+atrial fibrillation,AFib,abbrev,en,,,needs check
+varicose veins,varicose veins,name,en,,,needs check
+varicose veins,varicosities,name,en,,,needs check
+constipation,constipation,name,en,02_ClaimForm4_2020.txt,85,found in source
+constipation,tibi,lay,tl,,,needs check
+constipation,hirap dumumi,lay,tl,,,needs check
+constipation,lisod malibang,lay,ceb,,,needs check
+irritable bowel syndrome,irritable bowel syndrome,name,en,07_AnnexA_MedicalCaseRates_2017.txt,187,found in source
+irritable bowel syndrome,IBS,abbrev,en,,,needs check
+gallstones,cholelithiasis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,1338,found in source
+gallstones,gallstones,name,en,,,needs check
+gallstones,bato sa apdo,lay,tl,,,needs check
+fatty liver,fatty liver,name,en,07_AnnexA_MedicalCaseRates_2017.txt,6235,found in source
+fatty liver,hepatic steatosis,name,en,,,needs check
+benign prostatic hyperplasia,benign prostatic hyperplasia,name,en,,,needs check
+benign prostatic hyperplasia,BPH,abbrev,en,,,needs check
+kidney stone,nephrolithiasis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,14431,found in source
+kidney stone,kidney stone,name,en,,,needs check
+kidney stone,bato sa bato,lay,tl,,,needs check
+vaginitis,vaginitis,name,en,07_AnnexA_MedicalCaseRates_2017.txt,12590,found in source
+dysmenorrhea,dysmenorrhea,name,en,,,needs check
+dysmenorrhea,masakit na regla,lay,tl,,,needs check
+dysmenorrhea,sakit sa puson kung regla,lay,ceb,,,needs check
+insomnia,insomnia,name,en,,,needs check
+insomnia,hirap matulog,lay,tl,,,needs check
+insomnia,lisod makatulog,lay,ceb,,,needs check
+general check-up,annual physical exam,name,en,,,needs check
+general check-up,general check-up,name,en,,,needs check
+general check-up,APE,abbrev,en,,,needs check
+immunization visit,for immunization,name,en,,,needs check
+immunization visit,for vaccination,name,en,,,needs check
+immunization visit,bakuna,lay,tl,TICO-19 en_fil,88,found in source
+family planning counselling,family planning counseling,name,en,,,needs check
+family planning counselling,FP counseling,abbrev,en,,,needs check
+body weakness / fatigue,body weakness,name,en,02_ClaimForm4_2020.txt,78,found in source
+body weakness / fatigue,fatigue,name,en,07_AnnexA_MedicalCaseRates_2017.txt,5524,found in source
+body weakness / fatigue,body malaise,name,en,,,needs check
+body weakness / fatigue,panghihina,lay,tl,,,needs check
+body weakness / fatigue,kaluya,lay,ceb,,,needs check
+numbness,numbness,name,en,,,needs check
+numbness,paresthesia,name,en,,,needs check
+numbness,pamamanhid,lay,tl,,,needs check
+numbness,pamanhid,lay,ceb,,,needs check
+tremor,tremor,name,en,07_AnnexA_MedicalCaseRates_2017.txt,13626,found in source
+tremor,trembling,name,en,,,needs check
+tremor,panginginig,lay,tl,,,needs check
+tremor,pagkurog,lay,ceb,,,needs check
+joint pain,joint pain,name,en,01_FPE_Form_AnnexG_2024.txt,85,found in source
+joint pain,arthralgia,name,en,,,needs check
+joint pain,pananakit ng kasukasuan,lay,tl,,,needs check
+joint pain,sakit sa lutahan,lay,ceb,,,needs check
+rash,rash,name,en,09_PIDSR_MoP_3rd_2014.txt,4173,found in source
+rash,skin rash,name,en,,,needs check
+rash,butlig sa balat,lay,tl,,,needs check
+itchiness,itchiness,name,en,,,needs check
+itchiness,pruritus,name,en,07_AnnexA_MedicalCaseRates_2017.txt,8639,found in source
+itchiness,pangangati,lay,tl,,,needs check
+itchiness,katol,lay,ceb,,,needs check
+palpitations,palpitations,name,en,01_FPE_Form_AnnexG_2024.txt,34,found in source
+palpitations,pagkabog ng dibdib,lay,tl,,,needs check
+swelling of legs,leg swelling,name,en,,,needs check
+swelling of legs,bipedal edema,name,en,,,needs check
+swelling of legs,pamamaga ng paa,lay,tl,,,needs check
+swelling of legs,panghubag sa tiil,lay,ceb,,,needs check
+weight loss,weight loss,name,en,01_FPE_Form_AnnexG_2024.txt,24,found in source
+weight loss,pagbaba ng timbang,lay,tl,,,needs check
+weight loss,pagniwang,lay,ceb,,,needs check

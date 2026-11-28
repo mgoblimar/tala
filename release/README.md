@@ -70,8 +70,8 @@ Always validate the output: parse the JSON, and check every code against an ICD-
 ## Training
 
 - **Base model:** `google/gemma-3-4b-pt`, fine-tuned with supervised fine-tuning on [Adaption](https://adaptionlabs.ai) AutoScientist (TBD: iterations, LoRA or full, hyperparameters from the run).
-- **Data:** TBD rows of synthetic notes (pilot: 1,200 rows; full set v1: 4,460 rows). No real patient data was used (Philippine Data Privacy Act, RA 10173).
-  1. A lexicon of 259 clinical and lay terms for 80 conditions common in Philippine primary care (PhilHealth case rates, notifiable diseases).
+- **Data:** synthetic notes — pilot: 1,200 rows (v1, 78 codes); full run: training set v2, 6,864 rows covering 146 conditions / 144 codes. v2 widened coverage after the pilot's error analysis on the test set showed most misses were conditions never trained; the new conditions were chosen by a chapter-coverage rule for Philippine primary care, not from the test answers, and both v1 and v2 results are reported. No real patient data was used (Philippine Data Privacy Act, RA 10173).
+  1. A lexicon of 440 clinical and lay terms for 146 conditions common in Philippine primary care (PhilHealth case rates, notifiable diseases, common outpatient conditions).
   2. A template generator builds each note from known conditions, so the correct codes are known before any text is written.
   3. About 70% of notes were reworded into natural Taglish, Tagalog or Cebuano by Gemma-SEA-LION-v4-27B-IT (AI Singapore). The rewording only changes wording: a validator rejects any rewrite that drops or adds a condition, loses a negation or invents numbers, and rejected rows keep the template text.
   4. Duplicates were removed, and any note too close to the test set was dropped.
