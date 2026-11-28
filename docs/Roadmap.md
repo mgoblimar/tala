@@ -75,7 +75,7 @@ Goal: find the idea where the untrained model is clearly weak but not hopeless.
 ## Stage 3 — Training (Dec 5–11) ◀ now (started early)
 - [x] Adaption key works; model list checked → no Gemma 3 4B IT, train from `google/gemma-3-4b-pt` (2026-11-28)
 - [x] PT baseline on Modal: category F1 0.00 (IT reference 0.33)
-- [ ] Pilot run: 1,200 rows, Gemma 3 4B PT, 1 iteration → record credit cost ([[Adaption Pilot Guide]]) — started 2026-11-28, run `8fa0c847-ab99-4769-b6bf-9f00f57d1dd4`
+- [x] Pilot run: 1,200 rows, Gemma 3 4B PT, 1 iteration → record credit cost ([[Adaption Pilot Guide]]) — started 2026-11-28, run `8fa0c847-ab99-4769-b6bf-9f00f57d1dd4` → succeeded in 27 min, win rate 0.68 (LoRA r16, 1 epoch); credits TBD
 - [x] Checkpoint tools ready: `tools/checkpoint.py` (safe unpack + detect LoRA/full) and `SERVE_CHECKPOINT` mode in `serve/vllm_server.py` — untested until the real download
 - [ ] Score the pilot model on the 83 notes; < 0.33 → consider Qwen3.5-4B or more data
 - [ ] Full run(s) with AutoScientist; log each in an [[Experiment Template]] note
