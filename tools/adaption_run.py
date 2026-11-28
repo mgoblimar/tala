@@ -8,7 +8,9 @@ Setup (once):
 Commands (from the project root, with the project's Python):
     .venv\\Scripts\\python tools/adaption_run.py models
     .venv\\Scripts\\python tools/adaption_run.py upload data/train/train_v1_pilot.csv
+    .venv\\Scripts\\python tools/adaption_run.py recommend <dataset_id>      # free; shows epochs etc.
     .venv\\Scripts\\python tools/adaption_run.py start <dataset_id> --iterations 1
+    .venv\\Scripts\\python tools/adaption_run.py start <dataset_id> --iterations 3 --epochs 3
     .venv\\Scripts\\python tools/adaption_run.py status <run_id>
     .venv\\Scripts\\python tools/adaption_run.py download <run_id>
 
@@ -28,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "adaption_runs.log"
 MODEL = "google/gemma-3-4b-pt"  # Adaption offers only the PT (pre-trained) Gemma 3 4B
 DOWNLOAD_DIR = ROOT / "checkpoints"
+MAX_EPOCHS = 10
 
 
 def _client():
@@ -73,21 +76,44 @@ def cmd_upload(args) -> None:
     _log(f"uploaded {path.name} -> dataset_id {dataset.dataset_id}")
 
 
-def cmd_start(args) -> None:
-    _confirm(f"Start AutoScientist on dataset {args.dataset_id} with {MODEL}, "
-             f"{args.iterations} iteration(s), no augmentation? This spends Adaption credits.")
+def cmd_recommend(args) -> None:
+    """Show the settings AutoScientist would derive for this dataset. Launches nothing."""
     client = _client()
-    run = client.autoscientist.create(
-        dataset_id=args.dataset_id,
-        model=MODEL,
-        training_method="instruction",
-        data_format="instruction",
-        max_iterations=args.iterations,
-        augmentation_domain_rows=0,
-        augmentation_general_rows=0,
-    )
+    result = client.autoscientist.recommend_hyperparams(
+        dataset_id=args.dataset_id, model=MODEL,
+        augmentation_domain_rows=0, augmentation_general_rows=0)
+    print(f"model {result.model}")
+    for name, value in result.hyperparams.model_dump(exclude_none=True).items():
+        print(f"  {name}: {value}")
+
+
+def start_options(dataset_id: str, iterations: int, epochs: float | None) -> dict:
+    """Arguments for autoscientist.create. The idempotency key makes a retried
+    start return the run already in progress instead of paying for a second one."""
+    options = {
+        "dataset_id": dataset_id,
+        "model": MODEL,
+        "training_method": "instruction",
+        "data_format": "instruction",
+        "max_iterations": iterations,
+        "augmentation_domain_rows": 0,
+        "augmentation_general_rows": 0,
+        "idempotency_key": f"tala-{dataset_id}-i{iterations}-e{epochs or 'auto'}",
+    }
+    if epochs is not None:
+        options["hyperparams"] = {"n_epochs": epochs}
+    return options
+
+
+def cmd_start(args) -> None:
+    epochs = f"{args.epochs:g} epoch(s)" if args.epochs else "epochs chosen by AutoScientist"
+    _confirm(f"Start AutoScientist on dataset {args.dataset_id} with {MODEL}, "
+             f"{args.iterations} iteration(s), {epochs}, no augmentation? "
+             f"This spends Adaption credits.")
+    client = _client()
+    run = client.autoscientist.create(**start_options(args.dataset_id, args.iterations, args.epochs))
     _log(f"started run {run.id} on {args.dataset_id} (model {run.model}, "
-         f"{run.max_iterations} iteration(s), status {run.status})")
+         f"{run.max_iterations} iteration(s), {epochs}, status {run.status})")
 
 
 def cmd_status(args) -> None:
@@ -130,12 +156,19 @@ def main() -> int:
     start = sub.add_parser("start")
     start.add_argument("dataset_id")
     start.add_argument("--iterations", type=int, default=1, choices=range(1, 6))
+    start.add_argument("--epochs", type=float, default=None,
+                       help="override AutoScientist's epoch count (1-10); omit to let it choose")
     start.set_defaults(func=cmd_start)
+    recommend = sub.add_parser("recommend")
+    recommend.add_argument("dataset_id")
+    recommend.set_defaults(func=cmd_recommend)
     for name, func in (("status", cmd_status), ("download", cmd_download)):
         command = sub.add_parser(name)
         command.add_argument("run_id")
         command.set_defaults(func=func)
     args = parser.parse_args()
+    if getattr(args, "epochs", None) is not None and not 1 <= args.epochs <= MAX_EPOCHS:
+        parser.error(f"--epochs must be between 1 and {MAX_EPOCHS}")
     args.func(args)
     return 0
 

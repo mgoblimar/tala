@@ -101,6 +101,41 @@ Send: the **best win rate** from step 8, the **credits used**, and the output of
 - runs the same 83-note test (`coder/run_eval.py` with `PROBE_MODEL` = `Tala-ICD10-gemma-3-4b-pt`) against the baselines (PT 0.00, IT 0.33);
 - estimates the full run's cost from the pilot and prepares the full-run command.
 
+## Full run (after the pilot)
+
+The pilot (1,200 rows, 1 epoch) scored **0.58** vs Google's IT **0.33**, with training loss still falling. The full run uses all **4,460 rows** and up to **3 iterations**.
+
+Same PowerShell window rules as above: Start-menu window, set the key, `Clear-Host`.
+
+### F1. Note your credit balance
+The pilot left it at 1,250. Write it down again now.
+
+### F2. Upload the full set
+```powershell
+.\.venv\Scripts\python.exe tools/adaption_run.py upload data/train/train_v1.csv
+```
+Note the new **dataset_id**.
+
+### F3. See the settings AutoScientist would pick (free, launches nothing)
+```powershell
+.\.venv\Scripts\python.exe tools/adaption_run.py recommend <dataset_id>
+```
+Send Claude what it prints, mainly `n_epochs`.
+
+### F4. Start (spends credits)
+- If F3 says **`n_epochs: 1.0`** → one pass looked too short in the pilot, so ask for 2:
+```powershell
+.\.venv\Scripts\python.exe tools/adaption_run.py start <dataset_id> --iterations 3 --epochs 2
+```
+- If F3 says **2 or more** → let AutoScientist choose:
+```powershell
+.\.venv\Scripts\python.exe tools/adaption_run.py start <dataset_id> --iterations 3
+```
+It stops early if it reaches the 0.70 win-rate target. Running the same start command twice returns the same run instead of paying twice.
+
+### F5. Then as before
+`status` → when `succeeded`, note credits used → `download` → `tools/checkpoint.py` → send Claude the output. Claude merges, serves and scores it against the pilot (0.58).
+
 ## If something goes wrong
 - **"Set ADAPTION_API_KEY first"** → redo step 4 in the same window.
 - **"Install the SDK first"** → redo step 3.
