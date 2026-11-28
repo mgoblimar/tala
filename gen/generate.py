@@ -98,6 +98,18 @@ LANGUAGE_WEIGHTS = {"taglish": 0.4, "tl": 0.3, "en": 0.2, "ceb": 0.1}
 KIND_WEIGHTS = {"diagnosis": 0.7, "symptoms": 0.15, "folk": 0.15}
 MAX_DAYS = 7
 
+# Opening line with age and sex, as charts usually start.
+PATIENT_LINE = {
+    "en": "{age} y/o {sex}.",
+    "taglish": "{age} y/o {sex}.",
+    "tl": "{age} taong gulang, {sex_word}.",
+    "ceb": "{age} anyos, {sex_word}.",
+}
+SEX_WORDS = {"tl": {"M": "lalaki", "F": "babae"}, "ceb": {"M": "lalaki", "F": "babaye"}}
+AGE_RANGES = {"child": (1, 12), "maternal": (16, 42), "default": (18, 80)}
+FOLK_AGE_RANGES = {"usog": (0, 4)}  # usog is said to affect babies and small children
+PATIENT_LINE_RATE = 0.7
+
 
 @dataclass(frozen=True)
 class Concept:
@@ -158,10 +170,14 @@ def _finding(mention: str, code: str) -> dict:
 
 def build_note(rng: random.Random, concepts: dict[str, Concept], *, kind: str, language: str,
                diagnoses=(), symptoms=(), negated=(), comorbid=(), status=(),
-               folk: str | None = None) -> dict:
+               folk: str | None = None, patient: tuple[int, str] | None = None) -> dict:
     """Render one note and its findings. Callers choose the concepts."""
     words = PHRASES[language]
     lines, findings = [], []
+    if patient:
+        age, sex = patient
+        sex_word = SEX_WORDS.get(language, {}).get(sex, sex)
+        lines.append(PATIENT_LINE[language].format(age=age, sex=sex, sex_word=sex_word))
 
     if kind == "diagnosis":
         shown = [s for d in diagnoses for s in SYMPTOMS_OF.get(d, ())
@@ -209,6 +225,13 @@ def _capitalize(text: str) -> str:
     return text[0].upper() + text[1:] if text else text
 
 
+def choose_patient(rng: random.Random, group: str, folk: str | None = None) -> tuple[int, str]:
+    """Plausible age and sex for the note's main condition."""
+    low, high = FOLK_AGE_RANGES.get(folk or "", AGE_RANGES.get(group, AGE_RANGES["default"]))
+    sex = "F" if group == "maternal" else rng.choice("MF")
+    return rng.randint(max(low, 1), high), sex
+
+
 def _weighted(rng: random.Random, weights: dict[str, float]) -> str:
     return rng.choices(list(weights), weights=list(weights.values()))[0]
 
@@ -242,6 +265,11 @@ def _sample_note(rng: random.Random, concepts: dict[str, Concept]) -> tuple[dict
     choice["negated"] = rng.sample(free, 1) if free and rng.random() < 0.4 else []
     choice["status"] = rng.sample(groups.get("status", []), 1) \
         if groups.get("status") and rng.random() < 0.15 else []
+    if rng.random() < PATIENT_LINE_RATE:
+        group = concepts[choice["diagnoses"][0]].group if kind == "diagnosis" else "default"
+        choice["patient"] = choose_patient(rng, group, choice.get("folk"))
+        if choice["patient"][0] < 15:
+            choice["status"] = []  # no smoking/drinking status for children
     return build_note(rng, concepts, **choice), choice
 
 

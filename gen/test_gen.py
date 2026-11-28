@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 from coder.output import parse_findings
-from gen.generate import Concept, build_note, generate, load_concepts
+from gen.generate import Concept, build_note, choose_patient, generate, load_concepts
 from gen.reword import build_reword_prompt, validate_reword
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -154,7 +154,7 @@ class RewordValidatorTests(unittest.TestCase):
     def test_mention_case_follows_the_new_text(self):
         row = {**self.ROW, "completion": json.dumps(
             {"findings": [{"mention": "lagnat", "icd10": "R50.9"}]}), "negated_terms": []}
-        result = validate_reword(row, "Lagnat, 2 araw na.", self.OTHER_TERMS)
+        result = validate_reword(row, "Lagnat, 3 araw na.", self.OTHER_TERMS)
         self.assertEqual(result["problems"], [])
         self.assertIn('"Lagnat"', result["row"]["completion"])
 
@@ -162,6 +162,52 @@ class RewordValidatorTests(unittest.TestCase):
         prompt = build_reword_prompt(self.ROW)
         self.assertIn("CAP", prompt)
         self.assertIn("walang lagnat", prompt.lower())
+
+
+class PatientLineTests(unittest.TestCase):
+    def test_patient_line_opens_the_note_in_each_language(self):
+        concepts = _concepts()
+        cases = {"en": "45 y/o M.", "taglish": "45 y/o M.", "tl": "45 taong gulang, lalaki."}
+        for language, expected in cases.items():
+            note = build_note(random.Random(1), concepts, kind="symptoms", language=language,
+                              symptoms=["cough"], negated=[], patient=(45, "M"))
+            self.assertTrue(note["text"].startswith(expected), note["text"])
+
+    def test_maternal_patients_are_adult_women_and_children_are_young(self):
+        rng = random.Random(3)
+        for _ in range(200):
+            age, sex = choose_patient(rng, "maternal")
+            self.assertEqual(sex, "F")
+            self.assertTrue(15 <= age <= 45)
+            age, _ = choose_patient(rng, "child")
+            self.assertTrue(age <= 12)
+
+
+class RewordGuardrailTests(unittest.TestCase):
+    ROW = RewordValidatorTests.ROW
+    LEX = RewordValidatorTests.OTHER_TERMS
+
+    def test_new_symptom_is_allowed_when_negated(self):
+        result = validate_reword(self.ROW, "Inuubo x3 days. Walang lagnat, walang hika. Imp: CAP",
+                                 self.LEX)
+        self.assertEqual(result["problems"], [])
+
+    def test_chatbot_phrases_are_rejected(self):
+        for text in ("Pasensya na. Inuubo, walang lagnat. Imp: CAP",
+                     "Sure! Here is the note: Inuubo, walang lagnat. Imp: CAP"):
+            result = validate_reword(self.ROW, text, self.LEX)
+            self.assertTrue(any("chatbot" in p for p in result["problems"]), text)
+
+    def test_invented_numbers_are_rejected(self):
+        for text in ("40 y/o M. Inuubo x3 days, walang lagnat. Imp: CAP",
+                     "Inuubo x5 days, walang lagnat. Imp: CAP"):
+            result = validate_reword(self.ROW, text, self.LEX)
+            self.assertTrue(any("number" in p for p in result["problems"]), text)
+
+    def test_markdown_bold_is_stripped(self):
+        result = validate_reword(self.ROW, "Inuubo, walang lagnat. Imp: **CAP**", self.LEX)
+        self.assertEqual(result["problems"], [])
+        self.assertNotIn("*", result["row"]["note"])
 
 
 if __name__ == "__main__":

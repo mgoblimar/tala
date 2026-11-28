@@ -17,6 +17,12 @@ NEGATION_CUES = ("walang", "wala", "walay", "wala'y", "no", "not", "denies", "de
                  "without", "hindi", "negative for", "di")
 NEGATION_WINDOW = 30  # characters before the term that may hold the cue
 SHORT_TERM = 4        # all-caps terms up to this length match case-sensitively
+NUMBER = re.compile(r"\d+")
+# Chatbot talk that must never end up in a training note.
+CHATBOT_PATTERNS = re.compile(
+    r"pasensya|paumanhin|sorry|here is|here's|rewritten|as an ai|i cannot|i can't"
+    r"|narito ang|^sure|^okay|^note:",
+    re.IGNORECASE | re.MULTILINE)
 
 LANGUAGE_NAMES = {
     "en": "English",
@@ -31,9 +37,11 @@ doctor charting in an RHU, Konsulta clinic or hospital.
 Rewrite the note below in {language}. Rules:
 - Keep these exact words unchanged (same spelling): {keep}
 - Keep every negation exactly negated: {negations}
-- Do not add any new symptom, diagnosis, medicine, test result or history.
-- Keep it short (1-4 lines). You may reorder, use common abbreviations (CC, HPI, Imp, x3 days), \
-and vary the wording of everything else.
+- Do not add any new symptom, diagnosis, medicine, test result, wound, history, plan or advice.
+- Keep the patient's age and sex if given; never add an age, duration or any other number.
+- Keep it short (1-4 lines). You may reorder, use common abbreviations (CC, HPI, Imp, PMH, \
+x3 days, y/o) and vary the wording of everything else.
+- Plain text only: no markdown, no quotes, no apologies, no comments.
 - Output only the rewritten note, nothing else.
 
 Note:
@@ -77,8 +85,10 @@ def _concepts_in(text: str, lexicon: dict[str, str]) -> dict[str, str]:
 
 def validate_reword(row: dict, new_text: str, lexicon: dict[str, str]) -> dict:
     """Return {"row": updated row, "problems": [...]}; empty problems = keep it."""
-    new_text = new_text.strip().strip('"').strip()
+    new_text = new_text.replace("**", "").replace("__", "").strip().strip('"').strip()
     problems = []
+    if CHATBOT_PATTERNS.search(new_text):
+        problems.append("chatbot talk in the note")
     findings = json.loads(row["completion"])["findings"]
     fixed = []
     for finding in findings:
@@ -96,10 +106,19 @@ def validate_reword(row: dict, new_text: str, lexicon: dict[str, str]) -> dict:
         if matches and not all(_is_negated(new_text, m) for m in matches):
             problems.append(f"negation lost for {term!r}")
 
+    # A new condition is only acceptable when every mention of it is negated
+    # ("walang lagnat"): it adds realism without changing the codes.
     allowed = set(_concepts_in(row["note"], lexicon))
     for concept, term in _concepts_in(new_text, lexicon).items():
-        if concept not in allowed:
+        if concept in allowed:
+            continue
+        occurrences = list(_term_pattern(term).finditer(new_text))
+        if not all(_is_negated(new_text, m) for m in occurrences):
             problems.append(f"new condition {term!r} ({concept})")
+
+    invented = sorted(set(NUMBER.findall(new_text)) - set(NUMBER.findall(row["note"])))
+    if invented:
+        problems.append(f"invented number(s) {', '.join(invented)} (age, duration or vitals)")
 
     if not new_text or len(new_text) > 3 * len(row["note"]) + 200:
         problems.append("empty or far too long")

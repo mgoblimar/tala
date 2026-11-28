@@ -62,6 +62,16 @@ Same 50 non-English template notes (seed 101), same prompt v1, temperature 0.7, 
 
 **Decision (pending):** use SEA-LION v4 with a tighter prompt (no plans, no new findings) and richer templates (age/sex, vitals, onset) so there's more to reword. Invented symptoms outside the lexicon can't be caught, so symptom-only and folk notes need stricter handling.
 
+### Pilot 2 — SEA-LION v4 with fixes (2026-11-28)
+Fixes: templates open with age/sex (70%); prompt bans plans, advice, wounds, markdown and apologies; validator allows *negated* new symptoms ("walang lagnat"), strips `**`, rejects chatbot talk.
+
+| | Passed | Changed | Plan/advice lines | Tagalog words/note |
+|---|---|---|---|---|
+| Pilot 1 | 41/50 | 48% | 16 | 3.2 |
+| **Pilot 2** | **48/50** | 37% | 5 | 2.0 |
+
+Still sloppy in ways that don't change codes: invented ages ("Pt is 2y/o"), changed durations ("x3 days" for 1 day), odd sections ("Imp: Alcohol drinker", "Imp: No sakit ng tiyan noted"). Added a rule after the run: **any number not in the template → reject**. On pilot 2 that leaves **32/50 fully clean** (64% yield) — fine, generate extra and keep only clean rows. Cebuano still mixes in Tagalog → native-speaker check.
+
 ## Student: should we switch to Gemma 4?
 - **Gemma 4** (Apache 2.0): E2B, E4B, 12B, 26B A4B (MoE), 31B; 140+ languages pre-trained, 35+ out of the box.
 - Apache 2.0 = no use-restriction policy to pass on → simpler release than Gemma 3 (see [[Licensing]]).
