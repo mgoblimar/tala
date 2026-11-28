@@ -15,6 +15,8 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -33,19 +35,36 @@ MODEL = "Tala-ICD10-gemma-3-4b-pt"
 
 
 WAKE_TIMEOUT_SECONDS = 15 * 60
+REQUEST_TIMEOUT_SECONDS = 120
+RETRY_PAUSE_SECONDS = 5
+RETRY_CODES = (303, 502, 503, 504)
 
 
 def wake(base_url: str) -> None:
-    """Wait until the Modal server answers /health (it sleeps when idle)."""
+    """Wait until the Modal server answers /health (it sleeps when idle).
+
+    While a sleeping app starts, Modal answers with repeated "303 See Other"
+    redirects to the same URL; urllib gives up after 10 of them, so keep
+    asking until it answers 200 or the deadline passes.
+    """
     health = base_url.rstrip("/").removesuffix("/v1") + "/health"
     print("Waking Tala (can take a few minutes if it was asleep)...")
-    try:
-        with urllib.request.urlopen(health, timeout=WAKE_TIMEOUT_SECONDS) as response:
-            if response.status != 200:
-                sys.exit(f"Tala isn't healthy: HTTP {response.status}")
-    except OSError as error:
-        sys.exit(f"Couldn't wake Tala: {error}")
-    print("Asking Tala...")
+    deadline = time.monotonic() + WAKE_TIMEOUT_SECONDS
+    while True:
+        try:
+            with urllib.request.urlopen(health, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                if response.status == 200:
+                    print("Asking Tala...")
+                    return
+        except urllib.error.HTTPError as error:
+            if error.code not in RETRY_CODES:
+                sys.exit(f"Couldn't wake Tala: HTTP {error.code}")
+        except OSError:
+            pass  # timeouts and dropped connections while the container starts
+        if time.monotonic() > deadline:
+            sys.exit("Tala didn't wake up within 15 minutes; check the app on modal.com")
+        print("  still starting...")
+        time.sleep(RETRY_PAUSE_SECONDS)
 
 
 def main() -> int:
