@@ -93,6 +93,9 @@ def cmd_start(args) -> None:
 def cmd_status(args) -> None:
     client = _client()
     run = client.autoscientist.get(args.run_id)
+    end = run.completed_at or datetime.now(run.created_at.tzinfo)
+    minutes = int((end - run.created_at).total_seconds() // 60)
+    print(f"{datetime.now():%H:%M} | running for {minutes // 60}h {minutes % 60:02d}m")
     print(f"status {run.status} | iterations {run.iterations_completed}/{run.max_iterations} | "
           f"best win rate {run.best_win_rate} (target {run.target_win_rate}) | "
           f"download ready {run.download_available}")
