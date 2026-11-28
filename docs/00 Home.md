@@ -1,6 +1,6 @@
 ---
 tags: [moc]
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Adaptive Intelligence Challenge — Home
@@ -8,7 +8,7 @@ updated: 2026-11-27
 Fine-tune a small open model on Adaption for a Philippine healthcare task, prove it beats its baseline, and release open weights on Hugging Face and Kaggle by **Dec 17, 2026, 11:59 PM** (aim for Dec 16).
 
 > [!info] Current stage
-> **Project chosen:** [[Taglish to ICD-10 Coder]], scope B — one fine-tuned model turns Philippine clinical notes into coded JSON, plus an OCR demo. [[IMCI Classifier]] is the backup.
+> **Project chosen:** **Tala** ([[Taglish to ICD-10 Coder]]), scope B — one fine-tuned model turns Philippine clinical notes into coded JSON, plus an OCR demo. [[IMCI Classifier]] is the backup.
 > **Next:** scope-B probe (hand-written notes + per-finding scorer), then the lexicon and dataset.
 
 ## Plan
