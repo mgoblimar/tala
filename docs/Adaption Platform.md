@@ -46,3 +46,13 @@ AutoScientist: `create`, `recommend_hyperparams`, `get`, `list`, `cancel`, `down
 
 ## Unknowns
 Credit cost per run, training time, win-rate definition, where Forge and Blueprint live. Tracked in [[Risks and Open Questions]].
+
+## Credits and dataset tools (checked 2026-11-29)
+- **1 credit = $1** (shown on the billing page); credits never expire. Balance 1,500 on 2026-11-29. AutoScientist training (pilot + full run) has not reduced it.
+- Dataset tools, all billed in credits on output rows (~1 credit per 100 rows), each with a free `estimate=true` quote:
+  - `augment` — adds rows from matching (`domain_rows`) and other topics (`general_rows`), or `similar_rows` generated in our style. Recommended fill for train_v2: 13,136 rows = 132 credits. **Not for Tala:** generic rows dilute the coding task; generated rows have AI-written, unverified codes.
+  - `adapt` — rewrites rows (prompt rephrase, dedup, reasoning traces) and can translate/localize/expand. **Not for Tala:** rephrasing breaks the fixed instruction; rewriting completions risks labels. Even an estimate saves settings on the dataset.
+  - `localize` — translates a sample to country/language pairs. PH + Tagalog (`tl` or `fil`) supported; **PH + Cebuano not**. 10% of v2 = 687 rows ≈ 7 credits. Only option worth a trial — and only with our validator re-checking codes and mentions.
+  - `invent` — generates a whole dataset from a description. Not for Tala (unverified labels).
+  - `get_evaluation` — dataset quality grade; empty for our raw uploads.
+
