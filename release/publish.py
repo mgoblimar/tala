@@ -10,7 +10,7 @@ Steps (project root, PowerShell). Each Modal step costs a little; ask before run
         .venv\\Scripts\\modal.exe run release/publish.py::smoke
     3. Upload to Hugging Face (CPU; needs Modal secret "huggingface" with HF_TOKEN):
         .venv\\Scripts\\modal.exe run release/publish.py::hf --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
-    4. Upload to Kaggle (CPU; needs Modal secret "kaggle" with KAGGLE_USERNAME, KAGGLE_KEY):
+    4. Upload to Kaggle (CPU; needs Modal secret "kaggle" with KAGGLE_API_TOKEN):
         .venv\\Scripts\\modal.exe run release/publish.py::kaggle --handle <kaggle-user>/tala-icd10/transformers/gemma-3-4b-pt
 """
 
@@ -113,7 +113,7 @@ def require_ready() -> dict[str, str]:
 app = modal.App("tala-release")
 checkpoints = modal.Volume.from_name("tala-checkpoints")
 upload_image = modal.Image.debian_slim(python_version="3.12").pip_install(
-    "huggingface_hub[hf_transfer]==0.34.4", "kagglehub==0.3.13"
+    "huggingface_hub[hf_transfer]==0.34.4", "kagglehub==1.0.3"
 ).env({"HF_HUB_ENABLE_HF_TRANSFER": "1"})
 smoke_image = modal.Image.debian_slim(python_version="3.12").pip_install(
     "torch==2.8.0", f"transformers=={TRANSFORMERS_VERSION}", "accelerate", "safetensors"

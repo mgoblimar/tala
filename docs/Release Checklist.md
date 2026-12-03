@@ -12,8 +12,8 @@ Release files: `release/` (card `README.md`, `NOTICE`, `GEMMA_TERMS.md`; the pro
 
 ## You (accounts and keys; Claude never touches these)
 - [ ] **Hugging Face:** have an account; create a **write** token at huggingface.co → Settings → Access Tokens.
-- [ ] **Kaggle:** have an account; Settings → API → *Create New Token* (downloads `kaggle.json` with username and key).
-- [ ] **Modal secrets** (modal.com → Secrets → Create): `huggingface` with `HF_TOKEN`; `kaggle` with `KAGGLE_USERNAME` and `KAGGLE_KEY`. Type the values there yourself, not in chat or the terminal panel.
+- [ ] **Kaggle:** have an account; Settings → API → *Generate New Token* (one `KGAT_…` token, shown once; no `kaggle.json` any more).
+- [ ] **Modal secrets** (modal.com → Secrets → Create): `huggingface` with `HF_TOKEN`; `kaggle` with `KAGGLE_API_TOKEN`. Type the values there yourself, not in chat or the terminal panel.
 - [ ] **Gemma terms:** paste the full text of gemma.ai/resources/terms and gemma.ai/resources/prohibited-use into `release/GEMMA_TERMS.md` with each "last modified" date, and delete the PLACEHOLDER comment. (Licence text meant to be passed on; copy it unmodified.)
 - [ ] Tell Claude your **HF username** and **Kaggle username** (they go in the card's snippet and the upload commands).
 
