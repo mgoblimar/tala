@@ -206,6 +206,18 @@ def hf_check_remote(repo: str) -> dict:
     }
 
 
+@app.function(image=upload_image, timeout=5 * 60, secrets=[modal.Secret.from_name(HF_SECRET)])
+def hf_publish_remote(repo: str) -> bool:
+    """Make the HF repo public. Returns the visibility read back afterwards (False = public)."""
+    import os
+
+    from huggingface_hub import HfApi
+
+    api = HfApi(token=hf_token(os.environ))
+    api.update_repo_settings(repo, private=False, repo_type="model")
+    return api.model_info(repo).private
+
+
 @app.function(image=upload_image, cpu=4, memory=16 * 1024, timeout=60 * 60,
               volumes={VOLUME_DIR: checkpoints}, secrets=[modal.Secret.from_name("kaggle")])
 def kaggle_remote(handle: str, licence: str, payload: dict[str, str]) -> str:
@@ -251,6 +263,13 @@ def check(repo: str) -> None:
     print("card metadata:", {k: result["card_data"].get(k) for k in ("license", "base_model", "pipeline_tag")})
     local_card = card_payload()["README.md"]
     print("card matches local release/README.md:", result["card"] == local_card)
+
+
+@app.local_entrypoint()
+def make_public(repo: str) -> None:
+    """Flip the HF repo to public. Only after the owner has checked it."""
+    still_private = hf_publish_remote.remote(check_target(repo, REPO_PATTERN, "HF repo"))
+    print("private:", still_private, "->", "PUBLIC" if not still_private else "still private")
 
 
 @app.local_entrypoint()
