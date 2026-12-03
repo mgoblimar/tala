@@ -61,7 +61,7 @@ import torch
 from huggingface_hub import hf_hub_download
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-repo = "<hf-user>/Tala-ICD10-gemma-3-4b-pt"
+repo = "xenix278/Tala-ICD10-gemma-3-4b-pt"
 instruction = open(hf_hub_download(repo, "tala_prompt.txt"), encoding="utf-8").read().split("\n", 1)[1].strip()
 tokenizer = AutoTokenizer.from_pretrained(repo)
 model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.bfloat16, device_map="auto")

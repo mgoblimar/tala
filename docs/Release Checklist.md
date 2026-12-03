@@ -25,7 +25,7 @@ Release files: `release/` (card `README.md`, `NOTICE`, `GEMMA_TERMS.md`; the pro
   ```
 - [ ] **Upload to Hugging Face** (private; CPU, ~10–20 min, cents):
   ```powershell
-  .\.venv\Scripts\modal.exe run release/publish.py::hf --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
+  .\.venv\Scripts\modal.exe run release/publish.py::hf --repo xenix278/Tala-ICD10-gemma-3-4b-pt
   ```
 - [ ] **Upload to Kaggle** (private; CPU, ~10–20 min, cents):
   ```powershell
