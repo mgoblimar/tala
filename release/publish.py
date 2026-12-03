@@ -8,7 +8,7 @@ Steps (project root, PowerShell). Each Modal step costs a little; ask before run
         .venv\\Scripts\\python -m release.publish
     2. Smoke test: load the weights with transformers and code two notes (L4 GPU, ~5 min):
         .venv\\Scripts\\modal.exe run release/publish.py::smoke
-    3. Upload to Hugging Face (CPU; needs Modal secret "huggingface" with HF_TOKEN):
+    3. Upload to Hugging Face (CPU; needs Modal secret "HF_UPLOAD" with a write token):
         .venv\\Scripts\\modal.exe run release/publish.py::hf --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
     4. Upload to Kaggle (CPU; needs Modal secret "kaggle" with KAGGLE_API_TOKEN):
         .venv\\Scripts\\modal.exe run release/publish.py::kaggle --handle <kaggle-user>/tala-icd10/transformers/gemma-3-4b-pt
@@ -39,6 +39,8 @@ WEIGHT_FILES = ("config.json", "generation_config.json", "model.safetensors.inde
 CARD_FILES = {"README.md": "release/README.md", "NOTICE": "release/NOTICE",
               "GEMMA_TERMS.md": "release/GEMMA_TERMS.md"}
 PROMPT_FILE = "tala_prompt.txt"
+HF_SECRET = "HF_UPLOAD"  # Modal secret holding a Hugging Face WRITE token
+HF_TOKEN_KEYS = ("HF_TOKEN", "HF_UPLOAD")
 DRAFT_MARK = "<!-- DRAFT"
 PLACEHOLDER_MARK = "PLACEHOLDER"
 REPO_PATTERN = re.compile(r"^[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*$")
@@ -102,6 +104,14 @@ def codes_in(answer: str) -> set[str]:
             for f in findings if isinstance(f, dict)}
 
 
+def hf_token(env: dict[str, str]) -> str:
+    """The write token from the HF_UPLOAD Modal secret, under whichever key name it was saved."""
+    for key in HF_TOKEN_KEYS:
+        if env.get(key):
+            return env[key]
+    raise RuntimeError(f"Modal secret {HF_SECRET!r} has none of the keys {HF_TOKEN_KEYS}")
+
+
 def require_ready() -> dict[str, str]:
     payload = card_payload()
     problems = release_problems(payload["README.md"], payload["GEMMA_TERMS.md"])
@@ -159,12 +169,15 @@ def smoke_remote(instruction: str) -> list[dict]:
 
 
 @app.function(image=upload_image, cpu=4, memory=16 * 1024, timeout=60 * 60,
-              volumes={VOLUME_DIR: checkpoints}, secrets=[modal.Secret.from_name("huggingface")])
+              volumes={VOLUME_DIR: checkpoints}, secrets=[modal.Secret.from_name(HF_SECRET)])
 def hf_remote(repo: str, payload: dict[str, str]) -> str:
+    import os
+
     from huggingface_hub import HfApi
 
+    token = hf_token(os.environ)
     folder = stage(payload)
-    api = HfApi()
+    api = HfApi(token=token)
     api.create_repo(repo, repo_type="model", private=True, exist_ok=True)
     if not api.repo_info(repo, repo_type="model").private:
         raise RuntimeError(f"{repo} already exists and is PUBLIC; nothing uploaded. Make it private first.")

@@ -6,7 +6,7 @@ import unittest
 
 from coder.prompt import SYSTEM_PROMPT
 from release.publish import (KAGGLE_PATTERN, PROMPT_FILE, REPO_PATTERN, card_payload, check_target,
-                             codes_in, release_problems, strip_header)
+                             codes_in, hf_token, release_problems, strip_header)
 
 READY_CARD = "---\nlicense: gemma\n---\n# Tala\nAll filled in."
 
@@ -50,6 +50,17 @@ class PromptFileTest(unittest.TestCase):
 
     def test_payload_has_card_files(self) -> None:
         self.assertEqual(set(card_payload()), {"README.md", "NOTICE", "GEMMA_TERMS.md", PROMPT_FILE})
+
+
+class HfTokenTest(unittest.TestCase):
+    def test_reads_either_key(self) -> None:
+        self.assertEqual(hf_token({"HF_TOKEN": "a"}), "a")
+        self.assertEqual(hf_token({"HF_UPLOAD": "b"}), "b")
+
+    def test_missing_token_fails_without_showing_values(self) -> None:
+        with self.assertRaises(RuntimeError) as caught:
+            hf_token({"OTHER": "secret-value"})
+        self.assertNotIn("secret-value", str(caught.exception))
 
 
 class CodesInTest(unittest.TestCase):
