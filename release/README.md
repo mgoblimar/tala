@@ -18,9 +18,6 @@ tags:
   - decision-support
 ---
 
-<!-- DRAFT 2026-11-28. Before release: fill every "TBD", re-check the numbers against
-coder/results, and remove this comment. -->
-
 # Tala-ICD10-gemma-3-4b-pt
 
 **Tala** (Tagalog for "note" or "record") reads a short Philippine clinical note, written in English, Tagalog, Taglish, Cebuano or another Philippine language, and suggests WHO ICD-10 codes for its findings as JSON.
@@ -57,19 +54,32 @@ Codes are WHO ICD-10, including the Philippine 2016 updates used by PhilHealth (
 
 ## How to use
 
-Send the coding instruction and the note as **one user turn** (`<instruction>\n\n<note>`), using the chat template shipped with the model (`<bos>[INST] … [/INST]`, the format Adaption trained with). The exact instruction text is `SYSTEM_PROMPT` in `coder/prompt.py` of the project repository (TBD: link), version `v1`. Use greedy decoding (temperature 0).
+Send the coding instruction and the note as **one user turn** (`<instruction>\n\n<note>`), using the chat template shipped with the model (`<bos>[INST] … [/INST]`, the format Adaption trained with). The exact instruction text ships with the model as `tala_prompt.txt` (prompt version `v1`; skip its first line, which is a comment). Use greedy decoding (temperature 0).
 
 ```python
-# TBD: final snippet once the weight format (LoRA adapter or merged weights) is known.
+import torch
+from huggingface_hub import hf_hub_download
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+repo = "<hf-user>/Tala-ICD10-gemma-3-4b-pt"
+instruction = open(hf_hub_download(repo, "tala_prompt.txt"), encoding="utf-8").read().split("\n", 1)[1].strip()
+tokenizer = AutoTokenizer.from_pretrained(repo)
+model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.bfloat16, device_map="auto")
+
+note = "45 y/o M. CC: may lagnat x 3 days, masakit ang ulo. Walang ubo.\nImp: Dengue fever w/o warning signs. HPN, maintained on amlodipine."
+messages = [{"role": "user", "content": f"{instruction}\n\n{note}"}]
+inputs = tokenizer.apply_chat_template(messages, return_tensors="pt", return_dict=True).to(model.device)
+output = model.generate(**inputs, max_new_tokens=256, do_sample=False)
+print(tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
-The weights are a text-only `Gemma3ForCausalLM` (the LoRA from Adaption merged into Gemma 3 4B PT; vision tower removed). Its `config.json` uses the newer per-layer rope format: TBD minimum `transformers` version (written by 5.13; vLLM 0.10.1.1 loads it).
+The weights are a text-only `Gemma3ForCausalLM` (the LoRA from Adaption merged into Gemma 3 4B PT; vision tower removed). Its `config.json` uses the newer per-layer rope format: tested with `transformers` 5.13.0 (older 4.x versions may not read it) and served with vLLM 0.10.1.1. About 8 GB in bfloat16; runs on one 16 GB GPU.
 
-Always validate the output: parse the JSON, and check every code against an ICD-10 list (the repository's validator does both).
+Always validate the output: parse the JSON, and check every code against an ICD-10 list.
 
 ## Training
 
-- **Base model:** `google/gemma-3-4b-pt`, fine-tuned with supervised fine-tuning on [Adaption](https://adaptionlabs.ai) AutoScientist (TBD: iterations, LoRA or full, hyperparameters from the run).
+- **Base model:** `google/gemma-3-4b-pt`, fine-tuned with supervised fine-tuning on [Adaption](https://adaptionlabs.ai) AutoScientist. Settings chosen by AutoScientist: LoRA r=32, alpha=64, dropout 0.05 on all attention and MLP projections; 5 epochs; learning rate 5e-5 (cosine); weight decay 0.01; loss on completions only. The run stopped after 2 of 3 iterations once its internal judge's win rate reached 0.87 (target 0.70). The LoRA was then merged into Google's public Gemma 3 4B PT language weights; the vision tower is not included.
 - **Data:** synthetic notes — pilot: 1,200 rows (v1, 78 codes); full run: training set v2, 6,864 rows covering 146 conditions / 144 codes. v2 widened coverage after the pilot's error analysis on the test set showed most misses were conditions never trained; the new conditions were chosen by a chapter-coverage rule for Philippine primary care, not from the test answers, and both v1 and v2 results are reported. No real patient data was used (Philippine Data Privacy Act, RA 10173).
   1. A lexicon of 440 clinical and lay terms for 146 conditions common in Philippine primary care (PhilHealth case rates, notifiable diseases, common outpatient conditions).
   2. A template generator builds each note from known conditions, so the correct codes are known before any text is written.
@@ -81,7 +91,7 @@ Always validate the output: parse the JSON, and check every code against an ICD-
 
 Test set: 83 notes, 125 coded findings, never used in training.
 - **Slice A:** 33 English excerpts from ACI-Bench (CC BY 4.0).
-- **Slice B:** 50 Philippine notes in Tagalog, Taglish, English, Cebuano, Ilocano, Waray and Hiligaynon. These were **AI-written** because no open Philippine clinical notes exist. TBD: human review status.
+- **Slice B:** 50 Philippine notes in Tagalog, Taglish, English, Cebuano, Ilocano, Waray and Hiligaynon. These were **AI-written** because no open Philippine clinical notes exist. **Not reviewed by a clinician** (see Limitations).
 
 Metric: per-finding F1 at the ICD-10 category level (first 3 characters), plus exact-code F1 and the share of codes that don't exist. Same prompt, temperature 0, same scorer for every model.
 
@@ -132,8 +142,15 @@ De-identified real notes for testing (under ethics approval and RA 10173), a cli
 
 ## Acknowledgements
 
-Built for the Adaptive Intelligence Challenge (Adaption × HackCulture). Thanks to AI Singapore (SEA-LION), the ACI-Bench authors, TICO-19, PhilHealth and DOH for public documents, and WHO for ICD-10. TBD: reviewers.
+Built for the Adaptive Intelligence Challenge (Adaption × HackCulture). Thanks to AI Singapore (SEA-LION), the ACI-Bench authors, TICO-19, PhilHealth and DOH for public documents, and WHO for ICD-10.
 
 ## Citation
 
-TBD.
+```bibtex
+@misc{oblimar2026tala,
+  title  = {Tala-ICD10-gemma-3-4b-pt: ICD-10 coding of Philippine clinical notes},
+  author = {Oblimar, Mac Xenix},
+  year   = {2026},
+  note   = {Fine-tuned from Gemma 3 4B PT on Adaption. Adaptive Intelligence Challenge.}
+}
+```
