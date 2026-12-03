@@ -96,12 +96,32 @@ The untrained PT model only repeats the instruction, so the IT model is the mean
 
 ## Limitations
 
-- **The test answers are AI-drafted** until a clinician reviews them (TBD). Scores may change after review.
-- **Regional languages are weak.** Cebuano training notes partly mix in Tagalog; Ilocano, Hiligaynon and Waray were not trained and each has only 1–2 test notes.
-- **Synthetic training data** follows template structures. Real notes are messier: abbreviations, typos, mixed scripts, missing context.
-- **80 conditions** were covered on purpose. Rarer conditions may get wrong or invented codes; always check codes against an ICD-10 list.
-- It reads text only. Handwritten forms need OCR first.
-- Folk illnesses map to `UNMAPPABLE` by design; their meaning varies by region.
+Tala is a research prototype for **decision support only**. It must not assign codes without a person checking them, and it must not be used for diagnosis, billing or claims.
+
+### Data limitations
+
+The biggest limits come from the data, not the model. No open Philippine clinical notes exist, and no clinical data could be obtained before the deadline.
+
+1. **No real clinical notes, in training or testing.** Every training note is synthetic: written from templates, then reworded by an AI model. Real notes are messier, with clinic-specific abbreviations, typos, missing context, copy-pasted history and forms. **The scores below say how Tala does on notes like ours, not how it would do in a clinic.**
+2. **No human review of the answer key.** The 50 Philippine test notes and their ICD-10 codes were drafted with AI help and checked against the code list by script, not by a clinician or a certified coder. Review was requested from a telehealth center and a faculty member; none had been received at the time of release. Some "correct" answers may be wrong, so the scores may move after review.
+3. **No native-speaker check of the terms.** The 440-term lexicon (Tagalog, Cebuano and lay terms) was built from public sources and model knowledge. Regional terms, especially Cebuano, may be wrong, rare or used differently by region.
+4. **Small test set.** 83 notes and 125 coded findings. One note changes category F1 by about 1 point, so small differences between models are not meaningful. Ilocano, Hiligaynon and Waray have only 1–2 test notes each and were never trained, so results for them are anecdotal.
+5. **Training and test share a style.** The Philippine test notes and the training notes were both produced with AI help, so they may resemble each other more than real notes would. Near-duplicates of test notes were removed from training, but shared style can still inflate the Slice B score.
+6. **v2 coverage was widened after looking at test errors.** After the pilot, the training set grew from 78 to 144 codes. New conditions were chosen by a coverage rule for Philippine primary care, not copied from test answers, but the test set did influence the decision. Both pilot (v1) and full-run (v2) results are reported for that reason.
+7. **Narrow condition list.** 146 conditions / 144 codes, chosen for Philippine primary care. Conditions outside it are often coded as a similar-looking wrong code: in hand tests, Kawasaki disease came out as B34.0 (viral infection), a real code for the wrong disease. Always check codes against an ICD-10 list.
+8. **Impressions written in English dominate.** The generator always writes the doctor's impression line in English. When the impression is in English, Tala mostly codes that line; notes where the impression itself is in Tagalog or Cebuano are not covered by training and are barely tested.
+9. **Code list is not the official Philippine edition.** WHO no longer offers ICD-10 downloads, so the code list is the public-domain US list cut to WHO depth, plus PhilHealth case-rate codes and a few WHO-checked additions. A few codes valid in the Philippine edition may be missing, and the reverse.
+10. **Fine distinctions are fragile.** Small wording changes can flip a code: "w/o warning signs" was coded as dengue *with* warning signs (A97.1) once, while the spelled-out phrase was coded correctly (A97.0).
+
+### Other limitations
+
+- It reads typed text only. Photographed or handwritten forms need OCR first.
+- Folk illnesses (pasma, usog, binat) map to `UNMAPPABLE` by design, because their meaning varies by region and they have no ICD-10 code.
+- No confidence score yet: a wrong code looks exactly as sure as a right one.
+
+### What would fix these
+
+De-identified real notes for testing (under ethics approval and RA 10173), a clinician or certified coder reviewing the test answers, native speakers checking the regional terms, and blank local forms (ITR, FHSIS, iClinicSys) to make the training notes look real.
 
 ## Licence
 
