@@ -10,6 +10,8 @@ Steps (project root, PowerShell). Each Modal step costs a little; ask before run
         .venv\\Scripts\\modal.exe run release/publish.py::smoke
     3. Upload to Hugging Face (CPU; needs Modal secret "HF_UPLOAD" with a write token):
         .venv\\Scripts\\modal.exe run release/publish.py::hf --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
+    3b. Check the HF repo (read-only, CPU, under a cent):
+        .venv\Scripts\modal.exe run release/publish.py::check --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
     4. Upload to Kaggle (CPU; needs Modal secret "kaggle" with KAGGLE_API_TOKEN):
         .venv\\Scripts\\modal.exe run release/publish.py::kaggle --handle <kaggle-user>/tala-icd10/transformers/gemma-3-4b-pt
 """
@@ -186,6 +188,24 @@ def hf_remote(repo: str, payload: dict[str, str]) -> str:
     return f"https://huggingface.co/{repo}"
 
 
+@app.function(image=upload_image, timeout=5 * 60, secrets=[modal.Secret.from_name(HF_SECRET)])
+def hf_check_remote(repo: str) -> dict:
+    """Read-only look at the uploaded repo: visibility, files, card metadata, local vs remote card."""
+    import os
+
+    from huggingface_hub import HfApi, hf_hub_download
+
+    api = HfApi(token=hf_token(os.environ))
+    info = api.model_info(repo, files_metadata=True)
+    card_path = hf_hub_download(repo, "README.md", token=api.token)
+    return {
+        "private": info.private,
+        "files": {s.rfilename: s.size for s in info.siblings},
+        "card_data": info.card_data.to_dict() if info.card_data else {},
+        "card": Path(card_path).read_text(encoding="utf-8"),
+    }
+
+
 @app.function(image=upload_image, cpu=4, memory=16 * 1024, timeout=60 * 60,
               volumes={VOLUME_DIR: checkpoints}, secrets=[modal.Secret.from_name("kaggle")])
 def kaggle_remote(handle: str, licence: str, payload: dict[str, str]) -> str:
@@ -217,6 +237,20 @@ def smoke() -> None:
 def hf(repo: str) -> None:
     payload = require_ready()
     print("Uploaded (private):", hf_remote.remote(check_target(repo, REPO_PATTERN, "HF repo"), payload))
+
+
+@app.local_entrypoint()
+def check(repo: str) -> None:
+    """Read-only: is the HF repo private, are all files there, does the card match the local one?"""
+    result = hf_check_remote.remote(check_target(repo, REPO_PATTERN, "HF repo"))
+    expected = set(WEIGHT_FILES) | set(CARD_FILES) | {PROMPT_FILE}
+    print("private:", result["private"])
+    for name, size in sorted(result["files"].items()):
+        print(f"  {name:40s} {size or 0:>14,} bytes")
+    print("missing:", sorted(expected - set(result["files"])) or "none")
+    print("card metadata:", {k: result["card_data"].get(k) for k in ("license", "base_model", "pipeline_tag")})
+    local_card = card_payload()["README.md"]
+    print("card matches local release/README.md:", result["card"] == local_card)
 
 
 @app.local_entrypoint()
