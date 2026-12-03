@@ -11,7 +11,7 @@ Steps (project root, PowerShell). Each Modal step costs a little; ask before run
     3. Upload to Hugging Face (CPU; needs Modal secret "HF_UPLOAD" with a write token):
         .venv\\Scripts\\modal.exe run release/publish.py::hf --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
     3b. Check the HF repo (read-only, CPU, under a cent):
-        .venv\Scripts\modal.exe run release/publish.py::check --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
+        .venv\\Scripts\\modal.exe run release/publish.py::check --repo <hf-user>/Tala-ICD10-gemma-3-4b-pt
     4. Upload to Kaggle (CPU; needs Modal secret "kaggle" with KAGGLE_API_TOKEN):
         .venv\\Scripts\\modal.exe run release/publish.py::kaggle --handle <kaggle-user>/tala-icd10/transformers/gemma-3-4b-pt
 """
