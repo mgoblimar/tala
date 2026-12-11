@@ -11,6 +11,7 @@ Philippine primary care.
 |---|---|
 | Model | Hugging Face: [`xenix278/Tala-ICD10-gemma-3-4b-pt`](https://huggingface.co/xenix278/Tala-ICD10-gemma-3-4b-pt) · Kaggle: [`macxenixoblimar/tala-icd10`](https://www.kaggle.com/models/macxenixoblimar/tala-icd10) |
 | Model card | [release/README.md](release/README.md): use, training, evaluation, limitations |
+| Charts | Adaption Visualize dashboard of the training set: [tala.adaptionlabs.app](https://tala.adaptionlabs.app) |
 | Notes | [docs/](docs/00%20Home.md): plan, decisions, data sources, licensing, logs |
 
 ```
