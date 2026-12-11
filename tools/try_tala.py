@@ -7,7 +7,7 @@ Usage (from the project root):
     .venv\\Scripts\\python tools/try_tala.py "45 y/o M. Lagnat x3 days. Imp: Dengue fever"
     .venv\\Scripts\\python tools/try_tala.py            # then type or paste the note, end with Ctrl+Z Enter
 
-Uses the API key in probe/.env. Set TALA_URL to try another deployment.
+Set TALA_URL to the server's address; uses the API key in probe/.env.
 """
 
 from __future__ import annotations
@@ -29,8 +29,7 @@ from coder.output import _extract_json  # noqa: E402
 from coder.run_eval import CODE_FILES, ask  # noqa: E402
 from run_probe import read_config  # noqa: E402
 
-# Full-run Tala (run 3c7fc206), merged and served by serve/vllm_server.py.
-DEFAULT_URL = "https://mgoblimar--probe-vllm-tala-3c7fc206-fce9-4a38-9d74-37cd1-f13731.us-east.modal.run/v1"
+# Full-run Tala (run 3c7fc206), merged and served by serve/vllm_server.py; TALA_URL is that server's /v1 address.
 MODEL = "Tala-ICD10-gemma-3-4b-pt"
 
 
@@ -71,7 +70,9 @@ def main() -> int:
     note = " ".join(sys.argv[1:]).strip() or sys.stdin.read().strip()
     if not note:
         sys.exit("Give a note, e.g.: tools/try_tala.py \"Imp: Dengue fever\"")
-    os.environ["PROBE_BASE_URL"] = os.environ.get("TALA_URL", DEFAULT_URL)
+    if not os.environ.get("TALA_URL"):
+        sys.exit("Set TALA_URL to your Tala server's address, ending in /v1 (deploy it with serve/vllm_server.py).")
+    os.environ["PROBE_BASE_URL"] = os.environ["TALA_URL"]
     os.environ["PROBE_MODEL"] = MODEL
     config = read_config()
     wake(config["PROBE_BASE_URL"])
